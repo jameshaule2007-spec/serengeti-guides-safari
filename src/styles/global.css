@@ -17,8 +17,8 @@
   --line: rgba(31, 27, 22, 0.14);
 
   /* Fonts */
-  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-  --sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Yeseva One', Georgia, serif;
+  --sans: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Vipimo */
   --wrap: 1240px;
@@ -46,14 +46,15 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; 
 h1, h2, h3, h4 {
   font-family: var(--serif);
   font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.015em;
+  line-height: 1.12;
+  letter-spacing: 0;
   margin: 0 0 0.5em;
 }
 h1 { font-size: clamp(2.75rem, 7vw, 6.5rem); }
 h2 { font-size: clamp(2rem, 4.5vw, 3.75rem); }
 h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.2; }
 em { font-style: italic; }
+h1 em, h2 em, h3 em, .guide__q, .g__q, .hero__now strong, .lbl { font-style: normal !important; }
 h1 em, h2 em { color: var(--laterite); }
 p { margin: 0 0 1em; max-width: 62ch; }
 
