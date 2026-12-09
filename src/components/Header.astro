@@ -1,12 +1,106 @@
 ---
-import { nav, site } from '../data/site';
+/**
+ * Header yenye mega menu.
+ * - Desktop: kipengele chenye "mega" kinafungua paneli pana (picha kushoto + safu za links).
+ *   Inafunguka kwa hover, kwa click, na kwa keyboard (Enter / Esc).
+ * - Simu: menu ya skrini nzima yenye accordion.
+ */
+import Photo from './Photo.astro';
+import { site } from '../data/site';
+import { tours, levels, priceRange } from '../data/tours';
+import { destinations } from '../data/content';
+
 interface Props { overlay?: boolean }
 const { overlay = false } = Astro.props;
 const path = Astro.url.pathname;
+
+type Link = { label: string; href: string; note?: string };
+type Column = { title: string; links: Link[] };
+type Item = {
+  label: string;
+  href: string;
+  mega?: { image: string; tone: 'sand' | 'dusk' | 'grass' | 'night'; caption: string; cta: Link; columns: Column[] };
+};
+
+const popular = tours.filter((t) => t.featured).slice(0, 3);
+
+const items: Item[] = [
+  {
+    label: 'Safaris',
+    href: '/safaris/',
+    mega: {
+      image: 'Guide pointing out a lion to guests from the vehicle',
+      tone: 'dusk',
+      caption: 'Every safari is private and can be changed around you.',
+      cta: { label: 'See all safaris', href: '/safaris/' },
+      columns: [
+        {
+          title: 'By comfort',
+          links: levels.map((l) => ({ label: l.title, href: `/safaris/?level=${encodeURIComponent(l.key)}`, note: l.tag })),
+        },
+        {
+          title: 'By length',
+          links: [
+            { label: 'Short safaris', href: '/safaris/?days=1-3', note: '1 – 3 days' },
+            { label: 'Classic safaris', href: '/safaris/?days=4-6', note: '4 – 6 days' },
+            { label: 'Long journeys', href: '/safaris/?days=7-99', note: '7+ days' },
+          ],
+        },
+        {
+          title: 'By style',
+          links: [
+            { label: 'Great Migration', href: '/safaris/?style=Migration' },
+            { label: 'Honeymoon', href: '/safaris/?style=Honeymoon' },
+            { label: 'Family', href: '/safaris/?style=Family' },
+            { label: 'Photography', href: '/safaris/?style=Photography' },
+            { label: 'Custom safari', href: '/contact/' },
+          ],
+        },
+        {
+          title: 'Most popular',
+          links: popular.map((t) => ({ label: t.title, href: `/safaris/${t.slug}/`, note: `${t.days} days · ${priceRange(t)}` })),
+        },
+      ],
+    },
+  },
+  { label: 'Great Migration', href: '/great-migration/' },
+  {
+    label: 'Destinations',
+    href: '/destinations/',
+    mega: {
+      image: 'Lone acacia on the Serengeti plains at golden hour',
+      tone: 'sand',
+      caption: 'Northern Tanzania’s great parks, and the Indian Ocean coast.',
+      cta: { label: 'All destinations', href: '/destinations/' },
+      columns: [
+        {
+          title: 'National parks',
+          links: destinations.filter((d) => d.slug !== 'zanzibar').map((d) => ({ label: d.name, href: `/destinations/${d.slug}/`, note: `Best: ${d.best}` })),
+        },
+        {
+          title: 'Beach & islands',
+          links: destinations.filter((d) => d.slug === 'zanzibar').map((d) => ({ label: d.name, href: `/destinations/${d.slug}/`, note: 'Safari & beach combos' })),
+        },
+        {
+          title: 'Plan around nature',
+          links: [
+            { label: 'Migration month by month', href: '/great-migration/' },
+            { label: 'Best time to visit', href: '/journal/best-time-to-visit-serengeti/' },
+            { label: 'What to pack', href: '/journal/what-to-pack-for-safari/' },
+          ],
+        },
+      ],
+    },
+  },
+  { label: 'Our Guides', href: '/guides/' },
+  { label: 'Journal', href: '/journal/' },
+  { label: 'About', href: '/about/' },
+];
+const isActive = (href: string) => path.startsWith(href);
 ---
 <header class:list={['hdr', { 'hdr--overlay': overlay }]} data-header>
   <div class="wrap hdr__in">
-    <a href="/" class="brand" aria-label={`${site.name} — home`}>
+    <a href="/" class="brand" aria-label={`${site.name}, home`}>
       <span class="brand__mark" aria-hidden="true">
         <svg viewBox="0 0 40 24"><path d="M2 20h36M20 20V9M10 10c4-5 16-5 20 0M6 13c6-7 22-7 28 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </span>
@@ -14,9 +108,55 @@ const path = Astro.url.pathname;
     </a>
 
     <nav class="nav" aria-label="Main">
-      <ul>
-        {nav.map((n) => (
-          <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
+      <ul class="nav__list">
+        {items.map((it, i) => (
+          <li class:list={['nav__item', { 'has-mega': it.mega }]} data-item>
+            {it.mega ? (
+              <button
+                type="button"
+                class:list={['pill', { 'is-current': isActive(it.href) }]}
+                aria-expanded="false"
+                aria-controls={`mega-${i}`}
+                data-trigger
+              >
+                {it.label}
+                <svg class="pill__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+              </button>
+            ) : (
+              <a href={it.href} class:list={['pill', { 'is-current': isActive(it.href) }]} aria-current={isActive(it.href) ? 'page' : undefined}>{it.label}</a>
+            )}
+
+            {it.mega && (
+              <div class="mega" id={`mega-${i}`} data-panel hidden>
+                <div class="wrap mega__in">
+                  <div class="mega__media">
+                    <Photo alt={it.mega.image} tone={it.mega.tone} ratio="4/5" />
+                    <div class="mega__cap">
+                      <p>{it.mega.caption}</p>
+                      <a href={it.mega.cta.href} class="mega__cta">{it.mega.cta.label}</a>
+                    </div>
+                  </div>
+                  <div class="mega__cols" style={`--cols:${it.mega.columns.length}`}>
+                    {it.mega.columns.map((col) => (
+                      <div class="mega__col">
+                        <p class="mega__h">{col.title}</p>
+                        <ul>
+                          {col.links.map((l) => (
+                            <li>
+                              <a href={l.href} class="mega__link">
+                                <span>{l.label}</span>
+                                {l.note && <small>{l.note}</small>}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </li>
         ))}
       </ul>
     </nav>
@@ -28,11 +168,31 @@ const path = Astro.url.pathname;
     </button>
   </div>
 
+  <div class="scrim" data-scrim hidden></div>
+
+  <!-- ============ Menu ya simu ============ -->
   <div class="mnav" id="mobile-nav" hidden data-mnav>
     <ul>
-      {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-      <li><a href="/contact/">Plan my safari</a></li>
+      {items.map((it) => (
+        <li>
+          {it.mega ? (
+            <details>
+              <summary>{it.label}</summary>
+              {it.mega.columns.map((col) => (
+                <div class="mnav__group">
+                  <p class="mega__h">{col.title}</p>
+                  <ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+                </div>
+              ))}
+              <a href={it.mega.cta.href} class="mnav__all">{it.mega.cta.label}</a>
+            </details>
+          ) : (
+            <a href={it.href} class="mnav__top">{it.label}</a>
+          )}
+        </li>
+      ))}
     </ul>
+    <a href="/contact/" class="btn mnav__btn">Plan my safari</a>
   </div>
 </header>
 
@@ -40,41 +200,161 @@ const path = Astro.url.pathname;
   const header = document.querySelector('[data-header]') as HTMLElement;
   const burger = document.querySelector('[data-burger]') as HTMLButtonElement;
   const mnav = document.querySelector('[data-mnav]') as HTMLElement;
+  const scrim = document.querySelector('[data-scrim]') as HTMLElement;
+  const items = [...document.querySelectorAll<HTMLElement>('[data-item]')].filter((li) => li.querySelector('[data-panel]'));
+
   const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  // ---------- Mega menu ----------
+  let closeTimer: number | undefined;
+  const panelOf = (li: HTMLElement) => li.querySelector('[data-panel]') as HTMLElement;
+  const triggerOf = (li: HTMLElement) => li.querySelector('[data-trigger]') as HTMLButtonElement;
+
+  function open(li: HTMLElement) {
+    clearTimeout(closeTimer);
+    items.forEach((x) => x !== li && close(x));
+    panelOf(li).hidden = false;
+    requestAnimationFrame(() => li.classList.add('is-open'));
+    triggerOf(li).setAttribute('aria-expanded', 'true');
+    header.classList.add('is-mega');
+    scrim.hidden = false;
+  }
+  function close(li: HTMLElement) {
+    li.classList.remove('is-open');
+    panelOf(li).hidden = true;
+    triggerOf(li).setAttribute('aria-expanded', 'false');
+  }
+  function closeAll() {
+    items.forEach(close);
+    header.classList.remove('is-mega');
+    scrim.hidden = true;
+  }
+
+  const canHover = window.matchMedia('(hover: hover)').matches;
+  items.forEach((li) => {
+    triggerOf(li).addEventListener('click', () => (li.classList.contains('is-open') ? closeAll() : open(li)));
+    if (canHover) {
+      li.addEventListener('mouseenter', () => open(li));
+      li.addEventListener('mouseleave', () => { closeTimer = window.setTimeout(closeAll, 180); });
+    }
+  });
+  scrim.addEventListener('click', closeAll);
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const openLi = items.find((li) => li.classList.contains('is-open'));
+    closeAll();
+    if (openLi) triggerOf(openLi).focus();
+  });
+  document.addEventListener('focusin', (e) => {
+    if (!items.some((li) => li.contains(e.target as Node))) closeAll();
+  });
+
+  // ---------- Menu ya simu ----------
   burger.addEventListener('click', () => {
-    const open = burger.getAttribute('aria-expanded') === 'true';
-    burger.setAttribute('aria-expanded', String(!open));
-    mnav.hidden = open;
-    header.classList.toggle('is-open', !open);
-    document.body.style.overflow = open ? '' : 'hidden';
+    const isOpen = burger.getAttribute('aria-expanded') === 'true';
+    burger.setAttribute('aria-expanded', String(!isOpen));
+    mnav.hidden = isOpen;
+    header.classList.toggle('is-open', !isOpen);
+    document.body.style.overflow = isOpen ? '' : 'hidden';
   });
 </script>
 
 <style>
   .hdr { position: fixed; inset: 0 0 auto; z-index: 50; color: var(--ink); transition: background 0.4s var(--ease), color 0.4s var(--ease), box-shadow 0.4s; }
   .hdr--overlay { color: var(--bone); }
-  .hdr.is-scrolled, .hdr.is-open { background: var(--bone); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
-  .hdr__in { display: flex; align-items: center; gap: 2rem; height: 5rem; }
+  .hdr.is-scrolled, .hdr.is-open, .hdr.is-mega { background: var(--bone); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+  .hdr__in { display: flex; align-items: center; gap: 1.5rem; height: 5rem; }
+
   .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; margin-right: auto; }
   .brand__mark { width: 2.4rem; color: var(--ochre); }
-  .brand__name { font-family: var(--serif); font-size: 1.25rem; line-height: 1; letter-spacing: -0.01em; }
+  .brand__name { font-family: var(--serif); font-size: 1.25rem; line-height: 1; }
   .brand__name small { display: block; font: 600 0.6rem/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; margin-top: 0.35rem; opacity: 0.7; }
-  .nav ul { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
-  .nav a { font-size: 0.9rem; text-decoration: none; padding-block: 0.4rem; border-bottom: 1px solid transparent; }
-  .nav a:hover, .nav a[aria-current='page'] { border-bottom-color: currentColor; }
-  .hdr--overlay:not(.is-scrolled):not(.is-open) .hdr__cta { background: transparent; border-color: var(--bone); }
+
+  /* ---------- Pills ---------- */
+  .nav__list { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font: 600 0.92rem/1 var(--sans); color: inherit; text-decoration: none;
+    padding: 0.7rem 1rem; border-radius: 999px; border: 0; background: transparent; cursor: pointer;
+    transition: background 0.25s var(--ease), color 0.25s var(--ease);
+  }
+  .pill:hover { background: rgba(31, 27, 22, 0.07); }
+  .hdr--overlay:not(.is-scrolled):not(.is-mega):not(.is-open) .pill:hover { background: rgba(243, 237, 226, 0.14); }
+  .pill.is-current { box-shadow: inset 0 0 0 1px currentColor; }
+  .nav__item.is-open .pill, .pill[aria-expanded='true'] { background: var(--ink); color: var(--bone); box-shadow: none; }
+  .pill__chev { width: 0.75rem; height: 0.75rem; transition: transform 0.3s var(--ease); }
+  .pill[aria-expanded='true'] .pill__chev { transform: rotate(180deg); }
+
+  .hdr--overlay:not(.is-scrolled):not(.is-open):not(.is-mega) .hdr__cta { background: transparent; border-color: var(--bone); }
   .hdr__cta { padding: 0.8rem 1.2rem; }
+
+  /* ---------- Mega panel ---------- */
+  .mega {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--bone); color: var(--ink);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 30px 60px -30px rgba(31, 27, 22, 0.45);
+    opacity: 0; transform: translateY(-8px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .mega::before { /* mstari wa rangi juu ya paneli, kama kwenye mfano */
+    content: ''; position: absolute; left: 0; top: -1px; height: 3px; width: 100%;
+    background: linear-gradient(90deg, var(--laterite), var(--ochre));
+  }
+  .nav__item.is-open .mega { opacity: 1; transform: none; }
+  .mega__in { display: grid; grid-template-columns: 280px 1fr; gap: 3rem; padding-block: 2.5rem 3rem; }
+  .mega__media { position: relative; }
+  .mega__media :global(.photo) { height: 100%; }
+  .mega__media :global(.photo__label) { display: none; }
+  .mega__cap { position: absolute; inset: auto 0 0 0; padding: 1.25rem; color: var(--bone); background: linear-gradient(0deg, rgba(31, 27, 22, 0.85), transparent); }
+  .mega__cap p { font: 400 1.1rem/1.3 var(--serif); margin-bottom: 0.75rem; }
+  .mega__cta { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--ochre); padding-bottom: 2px; }
+  .mega__cta:hover { color: var(--ochre); }
+
+  .mega__cols { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 2rem; }
+  .mega__h {
+    font-size: 0.72rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+    padding-bottom: 0.9rem; margin-bottom: 0.6rem; border-bottom: 1px solid var(--line); color: var(--ink);
+  }
+  .mega__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
+  .mega__link {
+    display: block; text-decoration: none; padding: 0.6rem 0.8rem; margin-inline: -0.8rem;
+    border-radius: 999px; transition: background 0.2s var(--ease), color 0.2s;
+  }
+  .mega__link span { display: block; font-size: 1rem; color: var(--ink-2); }
+  .mega__link small { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+  .mega__link:hover, .mega__link:focus-visible { background: var(--bone-2); }
+  .mega__link:hover span { color: var(--laterite); }
+  .mega__link small + * { margin: 0; }
+
+  .scrim { position: fixed; inset: 5rem 0 0; background: rgba(31, 27, 22, 0.35); z-index: -1; }
+
+  /* ---------- Burger + simu ---------- */
   .burger { display: none; background: none; border: 0; width: 2.5rem; height: 2.5rem; padding: 0; color: inherit; cursor: pointer; }
   .burger i { display: block; height: 1.5px; background: currentColor; margin: 7px 6px; transition: transform 0.3s var(--ease); }
   .burger[aria-expanded='true'] i:first-of-type { transform: translateY(4px) rotate(45deg); }
   .burger[aria-expanded='true'] i:last-of-type { transform: translateY(-4.5px) rotate(-45deg); }
-  .mnav { position: fixed; inset: 5rem 0 0; background: var(--bone); padding: 2rem var(--gutter); overflow: auto; }
-  .mnav ul { list-style: none; margin: 0; padding: 0; }
-  .mnav a { display: block; font-family: var(--serif); font-size: 2.2rem; text-decoration: none; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
-  @media (max-width: 1080px) {
+
+  .mnav { position: fixed; inset: 5rem 0 0; background: var(--bone); padding: 1rem var(--gutter) 2rem; overflow: auto; z-index: 3; }
+  .mnav > ul { list-style: none; margin: 0; padding: 0; }
+  .mnav > ul > li { border-bottom: 1px solid var(--line); }
+  .mnav__top, .mnav summary { display: block; font: 400 1.9rem/1.2 var(--serif); text-decoration: none; padding: 0.9rem 0; cursor: pointer; list-style: none; }
+  .mnav summary::-webkit-details-marker { display: none; }
+  .mnav summary { display: flex; justify-content: space-between; align-items: center; }
+  .mnav summary::after { content: '+'; font-family: var(--sans); font-size: 1.5rem; color: var(--laterite); }
+  .mnav details[open] summary::after { content: '–'; }
+  .mnav__group { margin-bottom: 1.25rem; }
+  .mnav__group .mega__h { margin-bottom: 0.4rem; padding-bottom: 0.5rem; }
+  .mnav__group ul { list-style: none; margin: 0; padding: 0; }
+  .mnav__group a { display: block; padding: 0.5rem 0; text-decoration: none; color: var(--ink-2); }
+  .mnav__all { display: inline-block; margin: 0 0 1.25rem; font-weight: 700; color: var(--laterite); }
+  .mnav__btn { margin-top: 2rem; width: 100%; justify-content: center; }
+
+  @media (max-width: 1180px) {
     .nav, .hdr__cta { display: none; }
     .burger { display: block; }
   }
+  [hidden] { display: none !important; }
 </style>
