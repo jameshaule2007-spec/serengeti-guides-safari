@@ -269,15 +269,15 @@ const isActive = (href: string) => path.startsWith(href);
 
   .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; margin-right: auto; }
   .brand__mark { width: 2.4rem; color: var(--ochre); }
-  .brand__name { font-family: var(--serif); font-size: 1.25rem; line-height: 1; }
+  .brand__name { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1; white-space: nowrap; }
   .brand__name small { display: block; font: 600 0.6rem/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; margin-top: 0.35rem; opacity: 0.7; }
 
   /* ---------- Pills ---------- */
   .nav__list { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
   .pill {
     display: inline-flex; align-items: center; gap: 0.35rem;
-    font: 600 0.92rem/1 var(--sans); color: inherit; text-decoration: none;
-    padding: 0.7rem 1rem; border-radius: 999px; border: 0; background: transparent; cursor: pointer;
+    white-space: nowrap; font: 700 0.78rem/1 var(--sans); text-transform: uppercase; letter-spacing: 0.02em; color: inherit; text-decoration: none;
+    padding: 0.7rem 0.85rem; border-radius: 999px; border: 0; background: transparent; cursor: pointer;
     transition: background 0.25s var(--ease), color 0.25s var(--ease);
   }
   .pill:hover { background: rgba(31, 27, 22, 0.07); }
@@ -288,7 +288,7 @@ const isActive = (href: string) => path.startsWith(href);
   .pill[aria-expanded='true'] .pill__chev { transform: rotate(180deg); }
 
   .hdr--overlay:not(.is-scrolled):not(.is-open):not(.is-mega) .hdr__cta { background: transparent; border-color: var(--bone); }
-  .hdr__cta { padding: 0.8rem 1.2rem; }
+  .hdr__cta { padding: 0.8rem 1.2rem; white-space: nowrap; }
 
   /* ---------- Mega panel ---------- */
   .mega {
@@ -340,7 +340,7 @@ const isActive = (href: string) => path.startsWith(href);
   .mnav { position: fixed; inset: 5rem 0 0; background: var(--bone); padding: 1rem var(--gutter) 2rem; overflow: auto; z-index: 3; }
   .mnav > ul { list-style: none; margin: 0; padding: 0; }
   .mnav > ul > li { border-bottom: 1px solid var(--line); }
-  .mnav__top, .mnav summary { display: block; font: 400 1.9rem/1.2 var(--serif); text-decoration: none; padding: 0.9rem 0; cursor: pointer; list-style: none; }
+  .mnav__top, .mnav summary { display: block; font: 700 1.3rem/1.2 var(--serif); text-transform: uppercase; text-decoration: none; padding: 0.9rem 0; cursor: pointer; list-style: none; }
   .mnav summary::-webkit-details-marker { display: none; }
   .mnav summary { display: flex; justify-content: space-between; align-items: center; }
   .mnav summary::after { content: '+'; font-family: var(--sans); font-size: 1.5rem; color: var(--laterite); }
@@ -352,7 +352,7 @@ const isActive = (href: string) => path.startsWith(href);
   .mnav__all { display: inline-block; margin: 0 0 1.25rem; font-weight: 700; color: var(--laterite); }
   .mnav__btn { margin-top: 2rem; width: 100%; justify-content: center; }
 
-  @media (max-width: 1180px) {
+  @media (max-width: 1260px) {
     .nav, .hdr__cta { display: none; }
     .burger { display: block; }
   }
