@@ -12,7 +12,6 @@ const year = new Date().getFullYear();
         <a class="btn btn--ghost" href={whatsappLink()} target="_blank" rel="noopener">WhatsApp us</a>
       </div>
     </div>
-    <hr class="rule" />
     <div class="ftr__cols">
       <div>
         <p class="ftr__name">{site.name}</p>
@@ -52,12 +51,11 @@ const year = new Date().getFullYear();
   .ftr .kicker { color: var(--ochre); }
   .ftr__big h2 { font-size: clamp(1.9rem, 4.6vw, 3.8rem); max-width: 16ch; }
   .ftr__ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2rem 0 4rem; }
-  .ftr .rule { border-color: rgba(243, 237, 226, 0.15); }
   .ftr__cols { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); padding-block: 3rem; font-size: 0.95rem; color: rgba(243, 237, 226, 0.72); }
   .ftr__name { font-family: var(--serif); font-size: 1.4rem; color: var(--bone); }
   .ftr__h { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ochre); }
   .ftr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
   .ftr a { text-decoration: none; }
   .ftr a:hover { color: var(--ochre); }
-  .ftr__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.5rem 2rem; font-size: 0.8rem; color: rgba(243, 237, 226, 0.5); border-top: 1px solid rgba(243, 237, 226, 0.1); }
+  .ftr__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.5rem 2rem; font-size: 0.8rem; color: rgba(243, 237, 226, 0.5); }
 </style>
