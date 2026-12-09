@@ -116,7 +116,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 
 /* ---------- Page header (kurasa za ndani) ---------- */
 .page-head { padding-block: clamp(8rem, 16vw, 12rem) clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--line); }
-.page-head h1 { max-width: 14ch; }
+.page-head h1 { max-width: 18ch; }
 
 /* ---------- Reveal on scroll ---------- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }

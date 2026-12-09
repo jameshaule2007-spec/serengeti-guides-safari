@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import TourCard from '../components/TourCard.astro';
-import { tours } from '../data/tours';
+import { tours, levels } from '../data/tours';
 import { guides, reviews, destinations, migration, posts } from '../data/content';
 
 const featured = tours.filter((t) => t.featured);
@@ -26,12 +26,49 @@ const now = migration[monthNow];
           <a href="/safaris/" class="link-arrow">See all safaris</a>
         </div>
       </div>
+
+      <!-- Search ya haraka: inapeleka /safaris/ na filters -->
+      <form class="search" action="/safaris/" method="get" role="search" aria-label="Find a safari">
+        <div class="search__f">
+          <label for="s-park">Where to</label>
+          <select id="s-park" name="park">
+            <option value="">Anywhere in Tanzania</option>
+            {destinations.map((d) => <option value={d.name.split(' ')[0]}>{d.name}</option>)}
+          </select>
+        </div>
+        <div class="search__f">
+          <label for="s-days">How long</label>
+          <select id="s-days" name="days">
+            <option value="">Any length</option>
+            <option value="1-3">1 – 3 days</option>
+            <option value="4-6">4 – 6 days</option>
+            <option value="7-99">7+ days</option>
+          </select>
+        </div>
+        <div class="search__f">
+          <label for="s-level">Comfort</label>
+          <select id="s-level" name="level">
+            <option value="">All levels</option>
+            {levels.map((l) => <option value={l.key}>{l.title}</option>)}
+          </select>
+        </div>
+        <button type="submit" class="search__go">Show {tours.length} safaris</button>
+      </form>
     </div>
     <div class="hero__now" aria-live="polite">
       <span>Right now, the herds are in</span>
       <strong>{now.area}</strong>
     </div>
   </section>
+
+  <div class="trust">
+    <div class="wrap trust__in">
+      <span><strong>★ 4.9</strong> on TripAdvisor</span>
+      <span><strong>100%</strong> private vehicles</span>
+      <span><strong>24h</strong> reply from a real guide</span>
+      <span><strong>TALA</strong> licensed, Arusha</span>
+    </div>
+  </div>
 
   <!-- ============ INTRO / TRUST ============ -->
   <section class="section">
@@ -199,13 +236,25 @@ const now = migration[monthNow];
   .hero__media :global(.hero__ph) { position: absolute; inset: 0; height: 100%; }
   .hero__media :global(.photo__label) { display: none; }
   .hero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(31,27,22,.35) 0%, rgba(31,27,22,0) 35%, rgba(31,27,22,.75) 100%); }
-  .hero__content { position: relative; z-index: 1; width: 100%; padding-bottom: clamp(3rem, 7vw, 5rem); }
+  .hero__content { position: relative; z-index: 1; width: 100%; padding-top: 8rem; padding-bottom: clamp(3rem, 6vw, 4.5rem); }
   .hero .kicker { color: var(--ochre); }
   .hero h1 { font-size: clamp(2.4rem, 6.5vw, 6rem); max-width: 15ch; margin-bottom: 2rem; }
   .hero h1 em { color: var(--ochre); }
   .hero__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 2rem; }
   .hero .lede { color: rgba(243,237,226,.85); max-width: 40ch; margin: 0; }
   .hero__ctas { display: flex; align-items: center; gap: 1.75rem; }
+  /* Search bar */
+  .search { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; margin-top: 2.5rem; background: var(--bone); color: var(--ink); box-shadow: 0 20px 50px -20px rgba(0,0,0,.6); }
+  .search__f { padding: 0.9rem 1.2rem; border-right: 1px solid var(--line); display: grid; gap: 0.15rem; }
+  .search label { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .search select { font: 600 1rem var(--sans); color: var(--ink); background: transparent; border: 0; padding: 0.15rem 0; cursor: pointer; }
+  .search__go { font: 700 0.85rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase; background: var(--laterite); color: var(--bone); border: 0; padding: 0 2rem; cursor: pointer; transition: background 0.3s; }
+  .search__go:hover { background: var(--laterite-dark); }
+  @media (max-width: 800px) { .search { grid-template-columns: 1fr; } .search__f { border-right: 0; border-bottom: 1px solid var(--line); } .search__go { padding: 1.1rem; } }
+  /* Trust bar */
+  .trust { background: var(--ink); color: rgba(243,237,226,.75); border-top: 1px solid rgba(243,237,226,.1); }
+  .trust__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.1rem; font-size: 0.88rem; }
+  .trust strong { color: var(--ochre); font-weight: 700; margin-right: 0.3rem; }
   .hero__now { position: absolute; z-index: 1; top: 7rem; right: var(--gutter); text-align: right; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(243,237,226,.75); border-right: 2px solid var(--ochre); padding-right: 0.9rem; }
   .hero__now strong { display: block; font: italic 400 1.4rem/1.2 var(--serif); letter-spacing: 0; text-transform: none; color: var(--bone); }
   @media (max-width: 700px) { .hero__now { display: none; } }

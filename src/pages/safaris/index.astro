@@ -2,40 +2,183 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import TourCard from '../../components/TourCard.astro';
-import { tours, styles } from '../../data/tours';
+import { tours, styles, levels, usd } from '../../data/tours';
+import { destinations } from '../../data/content';
+
+const sorted = [...tours].sort((a, b) => a.days - b.days);
+const fromPrice = (lvl: string) => usd(Math.min(...tours.filter((t) => t.level === lvl).map((t) => t.priceFrom)));
+const countFor = (lvl: string) => tours.filter((t) => t.level === lvl).length;
 ---
-<Base title="Safaris" description="Private Tanzania safaris: Great Migration, classic Northern Circuit, family, honeymoon and photography safaris. Every itinerary can be tailored.">
-  <PageHead kicker="Safaris" title="Every safari here is <em>a starting point.</em>" lede="Pick one that feels close, and we'll reshape it around your dates, budget and pace." />
-  <section class="section">
+<Base title="Safaris" description="Private and group Tanzania safaris from 2 to 10 days: adventure camping, mid-range lodges and luxury fly-in safaris in the Serengeti, Ngorongoro and Tarangire.">
+  <PageHead kicker="Safaris" title="Find your safari, <em>then make it yours.</em>" lede="Filter by days, comfort and park. Every itinerary can be changed around your dates and budget." />
+
+  <!-- ============ Viwango 3 (Camping / Mid-range / Luxury) ============ -->
+  <section class="levels-wrap">
+    <div class="wrap levels" role="group" aria-label="Choose comfort level">
+      {levels.map((l, i) => (
+        <button type="button" class="lv" data-level-pick={l.key} aria-pressed="false">
+          <span class="lv__n">0{i + 1}</span>
+          <span class="lv__t">{l.title}</span>
+          <span class="lv__tag">{l.tag} · from {fromPrice(l.key)} pp</span>
+          <span class="lv__d">{l.text}</span>
+          <span class="lv__c">{countFor(l.key)} safaris</span>
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <section class="section results">
     <div class="wrap">
-      <div class="filters" role="group" aria-label="Filter safaris by style">
-        {styles.map((s, i) => <button type="button" data-filter={s} aria-pressed={i === 0 ? 'true' : 'false'}>{s}</button>)}
-      </div>
+      <!-- ============ Filter bar ============ -->
+      <form class="fbar" data-filters onsubmit="return false">
+        <div class="fbar__f">
+          <label for="f-level">Comfort</label>
+          <select id="f-level" name="level">
+            <option value="">All levels</option>
+            {levels.map((l) => <option value={l.key}>{l.title}</option>)}
+          </select>
+        </div>
+        <div class="fbar__f">
+          <label for="f-days">Days</label>
+          <select id="f-days" name="days">
+            <option value="">Any length</option>
+            <option value="1-3">1 – 3 days</option>
+            <option value="4-6">4 – 6 days</option>
+            <option value="7-99">7+ days</option>
+          </select>
+        </div>
+        <div class="fbar__f">
+          <label for="f-park">Destination</label>
+          <select id="f-park" name="park">
+            <option value="">Anywhere</option>
+            {destinations.map((d) => <option value={d.name.split(' ')[0]}>{d.name}</option>)}
+          </select>
+        </div>
+        <div class="fbar__f">
+          <label for="f-style">Style</label>
+          <select id="f-style" name="style">
+            <option value="">Any style</option>
+            {styles.map((s) => <option>{s}</option>)}
+          </select>
+        </div>
+        <div class="fbar__f">
+          <label for="f-sort">Sort by</label>
+          <select id="f-sort" name="sort">
+            <option value="days">Shortest first</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+          </select>
+        </div>
+        <button type="reset" class="fbar__reset">Clear</button>
+      </form>
+
+      <p class="count" aria-live="polite"><strong data-count>{tours.length}</strong> safaris found</p>
+
       <div class="grid-3" data-list>
-        {tours.map((t, i) => <TourCard tour={t} index={i} />)}
+        {sorted.map((t, i) => <TourCard tour={t} index={i} />)}
       </div>
-      <p class="custom">Don't see your trip? <a href="/contact/" class="link-arrow">Design a custom safari</a></p>
+      <p class="empty" data-empty hidden>No safari matches all of these — but we can build one. <a href="/contact/" class="link-arrow">Ask a guide</a></p>
+
+      <aside class="custom">
+        <h2>Can't find the right one?</h2>
+        <p class="lede">Most of our guests end up with a custom safari. Tell us your dates and budget and a guide will design it with you.</p>
+        <a href="/contact/" class="btn">Design my own safari</a>
+      </aside>
     </div>
   </section>
 </Base>
 
 <script>
-  const btns = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  const cards = document.querySelectorAll<HTMLElement>('[data-list] [data-style]');
-  btns.forEach((b) =>
-    b.addEventListener('click', () => {
-      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      const f = b.dataset.filter;
-      cards.forEach((c) => (c.hidden = f !== 'All' && c.dataset.style !== f));
-    })
-  );
+  const form = document.querySelector('[data-filters]') as HTMLFormElement;
+  const list = document.querySelector('[data-list]') as HTMLElement;
+  const cards = [...list.querySelectorAll<HTMLElement>('[data-level]')];
+  const count = document.querySelector('[data-count]') as HTMLElement;
+  const empty = document.querySelector('[data-empty]') as HTMLElement;
+  const picks = document.querySelectorAll<HTMLButtonElement>('[data-level-pick]');
+  const get = (n: string) => (form.elements.namedItem(n) as HTMLSelectElement);
+
+  function apply() {
+    const level = get('level').value, days = get('days').value, park = get('park').value, style = get('style').value, sort = get('sort').value;
+    const [dMin, dMax] = days ? days.split('-').map(Number) : [0, 999];
+    let shown = 0;
+    cards.forEach((c) => {
+      const d = Number(c.dataset.days);
+      const ok = (!level || c.dataset.level === level)
+        && d >= dMin && d <= dMax
+        && (!park || (c.dataset.parks || '').includes(park))
+        && (!style || c.dataset.style === style);
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    const key = (c: HTMLElement) => sort === 'days' ? Number(c.dataset.days) : Number(c.dataset.price);
+    cards.sort((a, b) => sort === 'price-desc' ? key(b) - key(a) : key(a) - key(b)).forEach((c) => list.appendChild(c));
+    count.textContent = String(shown);
+    empty.hidden = shown > 0;
+    picks.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.levelPick === level)));
+    // weka filters kwenye URL ili link iweze kushirikiwa
+    const q = new URLSearchParams();
+    for (const n of ['level', 'days', 'park', 'style']) if (get(n).value) q.set(n, get(n).value);
+    history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname);
+  }
+
+  // soma filters kutoka URL (mfano kutoka search ya home page)
+  const params = new URLSearchParams(location.search);
+  for (const n of ['level', 'days', 'park', 'style']) { const v = params.get(n); if (v) get(n).value = v; }
+
+  form.addEventListener('change', apply);
+  form.addEventListener('reset', () => setTimeout(apply));
+  picks.forEach((p) => p.addEventListener('click', () => {
+    get('level').value = get('level').value === p.dataset.levelPick ? '' : p.dataset.levelPick!;
+    apply();
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  apply();
 </script>
 
 <style>
-  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 3rem; }
-  .filters button { font: 500 0.85rem/1 var(--sans); padding: 0.7rem 1.1rem; background: transparent; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; color: var(--ink); }
-  .filters button:hover { border-color: var(--ink); }
-  .filters button[aria-pressed='true'] { background: var(--ink); color: var(--bone); border-color: var(--ink); }
-  .custom { margin-top: 4rem; font-family: var(--serif); font-size: 1.5rem; }
+  .levels-wrap { border-bottom: 1px solid var(--line); }
+  .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .lv {
+    text-align: left; font: inherit; color: inherit; cursor: pointer;
+    background: transparent; border: 0; border-right: 1px solid var(--line);
+    padding: 2.5rem 2rem 2.5rem 0; display: grid; gap: 0.5rem; align-content: start;
+    transition: background 0.3s;
+  }
+  .lv + .lv { padding-left: 2rem; }
+  .lv:last-child { border-right: 0; }
+  .lv:hover .lv__t { color: var(--laterite); }
+  .lv[aria-pressed='true'] .lv__t { color: var(--laterite); }
+  .lv[aria-pressed='true'] .lv__c { background: var(--laterite); border-color: var(--laterite); color: var(--bone); }
+  .lv__n { font: 400 1rem/1 var(--serif); color: var(--ochre); }
+  .lv__t { font: 400 1.7rem/1.1 var(--serif); transition: color 0.3s; }
+  .lv__tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .lv__d { font-size: 0.95rem; color: var(--ink-2); }
+  .lv__c { justify-self: start; margin-top: 0.5rem; font-size: 0.78rem; font-weight: 700; padding: 0.4rem 0.8rem; border: 1px solid var(--ink-2); border-radius: 999px; transition: all 0.3s; }
+  @media (max-width: 860px) { .lv, .lv + .lv { padding: 1.75rem 0; border-right: 0; border-bottom: 1px solid var(--line); } }
+
+  .results { padding-top: 3rem; }
+  .fbar {
+    position: sticky; top: 5rem; z-index: 6;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) auto; gap: 0;
+    background: var(--ink); color: var(--bone); margin-bottom: 1.5rem; scroll-margin-top: 6rem;
+  }
+  .fbar__f { padding: 0.8rem 1rem; border-right: 1px solid rgba(243, 237, 226, 0.12); display: grid; gap: 0.15rem; }
+  .fbar label { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ochre); }
+  .fbar select { font: 600 0.95rem var(--sans); color: var(--bone); background: transparent; border: 0; padding: 0.2rem 0; cursor: pointer; appearance: none; }
+  .fbar select option { color: var(--ink); }
+  .fbar select:focus-visible { outline: 1px solid var(--ochre); }
+  .fbar__reset { font: 700 0.75rem var(--sans); letter-spacing: 0.1em; text-transform: uppercase; background: transparent; color: rgba(243, 237, 226, 0.7); border: 0; padding: 0 1.4rem; cursor: pointer; }
+  .fbar__reset:hover { color: var(--ochre); }
+  @media (max-width: 960px) {
+    .fbar { position: static; grid-template-columns: 1fr 1fr; }
+    .fbar__f { border-bottom: 1px solid rgba(243, 237, 226, 0.12); }
+    .fbar__reset { padding: 1rem; }
+  }
+
+  .count { font-size: 0.9rem; color: var(--muted); margin-bottom: 2rem; }
+  .count strong { color: var(--ink); }
+  .empty { font: 400 1.4rem/1.4 var(--serif); padding: 3rem 0; }
+  .custom { margin-top: 5rem; padding: clamp(2rem, 5vw, 4rem); background: var(--bone-2); }
+  .custom h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
   [hidden] { display: none !important; }
 </style>

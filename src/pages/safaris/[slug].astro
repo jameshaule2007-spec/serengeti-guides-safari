@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import TourCard from '../../components/TourCard.astro';
-import { tours } from '../../data/tours';
+import { tours, priceRange } from '../../data/tours';
 import { whatsappLink } from '../../data/site';
 
 export function getStaticPaths() {
@@ -35,15 +35,24 @@ const schema = {
   <div class="facts">
     <div class="wrap facts__in">
       <div><span>Duration</span>{tour.days} days</div>
+      <div><span>Comfort</span>{tour.level}</div>
+      <div><span>Tour type</span>{tour.tourType}</div>
+      <div><span>Stay</span>{tour.accommodation}</div>
       <div><span>Best time</span>{tour.bestMonths}</div>
-      <div><span>Parks</span>{tour.parks.join(' · ')}</div>
-      <div><span>From</span>${tour.priceFrom.toLocaleString('en-US')} pp</div>
+      <div><span>Price pp</span>{priceRange(tour)}</div>
     </div>
   </div>
 
   <section class="section">
     <div class="wrap layout">
       <div class="main">
+        <h2>Route</h2>
+        <ol class="route">
+          {tour.route.map((r, i) => (
+            <li><span>{i === 0 ? 'Start' : i === tour.route.length - 1 ? 'End' : `Stop ${i}`}</span>{r}</li>
+          ))}
+        </ol>
+
         <h2>Highlights</h2>
         <ul class="hl">{tour.highlights.map((h) => <li>{h}</li>)}</ul>
 
@@ -76,7 +85,8 @@ const schema = {
       <aside class="book">
         <div class="book__card">
           <p class="kicker">Enquire</p>
-          <p class="book__price">From <strong>${tour.priceFrom.toLocaleString('en-US')}</strong><br /><small>per person, sharing, 2+ guests</small></p>
+          <p class="book__price">From <strong>${tour.priceFrom.toLocaleString('en-US')}</strong><br /><small>{tour.priceTo ? `up to $${tour.priceTo.toLocaleString('en-US')} · ` : ''}per person, sharing, 2+ guests</small></p>
+          {tour.rating && <p class="book__rating"><span>{'★'.repeat(Math.round(tour.rating))}</span> {tour.rating.toFixed(1)} · {tour.reviewCount} reviews</p>}
           <a href={`/contact/?tour=${tour.slug}`} class="btn">Request this safari</a>
           <a href={whatsappLink(`Hello! I'm interested in "${tour.title}".`)} class="btn btn--ghost" target="_blank" rel="noopener">Ask on WhatsApp</a>
           <p class="book__note">Reply from a guide within 24 hours. No payment needed to enquire.</p>
@@ -108,6 +118,13 @@ const schema = {
   @media (min-width: 1000px) { .layout { grid-template-columns: 1fr 340px; } }
   .main h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-top: 3rem; }
   .main h2:first-child { margin-top: 0; }
+  .route { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; }
+  .route li { position: relative; padding: 0 2.2rem 1rem 0; font: 400 1.2rem/1.2 var(--serif); }
+  .route li::after { content: ''; position: absolute; right: 0.7rem; top: 1.85rem; width: 0.8rem; height: 1px; background: var(--ochre); }
+  .route li:last-child::after { display: none; }
+  .route span { display: block; font: 700 0.66rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+  .book__rating { margin: -0.3rem 0 0.4rem; font-size: 0.85rem; color: var(--muted); }
+  .book__rating span { color: var(--ochre); letter-spacing: 0.08em; }
   .hl { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
   .hl li { padding-left: 1.6rem; position: relative; }
   .hl li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 0.9rem; height: 1px; background: var(--laterite); }
