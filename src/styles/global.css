@@ -105,8 +105,6 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .btn--ghost { background: transparent; color: inherit; border-color: currentColor; }
 .btn--ghost:hover { background: var(--ink); color: var(--bone); border-color: var(--ink); }
 .btn--light { background: var(--bone); color: var(--ink); border-color: var(--bone); }
-.btn .arrow { transition: transform 0.3s var(--ease); }
-.btn:hover .arrow { transform: translateX(4px); }
 
 .link-arrow {
   font-weight: 600; font-size: 0.9rem; letter-spacing: 0.04em;

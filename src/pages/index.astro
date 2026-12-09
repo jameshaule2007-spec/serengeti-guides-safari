@@ -22,7 +22,7 @@ const now = migration[monthNow];
       <div class="hero__foot">
         <p class="lede">Tanzanian-owned. Guide-led. Every safari is private and built around you, not a brochure.</p>
         <div class="hero__ctas">
-          <a href="/contact/" class="btn btn--light">Plan my safari <span class="arrow">→</span></a>
+          <a href="/contact/" class="btn btn--light">Plan my safari</a>
           <a href="/safaris/" class="link-arrow">See all safaris</a>
         </div>
       </div>
@@ -93,7 +93,7 @@ const now = migration[monthNow];
           </li>
         ))}
       </ol>
-      <a href="/great-migration/" class="btn btn--light">Month-by-month map <span class="arrow">→</span></a>
+      <a href="/great-migration/" class="btn btn--light">Month-by-month map</a>
     </div>
   </section>
 
@@ -164,7 +164,7 @@ const now = migration[monthNow];
               <span class="dest__i">{String(i + 1).padStart(2, '0')}</span>
               <span class="dest__n">{d.name}</span>
               <span class="dest__b">{d.blurb}</span>
-              <span class="dest__arrow" aria-hidden="true">→</span>
+              
             </a>
           </li>
         ))}
@@ -249,12 +249,12 @@ const now = migration[monthNow];
 
   /* Destinations list */
   .dest { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ink); }
-  .dest a { display: grid; grid-template-columns: 3rem 1fr 2fr 2rem; gap: 1.5rem; align-items: baseline; padding: 1.6rem 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding 0.4s var(--ease), color 0.3s; }
+  .dest a { display: grid; grid-template-columns: 3rem 1fr 2fr; gap: 1.5rem; align-items: baseline; padding: 1.6rem 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding 0.4s var(--ease), color 0.3s; }
   .dest a:hover { padding-left: 1rem; color: var(--laterite); }
   .dest__i { font-size: 0.8rem; color: var(--muted); }
   .dest__n { font: 400 clamp(1.6rem, 3vw, 2.4rem)/1.1 var(--serif); }
   .dest__b { color: var(--ink-2); font-size: 0.95rem; }
-  @media (max-width: 760px) { .dest a { grid-template-columns: 2.2rem 1fr 1.5rem; } .dest__b { display: none; } }
+  @media (max-width: 760px) { .dest a { grid-template-columns: 2.2rem 1fr; } .dest__b { display: none; } }
 
   /* Journal */
   .post { text-decoration: none; display: block; border-top: 1px solid var(--line); padding-top: 1.25rem; }
