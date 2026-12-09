@@ -1,0 +1,265 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import TourCard from '../components/TourCard.astro';
+import { tours } from '../data/tours';
+import { guides, reviews, destinations, migration, posts } from '../data/content';
+
+const featured = tours.filter((t) => t.featured);
+const monthNow = new Date().getMonth();
+const now = migration[monthNow];
+---
+<Base overlayHeader>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero__media">
+      <!-- TODO: weka video halisi: <video autoplay muted loop playsinline poster="/images/hero.jpg"><source src="/video/hero.mp4" type="video/mp4"></video> -->
+      <Photo alt="Hero video — guide's vehicle on the plains at dawn" tone="night" ratio="auto" class="hero__ph" eager />
+    </div>
+    <div class="wrap hero__content">
+      <p class="kicker">Private safaris · Northern Tanzania</p>
+      <h1>The Serengeti,<br /><em>read by someone</em><br />who grew up in it.</h1>
+      <div class="hero__foot">
+        <p class="lede">Tanzanian-owned. Guide-led. Every safari is private and built around you, not a brochure.</p>
+        <div class="hero__ctas">
+          <a href="/contact/" class="btn btn--light">Plan my safari <span class="arrow">→</span></a>
+          <a href="/safaris/" class="link-arrow">See all safaris</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__now" aria-live="polite">
+      <span>Right now, the herds are in</span>
+      <strong>{now.area}</strong>
+    </div>
+  </section>
+
+  <!-- ============ INTRO / TRUST ============ -->
+  <section class="section">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="kicker">Who we are</p>
+        <h2>We are guides first. A company second.</h2>
+      </div>
+      <div class="reveal">
+        <p class="lede">
+          Serengeti Guides Safari was started by guides who spent years driving for other companies. We wanted to run safaris
+          the way we would want them: unhurried, honest about what you will see, and with the person who plans your trip also
+          the person who drives it.
+        </p>
+        <a href="/about/" class="link-arrow">Our story</a>
+      </div>
+    </div>
+    <div class="wrap stats reveal">
+      <div><strong>18</strong><span>years guiding in the Serengeti</span></div>
+      <div><strong>100%</strong><span>private, never shared vehicles</span></div>
+      <div><strong>4.9</strong><span>average rating on TripAdvisor</span></div>
+      <div><strong>TALA</strong><span>licensed operator, Arusha</span></div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED SAFARIS ============ -->
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div>
+          <p class="kicker">Safaris</p>
+          <h2>Starting points, <em>not packages.</em></h2>
+        </div>
+        <a href="/safaris/" class="link-arrow">All safaris</a>
+      </div>
+      <div class="grid-3">
+        {featured.map((t, i) => <TourCard tour={t} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MIGRATION TEASER ============ -->
+  <section class="section section--dark">
+    <div class="wrap">
+      <div class="split">
+        <div class="reveal">
+          <p class="kicker">The Great Migration</p>
+          <h2>Two million animals. <em>One loop.</em> Every year.</h2>
+        </div>
+        <p class="lede reveal">
+          The herds never stop moving. Pick a month and we'll tell you exactly where they should be, and where we'd park the car.
+        </p>
+      </div>
+      <ol class="months reveal">
+        {migration.map((m, i) => (
+          <li class:list={{ 'is-now': i === monthNow }}>
+            <span class="months__m">{m.m}</span>
+            <span class="months__a">{m.area}</span>
+          </li>
+        ))}
+      </ol>
+      <a href="/great-migration/" class="btn btn--light">Month-by-month map <span class="arrow">→</span></a>
+    </div>
+  </section>
+
+  <!-- ============ GUIDES ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div>
+          <p class="kicker">Your guide</p>
+          <h2>The person next to you <em>matters most.</em></h2>
+        </div>
+        <a href="/guides/" class="link-arrow">Meet all guides</a>
+      </div>
+      <div class="grid-3">
+        {guides.map((g, i) => (
+          <figure class="guide reveal">
+            <Photo alt={g.image} tone={(['grass', 'sand', 'dusk'] as const)[i % 3]} ratio="3/4" />
+            <figcaption>
+              <p class="guide__q">“{g.quote}”</p>
+              <p class="guide__n">{g.name}<span>{g.role} · {g.years} yrs</span></p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section section--sand">
+    <div class="wrap">
+      <p class="kicker reveal">How it works</p>
+      <ol class="steps">
+        <li class="reveal"><span>01</span><h3>Tell us your dream</h3><p>Dates, who's travelling, what you hope to see. Two minutes.</p></li>
+        <li class="reveal"><span>02</span><h3>A guide writes back</h3><p>Within 24 hours, a real itinerary with real prices — not an auto-reply.</p></li>
+        <li class="reveal"><span>03</span><h3>Shape it together</h3><p>Change anything until it's right. A 30% deposit secures it.</p></li>
+        <li class="reveal"><span>04</span><h3>We meet you at the airport</h3><p>Same guide from the first hello to the last goodbye.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker reveal">From our guests</p>
+      <div class="reviews">
+        {reviews.map((r) => (
+          <blockquote class="reveal">
+            <p>“{r.text}”</p>
+            <footer>{r.name}, {r.from}<span>{r.trip} · via {r.source}</span></footer>
+          </blockquote>
+        ))}
+      </div>
+      <a href="/reviews/" class="link-arrow">Read all reviews</a>
+    </div>
+  </section>
+
+  <!-- ============ DESTINATIONS ============ -->
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div><p class="kicker">Where we go</p><h2>Northern Tanzania, <em>and the coast.</em></h2></div>
+        <a href="/destinations/" class="link-arrow">All destinations</a>
+      </div>
+      <ul class="dest">
+        {destinations.map((d, i) => (
+          <li class="reveal">
+            <a href={`/destinations/${d.slug}/`}>
+              <span class="dest__i">{String(i + 1).padStart(2, '0')}</span>
+              <span class="dest__n">{d.name}</span>
+              <span class="dest__b">{d.blurb}</span>
+              <span class="dest__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ JOURNAL ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div><p class="kicker">Journal</p><h2>Notes from the field.</h2></div>
+        <a href="/journal/" class="link-arrow">All stories</a>
+      </div>
+      <div class="grid-3">
+        {posts.map((p) => (
+          <a href={`/journal/${p.slug}/`} class="post reveal">
+            <time datetime={p.date}>{new Date(p.date).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</time>
+            <h3>{p.title}</h3>
+            <p>{p.excerpt}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: var(--bone); overflow: hidden; }
+  .hero__media { position: absolute; inset: 0; }
+  .hero__media :global(.hero__ph) { position: absolute; inset: 0; height: 100%; }
+  .hero__media :global(.photo__label) { display: none; }
+  .hero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(31,27,22,.35) 0%, rgba(31,27,22,0) 35%, rgba(31,27,22,.75) 100%); }
+  .hero__content { position: relative; z-index: 1; width: 100%; padding-bottom: clamp(3rem, 7vw, 5rem); }
+  .hero .kicker { color: var(--ochre); }
+  .hero h1 { font-size: clamp(3rem, 8.5vw, 8rem); max-width: 13ch; margin-bottom: 2rem; }
+  .hero h1 em { color: var(--ochre); }
+  .hero__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 2rem; }
+  .hero .lede { color: rgba(243,237,226,.85); max-width: 40ch; margin: 0; }
+  .hero__ctas { display: flex; align-items: center; gap: 1.75rem; }
+  .hero__now { position: absolute; z-index: 1; top: 7rem; right: var(--gutter); text-align: right; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(243,237,226,.75); border-right: 2px solid var(--ochre); padding-right: 0.9rem; }
+  .hero__now strong { display: block; font: italic 400 1.4rem/1.2 var(--serif); letter-spacing: 0; text-transform: none; color: var(--bone); }
+  @media (max-width: 700px) { .hero__now { display: none; } }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; margin-top: clamp(3rem, 7vw, 5rem); padding-top: 2rem; border-top: 1px solid var(--line); }
+  .stats strong { display: block; font: 300 clamp(2.5rem, 5vw, 3.75rem)/1 var(--serif); margin-bottom: 0.5rem; }
+  .stats span { font-size: 0.9rem; color: var(--muted); }
+
+  .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .head-row h2 { margin: 0; max-width: 16ch; }
+
+  /* Months */
+  .months { list-style: none; padding: 0; margin: clamp(3rem, 6vw, 4.5rem) 0 3rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border-top: 1px solid rgba(243,237,226,.2); }
+  .months li { padding: 1rem 0.5rem 0 0; border-left: 1px solid rgba(243,237,226,.08); padding-left: 0.5rem; }
+  .months__m { display: block; font: 400 1.3rem/1 var(--serif); margin-bottom: 0.5rem; }
+  .months__a { font-size: 0.72rem; line-height: 1.3; color: rgba(243,237,226,.55); }
+  .months .is-now { border-top: 3px solid var(--ochre); margin-top: -2px; }
+  .months .is-now .months__m { color: var(--ochre); }
+  @media (max-width: 800px) { .months { grid-template-columns: repeat(4, 1fr); row-gap: 1.5rem; } }
+
+  /* Guides */
+  .guide { margin: 0; }
+  .guide figcaption { padding-top: 1.1rem; }
+  .guide__q { font: italic 400 1.2rem/1.4 var(--serif); margin-bottom: 0.9rem; }
+  .guide__n { font-weight: 600; font-size: 0.95rem; }
+  .guide__n span { display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+
+  /* Steps */
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); counter-reset: s; }
+  .steps li { border-top: 1px solid var(--ink); padding-top: 1.25rem; }
+  .steps span { font: 300 3rem/1 var(--serif); color: var(--laterite); display: block; margin-bottom: 1rem; }
+  .steps p { color: var(--ink-2); font-size: 0.98rem; }
+
+  /* Reviews */
+  .reviews { display: grid; gap: 3rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-bottom: 3rem; }
+  .reviews blockquote { margin: 0; }
+  .reviews p { font: 400 clamp(1.3rem, 2vw, 1.6rem)/1.35 var(--serif); }
+  .reviews footer { font-weight: 600; font-size: 0.9rem; }
+  .reviews footer span { display: block; font-weight: 400; color: var(--muted); }
+
+  /* Destinations list */
+  .dest { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ink); }
+  .dest a { display: grid; grid-template-columns: 3rem 1fr 2fr 2rem; gap: 1.5rem; align-items: baseline; padding: 1.6rem 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding 0.4s var(--ease), color 0.3s; }
+  .dest a:hover { padding-left: 1rem; color: var(--laterite); }
+  .dest__i { font-size: 0.8rem; color: var(--muted); }
+  .dest__n { font: 400 clamp(1.6rem, 3vw, 2.4rem)/1.1 var(--serif); }
+  .dest__b { color: var(--ink-2); font-size: 0.95rem; }
+  @media (max-width: 760px) { .dest a { grid-template-columns: 2.2rem 1fr 1.5rem; } .dest__b { display: none; } }
+
+  /* Journal */
+  .post { text-decoration: none; display: block; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+  .post time { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .post h3 { margin-top: 0.75rem; }
+  .post:hover h3 { color: var(--laterite); }
+  .post p { color: var(--ink-2); font-size: 0.98rem; }
+</style>

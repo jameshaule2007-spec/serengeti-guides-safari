@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Photo from '../../components/Photo.astro';
+import TourCard from '../../components/TourCard.astro';
+import { destinations } from '../../data/content';
+import { tours } from '../../data/tours';
+export function getStaticPaths() {
+  return destinations.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+}
+const { d } = Astro.props;
+const key = d.name.split(' ')[0];
+const related = tours.filter((t) => t.parks.some((p) => p.includes(key))).slice(0, 3);
+---
+<Base title={d.name} description={d.blurb}>
+  <PageHead kicker="Destination" title={d.name} lede={d.blurb}>
+    <p class="facts"><span>Size: {d.size}</span><span>Best time: {d.best}</span></p>
+  </PageHead>
+  <section class="section">
+    <div class="wrap split">
+      <Photo alt={d.image} tone="sand" ratio="4/5" />
+      <div>
+        <!-- TODO: andika maelezo marefu (maneno 600–1000) kwa SEO: wanyama, malazi, jinsi ya kufika -->
+        <p class="lede">Full guide to {d.name} coming soon — wildlife, where to stay, and how we plan time here.</p>
+        <a href="/contact/" class="btn">Plan a trip here <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+  {related.length > 0 && (
+    <section class="section section--sand">
+      <div class="wrap">
+        <p class="kicker">Safaris visiting {d.name}</p>
+        <div class="grid-3">{related.map((t, i) => <TourCard tour={t} index={i} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .facts { display: flex; gap: 2rem; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+</style>

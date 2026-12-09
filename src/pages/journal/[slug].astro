@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { posts } from '../../data/content';
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+---
+<Base title={p.title} description={p.excerpt}>
+  <article class="art">
+    <div class="wrap narrow">
+      <a href="/journal/" class="back">← Journal</a>
+      <time datetime={p.date}>{new Date(p.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+      <h1>{p.title}</h1>
+      <p class="lede">{p.excerpt}</p>
+      <!-- TODO: makala kamili. Baadaye tuhamishie kwenye CMS / Markdown -->
+      <p>Article body goes here.</p>
+    </div>
+  </article>
+</Base>
+<style>
+  .art { padding-block: 9rem 6rem; }
+  .narrow { max-width: 760px; }
+  .art h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+  .back { display: block; font-size: 0.85rem; color: var(--muted); text-decoration: none; margin-bottom: 2rem; }
+  time { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+</style>

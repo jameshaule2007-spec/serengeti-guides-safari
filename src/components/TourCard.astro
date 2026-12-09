@@ -1,0 +1,28 @@
+---
+import Photo from './Photo.astro';
+import type { Tour } from '../data/tours';
+interface Props { tour: Tour; index?: number }
+const { tour, index = 0 } = Astro.props;
+const tones = ['sand', 'dusk', 'grass'] as const;
+---
+<article class="tc reveal" data-style={tour.style}>
+  <a href={`/safaris/${tour.slug}/`} class="tc__link">
+    <div class="tc__img"><Photo alt={tour.image} tone={tones[index % 3]} ratio="4/5" /></div>
+    <p class="tc__meta"><span>{tour.days} days</span><span>{tour.style}</span><span>{tour.bestMonths}</span></p>
+    <h3>{tour.title}</h3>
+    <p class="tc__sum">{tour.summary}</p>
+    <p class="tc__price">From <strong>${tour.priceFrom.toLocaleString('en-US')}</strong> pp</p>
+  </a>
+</article>
+<style>
+  .tc__link { display: block; text-decoration: none; }
+  .tc__img { overflow: hidden; margin-bottom: 1.1rem; }
+  .tc__img :global(.photo) { transition: transform 1.2s var(--ease); }
+  .tc__link:hover .tc__img :global(.photo) { transform: scale(1.03); }
+  .tc__meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+  .tc h3 { margin-bottom: 0.4rem; transition: color 0.3s; }
+  .tc__link:hover h3 { color: var(--laterite); }
+  .tc__sum { font-size: 0.98rem; color: var(--ink-2); }
+  .tc__price { font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 0.8rem; }
+  .tc__price strong { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; }
+</style>

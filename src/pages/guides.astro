@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import { guides } from '../data/content';
+---
+<Base title="Our Guides" description="Meet the Tanzanian guides behind Serengeti Guides Safari — decades of experience in the Serengeti, Ngorongoro and Tarangire.">
+  <PageHead kicker="Our guides" title="Born here. <em>Still amazed by it.</em>" lede="Every one of our guides is Tanzanian, certified, and has spent years in the parks before ever leading a guest." />
+  <section class="section">
+    <div class="wrap">
+      {guides.map((g, i) => (
+        <article class="g reveal" class:list={{ 'g--rev': i % 2 }}>
+          <Photo alt={g.image} tone={(['grass', 'dusk', 'sand'] as const)[i % 3]} ratio="4/5" />
+          <div class="g__text">
+            <p class="kicker">{g.role}</p>
+            <h2>{g.name}</h2>
+            <p class="g__q">“{g.quote}”</p>
+            <dl>
+              <div><dt>Guiding since</dt><dd>{new Date().getFullYear() - g.years}</dd></div>
+              <div><dt>Languages</dt><dd>{g.languages.join(', ')}</dd></div>
+              <div><dt>Favourite animal</dt><dd>{g.favourite}</dd></div>
+            </dl>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .g { display: grid; gap: 2.5rem; align-items: center; margin-bottom: clamp(4rem, 9vw, 7rem); }
+  @media (min-width: 900px) { .g { grid-template-columns: 5fr 6fr; gap: 5rem; } .g--rev > :first-child { order: 2; } }
+  .g__q { font: italic 400 clamp(1.3rem, 2.2vw, 1.75rem)/1.35 var(--serif); }
+  dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border-top: 1px solid var(--line); padding-top: 1.5rem; margin: 2rem 0 0; }
+  dt { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  dd { margin: 0.3rem 0 0; font-family: var(--serif); font-size: 1.1rem; }
+</style>

@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, whatsappLink } from '../data/site';
+import { tours } from '../data/tours';
+// TODO: tengeneza form kwenye Formspree / Web3Forms na weka endpoint hapa
+const FORM_ENDPOINT = 'https://formspree.io/f/your-form-id';
+---
+<Base title="Plan your safari" description="Tell us about your dream Tanzania safari. A local guide will reply within 24 hours with a tailored itinerary and price.">
+  <section class="plan">
+    <div class="wrap plan__grid">
+      <div class="plan__intro">
+        <p class="kicker">Plan my safari</p>
+        <h1>Tell us a little. <em>We'll do the rest.</em></h1>
+        <p class="lede">A guide (not a call centre) will reply within 24 hours with an itinerary and an honest price.</p>
+        <ul class="direct">
+          <li><span>WhatsApp</span><a href={whatsappLink()} target="_blank" rel="noopener">{site.phone}</a></li>
+          <li><span>Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><span>Office</span>{site.address}</li>
+        </ul>
+      </div>
+
+      <form class="form" action={FORM_ENDPOINT} method="POST" data-form>
+        <div class="progress" aria-hidden="true"><i data-bar></i></div>
+
+        <fieldset data-step="0">
+          <legend>1 / 3 — When & who</legend>
+          <div class="row">
+            <div class="field"><label for="arrival">Arrival (approx.)</label><input id="arrival" name="arrival" type="month" required /></div>
+            <div class="field"><label for="nights">Days on safari</label>
+              <select id="nights" name="days"><option>3–4</option><option selected>5–7</option><option>8–10</option><option>11+</option><option>Not sure</option></select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="adults">Adults</label><input id="adults" name="adults" type="number" min="1" value="2" /></div>
+            <div class="field"><label for="kids">Children</label><input id="kids" name="children" type="number" min="0" value="0" /></div>
+          </div>
+        </fieldset>
+
+        <fieldset data-step="1" hidden>
+          <legend>2 / 3 — What you dream of</legend>
+          <p class="hint">Choose as many as you like</p>
+          <div class="chips">
+            {['Great Migration', 'Big cats', 'Ngorongoro Crater', 'Photography', 'Honeymoon', 'Family', 'Zanzibar beach', 'Kilimanjaro', 'Cultural visit', 'Birding'].map((c) => (
+              <label class="chip"><input type="checkbox" name="interests" value={c} /><span>{c}</span></label>
+            ))}
+          </div>
+          <div class="row">
+            <div class="field"><label for="budget">Budget per person (USD)</label>
+              <select id="budget" name="budget"><option>Under $2,500</option><option selected>$2,500 – $4,000</option><option>$4,000 – $6,500</option><option>$6,500+</option></select>
+            </div>
+            <div class="field"><label for="tour">Safari you liked (optional)</label>
+              <select id="tour" name="tour"><option value="">—</option>{tours.map((t) => <option value={t.slug}>{t.title}</option>)}</select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset data-step="2" hidden>
+          <legend>3 / 3 — How to reach you</legend>
+          <div class="row">
+            <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required /></div>
+            <div class="field"><label for="country">Country</label><input id="country" name="country" autocomplete="country-name" /></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+            <div class="field"><label for="phone">WhatsApp / phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+          </div>
+          <div class="field"><label for="msg">Anything else?</label><textarea id="msg" name="message" placeholder="Celebrations, dietary needs, mobility…"></textarea></div>
+          <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off" />
+        </fieldset>
+
+        <div class="nav">
+          <button type="button" class="btn btn--ghost" data-prev hidden>← Back</button>
+          <button type="button" class="btn" data-next>Next <span class="arrow">→</span></button>
+          <button type="submit" class="btn" data-submit hidden>Send my request</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector('[data-form]') as HTMLFormElement;
+  const steps = [...form.querySelectorAll<HTMLFieldSetElement>('[data-step]')];
+  const prev = form.querySelector('[data-prev]') as HTMLButtonElement;
+  const next = form.querySelector('[data-next]') as HTMLButtonElement;
+  const submit = form.querySelector('[data-submit]') as HTMLButtonElement;
+  const bar = form.querySelector('[data-bar]') as HTMLElement;
+  let i = 0;
+  const render = () => {
+    steps.forEach((s, j) => (s.hidden = j !== i));
+    prev.hidden = i === 0;
+    next.hidden = i === steps.length - 1;
+    submit.hidden = i !== steps.length - 1;
+    bar.style.width = `${((i + 1) / steps.length) * 100}%`;
+  };
+  next.addEventListener('click', () => {
+    const invalid = [...steps[i].querySelectorAll<HTMLInputElement>('input,select,textarea')].find((el) => !el.checkValidity());
+    if (invalid) return invalid.reportValidity();
+    i++; render();
+  });
+  prev.addEventListener('click', () => { i--; render(); });
+  // ?tour=slug kutoka ukurasa wa tour
+  const t = new URLSearchParams(location.search).get('tour');
+  if (t) (form.querySelector('#tour') as HTMLSelectElement).value = t;
+  render();
+</script>
+
+<style>
+  .plan { padding-block: 9rem 6rem; }
+  .plan__grid { display: grid; gap: 4rem; }
+  @media (min-width: 1000px) { .plan__grid { grid-template-columns: 5fr 7fr; } }
+  .plan h1 { font-size: clamp(2.6rem, 5vw, 4.5rem); }
+  .direct { list-style: none; padding: 0; margin: 3rem 0 0; border-top: 1px solid var(--line); }
+  .direct li { padding: 1rem 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 7rem 1fr; }
+  .direct span { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding-top: 0.2rem; }
+  .form { background: var(--bone-2); padding: clamp(1.5rem, 4vw, 3rem); }
+  .progress { height: 2px; background: var(--line); margin-bottom: 2.5rem; }
+  .progress i { display: block; height: 100%; background: var(--laterite); transition: width 0.5s var(--ease); }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 1.75rem; }
+  legend { font: 400 1.6rem/1.2 var(--serif); margin-bottom: 1.5rem; padding: 0; }
+  .row { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .hint { font-size: 0.85rem; color: var(--muted); margin: -1rem 0 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip input { position: absolute; opacity: 0; }
+  .chip span { display: inline-block; padding: 0.6rem 1rem; border: 1px solid var(--ink-2); border-radius: 999px; font-size: 0.9rem; cursor: pointer; transition: all 0.2s; }
+  .chip input:checked + span { background: var(--ink); color: var(--bone); border-color: var(--ink); }
+  .chip input:focus-visible + span { outline: 2px solid var(--laterite); outline-offset: 2px; }
+  .nav { display: flex; justify-content: space-between; margin-top: 2.5rem; gap: 1rem; }
+  .nav [data-next], .nav [data-submit] { margin-left: auto; }
+  [hidden] { display: none !important; }
+</style>

@@ -1,0 +1,144 @@
+/* =========================================================
+   Serengeti Guides Safari — design system
+   Rangi za ardhi ya Serengeti, typography ya kimagazeti.
+   ========================================================= */
+
+:root {
+  /* Rangi */
+  --bone: #f3ede2;        /* background kuu: karatasi ya zamani */
+  --bone-2: #e9e0d0;
+  --ink: #1f1b16;         /* maandishi, usiku wa savanna */
+  --ink-2: #4a4238;
+  --muted: #7a6f60;
+  --laterite: #b4502a;    /* udongo mwekundu, CTA */
+  --laterite-dark: #8e3d1f;
+  --ochre: #d9a441;       /* nyasi kavu, accents */
+  --acacia: #4f5a32;      /* kijani cha mti wa acacia */
+  --line: rgba(31, 27, 22, 0.14);
+
+  /* Fonts */
+  --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Vipimo */
+  --wrap: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius: 2px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bone);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+::selection { background: var(--ochre); color: var(--ink); }
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5em;
+  font-variation-settings: 'SOFT' 50, 'opsz' 144;
+}
+h1 { font-size: clamp(2.75rem, 7vw, 6.5rem); }
+h2 { font-size: clamp(2rem, 4.5vw, 3.75rem); }
+h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.2; }
+em { font-style: italic; }
+h1 em, h2 em { color: var(--laterite); }
+p { margin: 0 0 1em; max-width: 62ch; }
+
+.kicker {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  margin-bottom: 1.25rem;
+}
+.kicker::before { content: ''; width: 2rem; height: 1px; background: currentColor; }
+.lede { font-size: clamp(1.15rem, 1.6vw, 1.35rem); color: var(--ink-2); line-height: 1.5; }
+
+/* ---------- Layout ---------- */
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: clamp(4rem, 10vw, 8rem); }
+.section--dark { background: var(--ink); color: var(--bone); }
+.section--dark .kicker { color: var(--ochre); }
+.section--dark .lede, .section--dark p { color: rgba(243, 237, 226, 0.78); }
+.section--sand { background: var(--bone-2); }
+.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+.split { display: grid; gap: clamp(2rem, 5vw, 5rem); grid-template-columns: 1fr; }
+@media (min-width: 900px) {
+  .split { grid-template-columns: 5fr 7fr; align-items: end; }
+  .split--rev { grid-template-columns: 7fr 5fr; }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.6em;
+  padding: 1rem 1.6rem;
+  font: 600 0.875rem/1 var(--sans);
+  letter-spacing: 0.06em; text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink); color: var(--bone);
+  cursor: pointer;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.btn:hover { background: var(--laterite); border-color: var(--laterite); }
+.btn--ghost { background: transparent; color: inherit; border-color: currentColor; }
+.btn--ghost:hover { background: var(--ink); color: var(--bone); border-color: var(--ink); }
+.btn--light { background: var(--bone); color: var(--ink); border-color: var(--bone); }
+.btn .arrow { transition: transform 0.3s var(--ease); }
+.btn:hover .arrow { transform: translateX(4px); }
+
+.link-arrow {
+  font-weight: 600; font-size: 0.9rem; letter-spacing: 0.04em;
+  text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px;
+}
+.link-arrow:hover { color: var(--laterite); }
+
+/* ---------- Grids ---------- */
+.grid-3 { display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+
+/* ---------- Page header (kurasa za ndani) ---------- */
+.page-head { padding-block: clamp(8rem, 16vw, 12rem) clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--line); }
+.page-head h1 { max-width: 14ch; }
+
+/* ---------- Reveal on scroll ---------- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Forms ---------- */
+.field { display: grid; gap: 0.4rem; }
+.field label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.field input, .field select, .field textarea {
+  font: inherit; color: var(--ink);
+  padding: 0.85rem 0; background: transparent;
+  border: 0; border-bottom: 1px solid var(--ink-2); border-radius: 0;
+}
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom-color: var(--laterite); box-shadow: 0 1px 0 var(--laterite); }
+.field textarea { min-height: 7rem; resize: vertical; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--laterite); outline-offset: 3px; }

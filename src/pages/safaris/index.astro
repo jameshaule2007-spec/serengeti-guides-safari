@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import TourCard from '../../components/TourCard.astro';
+import { tours, styles } from '../../data/tours';
+---
+<Base title="Safaris" description="Private Tanzania safaris: Great Migration, classic Northern Circuit, family, honeymoon and photography safaris. Every itinerary can be tailored.">
+  <PageHead kicker="Safaris" title="Every safari here is <em>a starting point.</em>" lede="Pick one that feels close, and we'll reshape it around your dates, budget and pace." />
+  <section class="section">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filter safaris by style">
+        {styles.map((s, i) => <button type="button" data-filter={s} aria-pressed={i === 0 ? 'true' : 'false'}>{s}</button>)}
+      </div>
+      <div class="grid-3" data-list>
+        {tours.map((t, i) => <TourCard tour={t} index={i} />)}
+      </div>
+      <p class="custom">Don't see your trip? <a href="/contact/" class="link-arrow">Design a custom safari</a></p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-list] [data-style]');
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const f = b.dataset.filter;
+      cards.forEach((c) => (c.hidden = f !== 'All' && c.dataset.style !== f));
+    })
+  );
+</script>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 3rem; }
+  .filters button { font: 500 0.85rem/1 var(--sans); padding: 0.7rem 1.1rem; background: transparent; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; color: var(--ink); }
+  .filters button:hover { border-color: var(--ink); }
+  .filters button[aria-pressed='true'] { background: var(--ink); color: var(--bone); border-color: var(--ink); }
+  .custom { margin-top: 4rem; font-family: var(--serif); font-size: 1.5rem; }
+  [hidden] { display: none !important; }
+</style>

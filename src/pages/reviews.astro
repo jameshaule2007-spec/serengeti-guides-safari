@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { reviews } from '../data/content';
+import { site } from '../data/site';
+---
+<Base title="Guest reviews" description="What guests say about their safari with Serengeti Guides Safari.">
+  <PageHead kicker="Reviews" title="In our guests' <em>own words.</em>">
+    <a href={site.social.tripadvisor} class="link-arrow" rel="noopener">See us on TripAdvisor</a>
+  </PageHead>
+  <section class="section">
+    <div class="wrap list">
+      <!-- TODO: weka TripAdvisor widget au reviews halisi -->
+      {reviews.map((r) => (
+        <blockquote class="reveal">
+          <p>“{r.text}”</p>
+          <footer>{r.name}, {r.from} <span>· {r.trip} · {r.source}</span></footer>
+        </blockquote>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .list { display: grid; gap: 4rem; max-width: 900px; }
+  blockquote { margin: 0; border-top: 1px solid var(--line); padding-top: 2rem; }
+  blockquote p { font: 400 clamp(1.5rem, 3vw, 2.2rem)/1.3 var(--serif); max-width: none; }
+  footer { font-weight: 600; }
+  footer span { font-weight: 400; color: var(--muted); }
+</style>
