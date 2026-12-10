@@ -7,6 +7,11 @@ const tones = ['sand', 'dusk', 'grass'] as const;
 const href = `/safaris/${tour.slug}/`;
 const parks = tour.parks.length > 2 ? `${tour.parks.slice(0, 2).join(', ')} +${tour.parks.length - 2}` : tour.parks.join(', ');
 ---
+<!--
+  Hali 1 (kawaida): picha inajaza kadi nzima, maandishi meupe juu ya picha.
+  Hali 2 (hover / focus / tap kwenye simu): picha inapungua juu,
+  kadi inakuwa nyeupe na maandishi meusi chini ya picha.
+-->
 <article
   class="tc reveal"
   data-style={tour.style}
@@ -18,9 +23,11 @@ const parks = tour.parks.length > 2 ? `${tour.parks.slice(0, 2).join(', ')} +${t
 >
   <div class="tc__img">
     <Photo alt={tour.image} tone={tones[index % 3]} ratio="4/3" />
-    <span class="tc__chip">{tour.days} {tour.days === 1 ? 'day' : 'days'}</span>
-    {tour.rating && <span class="tc__chip tc__chip--r" aria-label={`Rated ${tour.rating} from ${tour.reviewCount} reviews`}>★ {tour.rating.toFixed(1)}</span>}
   </div>
+  <span class="tc__chip">{tour.days} {tour.days === 1 ? 'day' : 'days'}</span>
+  {tour.rating && <span class="tc__chip tc__chip--r" aria-label={`Rated ${tour.rating} from ${tour.reviewCount} reviews`}>★ {tour.rating.toFixed(1)}</span>}
+
+  <div class="tc__space" aria-hidden="true"></div>
 
   <div class="tc__body">
     <h3><a href={href} class="tc__title">{tour.title}</a></h3>
@@ -37,101 +44,110 @@ const parks = tour.parks.length > 2 ? `${tour.parks.slice(0, 2).join(', ')} +${t
       </li>
     </ul>
 
-    <div class="tc__foot">
-      <span class="tc__cta" aria-hidden="true">View safari</span>
-      <button type="button" class="tc__fav" aria-pressed="false" aria-label={`Save ${tour.title}`} data-fav={tour.slug}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.5C1.4 7.4 3.8 4 7.3 4c2 0 3.6 1.1 4.7 2.7C13.1 5.1 14.7 4 16.7 4c3.5 0 5.9 3.4 4.6 7-1.8 4.9-9.3 9.5-9.3 9.5Z"/></svg>
-      </button>
-    </div>
+    <span class="tc__cta" aria-hidden="true">View safari</span>
   </div>
 </article>
 
 <script>
-  // Moyo: hifadhi safari unazopenda kwenye kivinjari (localStorage)
-  const KEY = 'sgs-saved';
-  const read = (): string[] => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
-  const sync = () => {
-    const saved = read();
-    document.querySelectorAll<HTMLButtonElement>('[data-fav]').forEach((b) => {
-      b.setAttribute('aria-pressed', String(saved.includes(b.dataset.fav!)));
+  // Kwenye simu (hakuna hover): tap ya kwanza inaonyesha hali 2, tap ya pili inafungua safari.
+  if (matchMedia('(hover: none)').matches) {
+    document.addEventListener('click', (e) => {
+      const card = (e.target as HTMLElement).closest<HTMLElement>('.tc');
+      if (!card || card.classList.contains('is-active')) return;
+      e.preventDefault();
+      document.querySelectorAll('.tc.is-active').forEach((c) => c.classList.remove('is-active'));
+      card.classList.add('is-active');
     });
-  };
-  document.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-fav]');
-    if (!b) return;
-    e.preventDefault();
-    const id = b.dataset.fav!;
-    const saved = read();
-    const next = saved.includes(id) ? saved.filter((s) => s !== id) : [...saved, id];
-    localStorage.setItem(KEY, JSON.stringify(next));
-    sync();
-  });
-  sync();
+  }
 </script>
 
 <style>
   .tc {
+    --pad: 10px;
+    --img-h: calc((100cqw - 2 * var(--pad)) * 0.75); /* urefu wa picha hali 2 (4:3) */
+    --t: 0.6s var(--ease);
     position: relative;
+    container-type: inline-size;
     display: flex; flex-direction: column;
+    padding: var(--pad);
     background: #fff;
     border-radius: 28px;
-    padding: 10px;
     box-shadow: 0 1px 2px rgba(31, 27, 22, 0.06), 0 12px 32px -14px rgba(31, 27, 22, 0.22);
-    transition: box-shadow 0.4s var(--ease), transform 0.4s var(--ease);
+    transition: box-shadow 0.4s var(--ease), transform 0.4s var(--ease), opacity 0.9s var(--ease);
   }
-  .tc:hover { transform: translateY(-4px); box-shadow: 0 1px 2px rgba(31, 27, 22, 0.06), 0 24px 48px -18px rgba(31, 27, 22, 0.35); }
 
-  .tc__img { position: relative; overflow: hidden; border-radius: 20px; }
-  .tc__img :global(.photo) { transition: transform 1.2s var(--ease); }
+  /* Picha: inajaza kadi (hali 1) */
+  .tc__img {
+    position: absolute; z-index: 0;
+    top: var(--pad); left: var(--pad); right: var(--pad);
+    height: calc(100% - 2 * var(--pad));
+    border-radius: 20px; overflow: hidden;
+    transition: height var(--t);
+  }
+  .tc__img :global(.photo) { position: absolute; inset: 0; aspect-ratio: auto !important; height: 100%; transition: transform 1.2s var(--ease); }
   .tc__img :global(.photo__label) { display: none; }
-  .tc:hover .tc__img :global(.photo) { transform: scale(1.05); }
+  .tc__img::after { /* giza chini ili maandishi meupe yasomeke */
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(20, 16, 12, 0) 35%, rgba(20, 16, 12, 0.55) 62%, rgba(20, 16, 12, 0.88) 100%);
+    transition: opacity var(--t);
+  }
+
+  .tc__space { aspect-ratio: 4 / 3; flex: none; }
 
   .tc__chip {
-    position: absolute; top: 12px; left: 12px;
+    position: absolute; z-index: 2; top: calc(var(--pad) + 12px); left: calc(var(--pad) + 12px);
     background: rgba(255, 255, 255, 0.92); color: var(--ink);
     backdrop-filter: blur(6px);
     font-size: 0.75rem; font-weight: 700;
     padding: 0.4rem 0.75rem; border-radius: 999px;
   }
-  .tc__chip--r { left: auto; right: 12px; }
+  .tc__chip--r { left: auto; right: calc(var(--pad) + 12px); }
 
-  .tc__body { display: flex; flex-direction: column; flex: 1; padding: 1.1rem 0.6rem 0.4rem; }
+  .tc__body {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; flex: 1;
+    padding: 1.1rem 0.9rem 0.8rem;
+    color: #fff;
+    transition: padding var(--t), color var(--t);
+  }
   .tc h3 {
     font-size: 1.3rem; font-weight: 700; text-transform: none;
     letter-spacing: -0.01em; line-height: 1.2; margin: 0 0 0.25rem;
   }
-  .tc__title { color: var(--ink); text-decoration: none; }
+  .tc__title { color: inherit; text-decoration: none; }
   /* kadi nzima inabonyezeka */
-  .tc__title::after { content: ''; position: absolute; inset: 0; border-radius: 28px; z-index: 1; }
+  .tc__title::after { content: ''; position: absolute; inset: -100vh -100vw; }
+  .tc { overflow: hidden; }
   .tc__title:focus-visible { outline: none; }
   .tc:has(.tc__title:focus-visible) { outline: 2px solid var(--laterite); outline-offset: 3px; }
 
-  .tc__sub { margin: 0 0 0.9rem; font-size: 0.88rem; color: var(--muted); }
+  .tc__sub { margin: 0 0 0.9rem; font-size: 0.88rem; color: rgba(255, 255, 255, 0.75); transition: color var(--t); }
 
-  .tc__meta { list-style: none; margin: 0 0 1.1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.85rem; color: var(--ink-2); }
+  .tc__meta { list-style: none; margin: 0 0 1.1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.85); transition: color var(--t); }
   .tc__meta li { display: flex; align-items: center; gap: 0.4rem; min-width: 0; }
-  .tc__meta strong { color: var(--ink); }
-  .tc__meta svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; color: var(--muted); }
+  .tc__meta strong { color: inherit; }
+  .tc__meta svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 
-  .tc__foot { margin-top: auto; display: flex; align-items: center; gap: 0.6rem; }
   .tc__cta {
-    flex: 1; text-align: center;
+    margin-top: auto; display: block; text-align: center;
     padding: 0.95rem 1rem; border-radius: 999px;
-    background: var(--ink); color: #fff;
+    background: #fff; color: var(--ink);
     font-size: 0.85rem; font-weight: 700;
-    transition: background 0.3s;
+    transition: background var(--t), color var(--t);
   }
-  .tc:hover .tc__cta { background: var(--laterite); }
 
-  .tc__fav {
-    position: relative; z-index: 2;
-    flex: none; width: 48px; height: 48px; border-radius: 50%;
-    display: grid; place-items: center;
-    background: #fff; border: 1px solid var(--line); cursor: pointer;
-    transition: border-color 0.3s, transform 0.2s;
+  /* ---------- Hali 2 ---------- */
+  .tc:is(:hover, :focus-within, .is-active) { transform: translateY(-4px); box-shadow: 0 1px 2px rgba(31, 27, 22, 0.06), 0 24px 48px -18px rgba(31, 27, 22, 0.35); }
+  .tc:is(:hover, :focus-within, .is-active) .tc__img { height: var(--img-h); }
+  .tc:is(:hover, :focus-within, .is-active) .tc__img::after { opacity: 0; }
+  .tc:is(:hover, :focus-within, .is-active) .tc__img :global(.photo) { transform: scale(1.05); }
+  .tc:is(:hover, :focus-within, .is-active) .tc__body { color: var(--ink); padding-left: 0.6rem; padding-right: 0.6rem; }
+  .tc:is(:hover, :focus-within, .is-active) .tc__sub { color: var(--muted); }
+  .tc:is(:hover, :focus-within, .is-active) .tc__meta { color: var(--ink-2); }
+  .tc:is(:hover, :focus-within, .is-active) .tc__cta { background: var(--ink); color: #fff; }
+  .tc:is(:hover, :focus-within, .is-active) .tc__cta:hover { background: var(--laterite); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tc, .tc * { transition-duration: 0.01s !important; }
   }
-  .tc__fav:hover { border-color: var(--laterite); }
-  .tc__fav:active { transform: scale(0.92); }
-  .tc__fav svg { width: 20px; height: 20px; fill: none; stroke: var(--laterite); stroke-width: 1.8; stroke-linejoin: round; }
-  .tc__fav[aria-pressed='true'] svg { fill: var(--laterite); }
 </style>
