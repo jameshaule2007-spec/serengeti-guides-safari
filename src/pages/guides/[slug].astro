@@ -1,0 +1,178 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import TourCard from '../../components/TourCard.astro';
+import { guides, reviews, type Guide } from '../../data/content';
+import { tours } from '../../data/tours';
+import { whatsappLink } from '../../data/site';
+
+export function getStaticPaths() {
+  return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+interface Props { guide: Guide }
+const { guide: g } = Astro.props;
+const first = g.name.split(' ')[0];
+const [given, ...rest] = g.name.split(' ');
+const year = new Date().getFullYear();
+const led = g.tours.map((s) => tours.find((t) => t.slug === s)).filter((t) => !!t).slice(0, 3);
+const said = reviews.filter((r) => r.guide === g.slug);
+const others = guides.filter((x) => x.slug !== g.slug).slice(0, 3);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: g.name,
+  jobTitle: g.role,
+  knowsLanguage: g.languages,
+  worksFor: { '@type': 'TravelAgency', name: 'Serengeti Guides Safari' },
+};
+---
+<Base title={`${g.name}, ${g.role}`} description={`${g.name} has guided in Tanzania since ${g.since}. Speaks ${g.languages.join(', ')}. ${g.quote}`} schema={schema}>
+  <!-- ============ HERO ============ -->
+  <header class="gh">
+    <div class="wrap gh__grid">
+      <div class="gh__media">
+        <Photo alt={g.image} tone={g.tone} ratio="4/5" eager />
+        <span class="gh__since"><strong>{year - g.since}</strong>years guiding</span>
+      </div>
+      <div class="gh__text">
+        <a href="/guides/" class="back">All guides</a>
+        <p class="kicker">{g.role}</p>
+        <h1>{given} <em>{rest.join(' ')}</em></h1>
+        <p class="gh__q">“{g.quote}”</p>
+        <dl class="gh__facts">
+          <div><dt>Guiding since</dt><dd>{g.since}</dd></div>
+          <div><dt>From</dt><dd>{g.home}</dd></div>
+          <div><dt>Languages</dt><dd>{g.languages.join(', ')}</dd></div>
+          <div><dt>Favourite sighting</dt><dd>{g.favourite}</dd></div>
+        </dl>
+        <ul class="gh__tags">{g.specialities.map((s) => <li>{s}</li>)}</ul>
+        <div class="gh__btns">
+          <a href={`/contact/?guide=${g.slug}`} class="btn">Travel with {first}</a>
+          <a href={whatsappLink(`Hello! I would like to travel with ${g.name}. Is ${first} free on my dates?`)} class="btn btn--ghost">Check {first}'s dates</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ STORY ============ -->
+  <section class="section">
+    <div class="wrap story">
+      <div class="reveal">
+        <p class="kicker">About {first}</p>
+        <h2>In the field <em>since {g.since}.</em></h2>
+        {g.bio.map((p) => <p class="story__p">{p}</p>)}
+      </div>
+      <aside class="reveal story__side">
+        <h3>Training & licences</h3>
+        <ul class="certs">{g.certs.map((c) => <li>{c}</li>)}</ul>
+        <h3>Knows best</h3>
+        <ul class="parks">{g.parks.map((p) => <li>{p}</li>)}</ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ BEST SIGHTING ============ -->
+  <section class="section section--dark">
+    <div class="wrap sight reveal">
+      <p class="kicker">{first}'s best day in the bush</p>
+      <h2>{g.sighting.title}</h2>
+      <p class="lede">{g.sighting.text}</p>
+    </div>
+  </section>
+
+  <!-- ============ TOURS ============ -->
+  {led.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="head-row reveal">
+          <div><p class="kicker">Ride with {first}</p><h2>Safaris {first} <em>often leads.</em></h2></div>
+          <a href="/safaris/" class="link-arrow">All safaris</a>
+        </div>
+        <div class="grid-3">{led.map((t, i) => <TourCard tour={t!} index={i} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <!-- ============ REVIEWS ============ -->
+  {said.length > 0 && (
+    <section class="section section--sand">
+      <div class="wrap">
+        <p class="kicker reveal">Guests on {first}</p>
+        <div class="said">
+          {said.map((r) => (
+            <blockquote class="reveal">
+              <p>“{r.text}”</p>
+              <footer>{r.name}, {r.from}<span>{r.trip} · via {r.source}</span></footer>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ============ OTHER GUIDES ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div><p class="kicker">The rest of the team</p><h2>Meet <em>the others.</em></h2></div>
+        <a href="/guides/" class="link-arrow">All guides</a>
+      </div>
+      <div class="others">
+        {others.map((o) => (
+          <a href={`/guides/${o.slug}/`} class="oc reveal">
+            <Photo alt={o.image} tone={o.tone} ratio="1/1" />
+            <div><p>{o.role}</p><h3>{o.name}</h3><span>{o.languages.join(' · ')}</span></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .gh { padding-top: clamp(7rem, 12vw, 9rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .gh__grid { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 900px) { .gh__grid { grid-template-columns: 5fr 6fr; gap: 5rem; } }
+  .gh__media { position: relative; }
+  .gh__since { position: absolute; top: 0; left: 0; z-index: 2; background: var(--ink); color: var(--bone); padding: 0.8rem 1rem; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; line-height: 1.1; }
+  .gh__since strong { display: block; font-size: 1.9rem; letter-spacing: 0; }
+  .back { display: block; width: max-content; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--muted); margin-bottom: 1.5rem; }
+  .back:hover { color: var(--laterite); }
+  .gh__q { font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.45; color: var(--ink-2); }
+  .gh__facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem 2rem; margin: 2rem 0 1.5rem; padding: 1.5rem 0 0; border-top: 1px solid var(--line); }
+  .gh__facts dt { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .gh__facts dd { margin: 0.25rem 0 0; font-size: 1rem; font-weight: 500; }
+  .gh__tags { list-style: none; padding: 0; margin: 0 0 2rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .gh__tags li { font-size: 0.78rem; font-weight: 600; padding: 0.4rem 0.8rem; background: var(--bone-2); border-radius: 999px; }
+  .gh__btns { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+  .story { display: grid; gap: 3rem; }
+  @media (min-width: 900px) { .story { grid-template-columns: 7fr 4fr; gap: 6rem; } }
+  .story__p { font-size: 1.08rem; color: var(--ink-2); }
+  .story__side { background: #fff; padding: 2rem; align-self: start; }
+  .story__side h3 { margin-bottom: 1rem; }
+  .story__side ul { list-style: none; padding: 0; margin: 0 0 2rem; }
+  .story__side ul:last-child { margin-bottom: 0; }
+  .certs li { position: relative; padding-left: 1.2rem; margin-bottom: 0.7rem; font-size: 0.95rem; }
+  .certs li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 0.5rem; height: 0.5rem; background: var(--laterite); }
+  .parks { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .parks li { font-size: 0.8rem; font-weight: 600; padding: 0.4rem 0.8rem; border: 1px solid var(--ink-2); border-radius: 999px; }
+
+  .sight { max-width: 52rem; }
+  .sight h2 { color: var(--bone); }
+  .sight .lede { color: rgba(243, 237, 226, 0.82); }
+
+  .said { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .said blockquote { margin: 0; background: #fff; padding: 2rem; }
+  .said p { font-size: 1.1rem; line-height: 1.55; }
+  .said footer { font-weight: 600; font-size: 0.92rem; }
+  .said footer span { display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+
+  .others { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .oc { display: grid; grid-template-columns: 110px 1fr; gap: 1.2rem; align-items: center; background: #fff; text-decoration: none; color: inherit; transition: background 0.2s; }
+  .oc:hover { background: var(--bone-2); }
+  .oc div { padding-right: 1rem; }
+  .oc p { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--laterite); margin: 0 0 0.3rem; }
+  .oc h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+  .oc span { font-size: 0.82rem; color: var(--muted); }
+</style>

@@ -196,14 +196,14 @@ const now = migration[monthNow];
         <a href="/guides/" class="link-arrow">Meet all guides</a>
       </div>
       <div class="grid-3">
-        {guides.map((g, i) => (
-          <figure class="guide reveal">
-            <Photo alt={g.image} tone={(['grass', 'sand', 'dusk'] as const)[i % 3]} ratio="3/4" />
-            <figcaption>
+        {guides.slice(0, 3).map((g) => (
+          <a href={`/guides/${g.slug}/`} class="guide reveal">
+            <Photo alt={g.image} tone={g.tone} ratio="3/4" />
+            <div class="guide__cap">
               <p class="guide__q">“{g.quote}”</p>
-              <p class="guide__n">{g.name}<span>{g.role} · {g.years} yrs</span></p>
-            </figcaption>
-          </figure>
+              <p class="guide__n">{g.name}<span>{g.role} · {new Date().getFullYear() - g.since} yrs</span></p>
+            </div>
+          </a>
         ))}
       </div>
     </div>
@@ -257,7 +257,7 @@ const now = migration[monthNow];
         ))}
       </ul>
       <div class="reviews">
-        {reviews.map((r) => (
+        {reviews.slice(0, 3).map((r) => (
           <blockquote class="reveal">
             <p>“{r.text}”</p>
             <footer>{r.name}, {r.from}<span>{r.trip} · via {r.source}</span></footer>
@@ -345,8 +345,6 @@ const now = migration[monthNow];
   .stats strong { display: block; font: 300 clamp(2.5rem, 5vw, 3.75rem)/1 var(--serif); margin-bottom: 0.5rem; }
   .stats span { font-size: 0.9rem; color: var(--muted); }
 
-  .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
-  .head-row h2 { margin: 0; max-width: 16ch; }
 
   /* Months */
   .months { list-style: none; padding: 0; margin: clamp(3rem, 6vw, 4.5rem) 0 3rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border-top: 1px solid rgba(243,237,226,.2); }
@@ -358,8 +356,11 @@ const now = migration[monthNow];
   @media (max-width: 800px) { .months { grid-template-columns: repeat(4, 1fr); row-gap: 1.5rem; } }
 
   /* Guides */
-  .guide { margin: 0; }
-  .guide figcaption { padding-top: 1.1rem; }
+  .guide { margin: 0; display: block; text-decoration: none; color: inherit; }
+  .guide :global(.photo) { transition: opacity 0.3s; }
+  .guide:hover :global(.photo) { opacity: 0.9; }
+  .guide:hover .guide__n { color: var(--laterite); }
+  .guide__cap { padding-top: 1.1rem; }
   .guide__q { font: italic 400 1.2rem/1.4 var(--serif); margin-bottom: 0.9rem; }
   .guide__n { font-weight: 600; font-size: 0.95rem; }
   .guide__n span { display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; }

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { site, whatsappLink } from '../data/site';
 import { tours } from '../data/tours';
+import { guides } from '../data/content';
 // TODO: tengeneza form kwenye Formspree / Web3Forms na weka endpoint hapa
 const FORM_ENDPOINT = 'https://formspree.io/f/your-form-id';
 ---
@@ -50,6 +51,9 @@ const FORM_ENDPOINT = 'https://formspree.io/f/your-form-id';
             </div>
             <div class="field"><label for="tour">Safari you liked (optional)</label>
               <select id="tour" name="tour"><option value="">—</option>{tours.map((t) => <option value={t.slug}>{t.title}</option>)}</select>
+            </div>
+            <div class="field"><label for="guide">Preferred guide (optional)</label>
+              <select id="guide" name="guide"><option value="">No preference</option>{guides.map((g) => <option value={g.slug}>{g.name}</option>)}</select>
             </div>
           </div>
         </fieldset>
@@ -102,12 +106,17 @@ const FORM_ENDPOINT = 'https://formspree.io/f/your-form-id';
   // ?tour=slug kutoka ukurasa wa tour
   const t = new URLSearchParams(location.search).get('tour');
   if (t) (form.querySelector('#tour') as HTMLSelectElement).value = t;
+  // ?guide=slug kutoka ukurasa wa mwongozaji
+  const gd = new URLSearchParams(location.search).get('guide');
+  if (gd) (form.querySelector('#guide') as HTMLSelectElement).value = gd;
   render();
 </script>
 
 <style>
   .plan { padding-block: 9rem 6rem; }
   .plan__grid { display: grid; gap: 4rem; }
+  .plan__grid > * { min-width: 0; }
+  .direct a { overflow-wrap: anywhere; }
   @media (min-width: 1000px) { .plan__grid { grid-template-columns: 5fr 7fr; } }
   .plan h1 { font-size: clamp(2.6rem, 5vw, 4.5rem); }
   .direct { list-style: none; padding: 0; margin: 3rem 0 0; border-top: 1px solid var(--line); }
@@ -118,6 +127,8 @@ const FORM_ENDPOINT = 'https://formspree.io/f/your-form-id';
   .progress i { display: block; height: 100%; background: var(--laterite); transition: width 0.5s var(--ease); }
   fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 1.75rem; }
   legend { font: 400 1.6rem/1.2 var(--serif); margin-bottom: 1.5rem; padding: 0; }
+  .row > * { min-width: 0; }
+  .row select { max-width: 100%; }
   .row { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
   .hint { font-size: 0.85rem; color: var(--muted); margin: -1rem 0 0; }
   .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
