@@ -1,0 +1,30 @@
+/* contact: styles za ukurasa huu tu (ndani ya <main>) */
+:where(main) .plan { padding-block: 9rem 6rem; }
+:where(main) .plan__grid { display: grid; gap: 4rem; }
+:where(main) .plan__grid > * { min-width: 0; }
+:where(main) .direct a { overflow-wrap: anywhere; }
+@media (min-width: 1000px) {
+  :where(main) .plan__grid { grid-template-columns: 5fr 7fr; }
+}
+:where(main) .plan h1 { font-size: clamp(2.6rem, 5vw, 4.5rem); }
+:where(main) .direct { list-style: none; padding: 0; margin: 3rem 0 0; border-top: 1px solid var(--line); }
+:where(main) .direct li { padding: 1rem 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 7rem 1fr; }
+:where(main) .direct span { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding-top: 0.2rem; }
+:where(main) .form { background: var(--bone-2); padding: clamp(1.5rem, 4vw, 3rem); }
+:where(main) .progress { height: 2px; background: var(--line); margin-bottom: 2.5rem; }
+:where(main) .progress i { display: block; height: 100%; background: var(--laterite); transition: width 0.5s var(--ease); }
+:where(main) fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 1.75rem; }
+:where(main) legend { font: 400 1.6rem/1.2 var(--serif); margin-bottom: 1.5rem; padding: 0; }
+:where(main) .row > * { min-width: 0; }
+:where(main) .row select { max-width: 100%; }
+:where(main) .row { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+:where(main) .hint { font-size: 0.85rem; color: var(--muted); margin: -1rem 0 0; }
+:where(main) .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+:where(main) .chip input { position: absolute; opacity: 0; }
+:where(main) .chip span { display: inline-block; padding: 0.6rem 1rem; border: 1px solid var(--ink-2); border-radius: 999px; font-size: 0.9rem; cursor: pointer; transition: all 0.2s; }
+:where(main) .chip input:checked + span { background: var(--ink); color: var(--bone); border-color: var(--ink); }
+:where(main) .chip input:focus-visible + span { outline: 2px solid var(--laterite); outline-offset: 2px; }
+:where(main) .nav { display: flex; justify-content: space-between; margin-top: 2.5rem; gap: 1rem; }
+:where(main) .nav [data-next], :where(main) .nav [data-submit] { margin-left: auto; }
+:where(main) [hidden] { display: none !important; }
+:where(main) .form--sent h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); }

@@ -1,0 +1,2 @@
+/* destination: styles za ukurasa huu tu (ndani ya <main>) */
+:where(main) .facts { display: flex; gap: 2rem; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }

@@ -1,0 +1,6 @@
+/* post: styles za ukurasa huu tu (ndani ya <main>) */
+:where(main) .art { padding-block: 9rem 6rem; }
+:where(main) .narrow { max-width: 760px; }
+:where(main) .art h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+:where(main) .back { display: block; font-size: 0.85rem; color: var(--muted); text-decoration: none; margin-bottom: 2rem; }
+:where(main) time { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }

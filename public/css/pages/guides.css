@@ -1,0 +1,74 @@
+/* guides: styles za ukurasa huu tu (ndani ya <main>) */
+:where(main) .gstats { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.5rem; }
+:where(main) .gstats strong { display: block; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; color: var(--laterite); line-height: 1; }
+:where(main) .gstats span { display: block; margin-top: 0.4rem; font-size: 0.85rem; color: var(--muted); max-width: 20ch; }
+:where(main) .gfilter { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
+:where(main) .gfilter__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+:where(main) .gchip { font: 500 0.85rem/1 var(--sans); padding: 0.7rem 1.1rem; border: 1px solid var(--ink-2); background: transparent; color: var(--ink); border-radius: 999px; cursor: pointer; transition: background 0.2s, color 0.2s; }
+:where(main) .gchip:hover { background: var(--bone-2); }
+:where(main) .gchip.is-on { background: var(--ink); color: var(--bone); border-color: var(--ink); }
+:where(main) .gfilter__lang { display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+:where(main) .gfilter__lang select { font: 500 0.9rem var(--sans); padding: 0.65rem 2.2rem 0.65rem 1rem; border: 1px solid var(--ink-2); border-radius: 999px; background: var(--bone); color: var(--ink); text-transform: none; letter-spacing: 0; }
+:where(main) .gcount { margin: 1.5rem 0 2rem; font-size: 0.9rem; color: var(--muted); }
+:where(main) .gcount strong { color: var(--ink); }
+:where(main) .gcards { display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+:where(main) .gc { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: #fff; }
+:where(main) .gc[hidden] { display: none; }
+:where(main) .gc__media { position: relative; overflow: hidden; }
+:where(main) .gc__media .photo { transition: transform 0.8s var(--ease); }
+:where(main) .gc:hover .gc__media .photo { transform: scale(1.04); }
+:where(main) .gc__since { position: absolute; top: 0; left: 0; z-index: 2; background: var(--ink); color: var(--bone); padding: 0.65rem 0.85rem; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; line-height: 1.1; }
+:where(main) .gc__since strong { display: block; font-size: 1.5rem; letter-spacing: 0; }
+:where(main) .gc__body { padding: 1.4rem 1.4rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
+:where(main) .gc__role { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--laterite); margin: 0 0 0.5rem; }
+:where(main) .gc h3 { font-size: 1.35rem; margin-bottom: 0.7rem; }
+:where(main) .gc__q { font-size: 0.98rem; color: var(--ink-2); line-height: 1.5; }
+:where(main) .gc__tags { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+:where(main) .gc__tags li { font-size: 0.75rem; font-weight: 600; padding: 0.35rem 0.7rem; background: var(--bone-2); border-radius: 999px; }
+:where(main) .gc__lang { font-size: 0.88rem; margin-bottom: 1.3rem; }
+:where(main) .gc__lang span { display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
+:where(main) .gc__cta { margin-top: auto; align-self: flex-start; background: var(--ink); color: var(--bone); padding: 0.85rem 1.4rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.2s; }
+:where(main) .gc:hover .gc__cta { background: var(--laterite); }
+:where(main) .gempty { margin-top: 1rem; padding: 2rem; background: var(--bone-2); max-width: none; }
+:where(main) .path { list-style: none; padding: 0; margin: clamp(3rem, 6vw, 4.5rem) 0 0; display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+:where(main) .path span { display: block; font-size: 2.6rem; font-weight: 700; color: var(--ochre); line-height: 1; margin-bottom: 1rem; }
+:where(main) .path h3 { color: var(--bone); }
+:where(main) .path p { color: rgba(243, 237, 226, 0.72); font-size: 0.98rem; }
+:where(main) .veh { display: grid; gap: 3rem; align-items: center; }
+@media (min-width: 900px) {
+  :where(main) .veh { grid-template-columns: 6fr 5fr; gap: 5rem; }
+}
+:where(main) .veh__list { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.3rem 1.5rem; }
+:where(main) .veh__list strong { display: block; font-size: 0.95rem; }
+:where(main) .veh__list strong::before { content: ''; display: inline-block; width: 0.5rem; height: 0.5rem; background: var(--laterite); margin-right: 0.6rem; vertical-align: 0.12em; }
+:where(main) .veh__list span { display: block; font-size: 0.88rem; color: var(--muted); padding-left: 1.1rem; }
+:where(main) .team__lede { max-width: 38ch; margin: 0; font-size: 1.05rem; }
+:where(main) .team { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+:where(main) .team figure { margin: 0; }
+:where(main) .team figcaption { padding-top: 1rem; }
+:where(main) .team strong { display: block; font-size: 1.02rem; }
+:where(main) .team span { display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--laterite); margin: 0.25rem 0 0.5rem; }
+:where(main) .team p { font-size: 0.92rem; color: var(--ink-2); margin: 0; }
+:where(main) .grev { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+:where(main) .grev blockquote { margin: 0; background: #fff; padding: 2rem; display: flex; flex-direction: column; }
+:where(main) .grev p { font-size: 1.05rem; line-height: 1.55; flex: 1; }
+:where(main) .grev footer { font-weight: 600; font-size: 0.92rem; }
+:where(main) .grev footer span { display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+:where(main) .grev footer a { display: inline-block; margin-top: 0.9rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--laterite); }
+:where(main) .gcta { background: var(--laterite); color: var(--bone); padding-block: clamp(3.5rem, 8vw, 6rem); }
+:where(main) .gcta__in { display: grid; gap: 2rem; align-items: end; }
+@media (min-width: 900px) {
+  :where(main) .gcta__in { grid-template-columns: 7fr 5fr; }
+}
+:where(main) .gcta h2 em { color: var(--ink) !important; }
+:where(main) .gcta p { color: rgba(243, 237, 226, 0.85); }
+:where(main) .gcta__btns { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: flex-start; }
+@media (min-width: 900px) {
+  :where(main) .gcta__btns { justify-content: flex-end; }
+}
+:where(main) .gcta .btn--ghost:hover { background: var(--ink); border-color: var(--ink); }
+@media (max-width: 600px) {
+  :where(main) .gc__media .photo { aspect-ratio: 4/3 !important; }
+  :where(main) .team { grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; }
+  :where(main) .team p { font-size: 0.85rem; }
+}

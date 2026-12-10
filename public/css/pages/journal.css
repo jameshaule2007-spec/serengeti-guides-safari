@@ -1,0 +1,11 @@
+/* journal: styles za ukurasa huu tu (ndani ya <main>) */
+:where(main) .pl { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ink); }
+:where(main) .pl a { display: grid; gap: 0.5rem 3rem; padding: 2rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+@media (min-width: 800px) {
+  :where(main) .pl a { grid-template-columns: 10rem 1fr; }
+  :where(main) .pl p { grid-column: 2; }
+}
+:where(main) .pl time { font-size: 0.8rem; color: var(--muted); padding-top: 0.6rem; }
+:where(main) .pl h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin: 0; }
+:where(main) .pl a:hover h2 { color: var(--laterite); }
+:where(main) .pl p { color: var(--ink-2); margin: 0; }

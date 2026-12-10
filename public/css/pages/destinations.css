@@ -1,0 +1,5 @@
+/* destinations: styles za ukurasa huu tu (ndani ya <main>) */
+:where(main) .d { text-decoration: none; }
+:where(main) .d h2 { font-size: 2rem; margin-top: 1.25rem; }
+:where(main) .d:hover h2 { color: var(--laterite); }
+:where(main) .d p { color: var(--ink-2); font-size: 0.98rem; }

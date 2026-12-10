@@ -1,0 +1,99 @@
+<?php
+
+namespace App\Support;
+
+/**
+ * Menu kuu (mega menu). Vipengele vyenye 'mega' vinafungua paneli pana:
+ * picha kushoto + safu za links.
+ */
+class Menu
+{
+    public static function items(): array
+    {
+        $popular = Content::tours()->where('featured', true)->take(3);
+        $destinations = Content::destinations();
+
+        return [
+            [
+                'label' => 'Safaris',
+                'href' => '/safaris',
+                'mega' => [
+                    'image' => 'Guide pointing out a lion to guests from the vehicle',
+                    'tone' => 'dusk',
+                    'caption' => 'Every safari is private and can be changed around you.',
+                    'cta' => ['label' => 'See all safaris', 'href' => '/safaris'],
+                    'columns' => [
+                        [
+                            'title' => 'By comfort',
+                            'links' => array_map(fn ($l) => ['label' => $l['title'], 'href' => '/safaris?level='.rawurlencode($l['key']), 'note' => $l['tag']], Content::levels()),
+                        ],
+                        [
+                            'title' => 'By length',
+                            'links' => [
+                                ['label' => 'Short safaris', 'href' => '/safaris?days=1-3', 'note' => '1 – 3 days'],
+                                ['label' => 'Classic safaris', 'href' => '/safaris?days=4-6', 'note' => '4 – 6 days'],
+                                ['label' => 'Long journeys', 'href' => '/safaris?days=7-99', 'note' => '7+ days'],
+                            ],
+                        ],
+                        [
+                            'title' => 'By style',
+                            'links' => [
+                                ['label' => 'Great Migration', 'href' => '/safaris?style=Migration'],
+                                ['label' => 'Honeymoon', 'href' => '/safaris?style=Honeymoon'],
+                                ['label' => 'Family', 'href' => '/safaris?style=Family'],
+                                ['label' => 'Photography', 'href' => '/safaris?style=Photography'],
+                                ['label' => 'Kilimanjaro climbs', 'href' => '/safaris?style=Kilimanjaro'],
+                                ['label' => 'Day trips from Arusha', 'href' => '/safaris?style=Day+trip'],
+                                ['label' => 'Custom safari', 'href' => '/contact'],
+                            ],
+                        ],
+                        [
+                            'title' => 'Most popular',
+                            'links' => $popular->map(fn ($t) => ['label' => $t['title'], 'href' => "/safaris/{$t['slug']}", 'note' => "{$t['days']} days · ".price_range($t)])->values()->all(),
+                        ],
+                    ],
+                ],
+            ],
+            ['label' => 'Great Migration', 'href' => '/great-migration'],
+            [
+                'label' => 'Destinations',
+                'href' => '/destinations',
+                'mega' => [
+                    'image' => 'Lone acacia on the Serengeti plains at golden hour',
+                    'tone' => 'sand',
+                    'caption' => 'Northern Tanzania’s great parks, and the Indian Ocean coast.',
+                    'cta' => ['label' => 'All destinations', 'href' => '/destinations'],
+                    'columns' => [
+                        [
+                            'title' => 'National parks',
+                            'links' => $destinations->where('slug', '!=', 'zanzibar')->map(fn ($d) => ['label' => $d['name'], 'href' => "/destinations/{$d['slug']}", 'note' => "Best: {$d['best']}"])->values()->all(),
+                        ],
+                        [
+                            'title' => 'Beach & islands',
+                            'links' => $destinations->where('slug', 'zanzibar')->map(fn ($d) => ['label' => $d['name'], 'href' => "/destinations/{$d['slug']}", 'note' => 'Safari & beach combos'])->values()->all(),
+                        ],
+                        [
+                            'title' => 'Plan around nature',
+                            'links' => [
+                                ['label' => 'Migration month by month', 'href' => '/great-migration'],
+                                ['label' => 'Best time to visit', 'href' => '/journal/best-time-to-visit-serengeti'],
+                                ['label' => 'What to pack', 'href' => '/journal/what-to-pack-for-safari'],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            ['label' => 'Our Guides', 'href' => '/guides'],
+            ['label' => 'Journal', 'href' => '/journal'],
+            ['label' => 'About', 'href' => '/about'],
+        ];
+    }
+
+    /** Je, ukurasa wa sasa uko chini ya link hii? */
+    public static function isActive(string $href): bool
+    {
+        $path = '/'.ltrim(request()->path(), '/');
+
+        return $path === $href || str_starts_with($path, rtrim($href, '/').'/');
+    }
+}

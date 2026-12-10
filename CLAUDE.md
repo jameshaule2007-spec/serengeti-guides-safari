@@ -10,35 +10,41 @@ This file is the memory of the whole project. Read it first in every new session
 - The client often sends a screenshot plus a short instruction ("toa hivi", "badilisha hii"). Change exactly what they pointed at, then report back in Swahili.
 
 ## Repo, hosting, workflow
-- GitHub: https://github.com/jameshaule2007-spec/serengeti-guides-safari (branch `main`, pushes go straight to main).
-- Hosting: Vercel, connected by the client to the repo. Every push to main updates the site by itself.
+- GitHub: https://github.com/jameshaule2007-spec/serengeti-guides-safari. Branch `main` = the old **Astro** site (still live on Vercel).
+  Branch `laravel` = the **Laravel** version (stage 7). Do not merge `laravel` into main until the client has PHP hosting:
+  Vercel cannot run Laravel, so merging would break the live site.
+- Hosting: Vercel (Astro, main). Laravel needs PHP 8.3 hosting (cPanel, Forge + VPS, Laravel Cloud, Railway/Render), document root `public/`.
 - Push with: `git -c push.negotiate=true push origin main`. A "push negotiation failed" warning is harmless.
 - Cloud environment: "serengeti-guides-safari" (personal). Allowed hosts include serengetismile.com, suricatasafaris.com and www.safaribookings.com, so the reference sites can be fetched with curl.
-- Verify every change: `npm run build`, then `npx astro preview --port 4321` plus a Playwright script (screenshots, page errors, mobile 390px overflow), then `pkill -f "astro preview"`.
+- Verify every change (Laravel): `php artisan test`, then `php artisan serve --port=8000` plus a Playwright script (screenshots, page errors, mobile 390px overflow), then stop the server.
+- `composer install` in the cloud: GitHub zip downloads are blocked, Composer falls back to git source (slow but works). Use `COMPOSER_ALLOW_SUPERUSER=1`.
 - If a Bash heredoc contains `${...}` and gets blocked, write a Python script in the scratchpad and run it.
-- Do not run `npx astro check`: it tries to install a package and hangs.
 
-## Tech stack
-- **Astro 7.x** (static) + `@astrojs/sitemap`, plain CSS (design tokens in `src/styles/global.css`), TypeScript data files.
-- No Tailwind, no CMS yet. A CMS (Decap/Sanity) is planned as a later stage.
-- **No database (deliberate).** All content lives in TS data files and is built into static HTML (fast, secure, free on Vercel, good for SEO). The client asked about this and was told:
-  1. next step for editing content themselves = a CMS (Decap or Sanity, recommended);
-  2. forms = Formspree (email, no database);
-  3. a real database (Supabase/PostgreSQL) only when we add bookings with dates, online payments or customer accounts.
+## Tech stack (Laravel, branch `laravel`)
+- **Laravel 13** (PHP 8.3), Blade views, plain CSS in `public/css` (no Vite, no npm), plain JS in `public/js`.
+- **No database (deliberate).** Content lives in PHP array files `resources/data/*.php`, read by `App\Support\Content`.
+  Sessions/cache use files (`SESSION_DRIVER=file`). A real database only when we add bookings, payments or accounts.
+- Forms are handled by Laravel itself (`ContactController`): "Plan my safari" (3 steps, validation, honeypot `_gotcha`,
+  throttle 5/min) and newsletter. Both email the address in `site.php` via `MAIL_*` in `.env` (default `log` = written to storage/logs).
+- CSS scoping: Astro scoped styles became `:where(main) .x` (page CSS, only inside `<main>`), `:where(.hdr) .x` (header), `:where(.ftr) .x` (footer).
+  `:where()` adds no specificity, so the look is identical. Watch for page rules like `.x span` that also hit `<x-photo>` labels or `.money` prices.
 
 ## Structure
 ```
-src/data/site.ts      site info (phone/WhatsApp/email/licence are TODO), nav, whatsappLink(),
-                      platforms (SafariBookings/TripAdvisor/Google ratings, TODO real),
-                      hours (office hours), currencies (USD/EUR/GBP rates)
-src/data/tours.ts     Tour type, 14 sample tours, styles, levels, usd(), priceRange()
-src/data/content.ts   guides (6 sample) + officeTeam/vehicle/guidePath, destinations (5), reviews, migration (12 months), posts, faqs
-src/components/       Header (mega menu), Footer, TourCard, Photo (placeholder), Price,
-                      CurrencySelect, WhatsAppFab, PageHead
-src/layouts/Base.astro  SEO meta, JSON-LD, Montserrat font, reveal + currency scripts
-src/pages/            index, safaris/index + [slug], great-migration, destinations/index + [slug],
-                      guides, about, reviews, journal/index + [slug], contact (3-step form), faq,
-                      terms, privacy, 404
+resources/data/site.php     site info (phone/WhatsApp/email/licence TODO), platforms, hours, currencies
+resources/data/tours.php    levels, styles, 14 sample tours
+resources/data/content.php  guides, specialities, officeTeam, vehicle, guidePath, destinations, reviews, migration, posts, faqs
+app/Support/Content.php     reads the data files (Content::tours(), Content::guide($slug), ...)
+app/Support/Menu.php        mega menu items + isActive()
+app/helpers.php             usd(), price_range(), whatsapp_link(), pad2(), park_key()
+app/Http/Controllers/       PageController (all pages + sitemap.xml), ContactController (contact + newsletter)
+routes/web.php              URLs without trailing slash (/safaris, /safaris/{slug}, /guides/{slug}, /contact?tour=&guide=)
+resources/views/components/ layout (SEO, JSON-LD, `page` prop = page CSS file), photo, price, tour-card, page-head, currency-select
+resources/views/partials/   header (mega menu), footer (newsletter form), whatsapp-fab
+resources/views/pages/      home, safaris/{index,show}, migration, destinations/{index,show}, guides/{index,show},
+                            about, reviews, journal/{index,show}, contact, faq, legal; errors/404
+public/css/app.css + public/css/pages/*.css, public/js/{app,safaris,guides,contact,migration}.js
+tests/Feature/ExampleTest.php  every page loads, 404, contact form sends + validates
 ```
 
 ## Design decisions the client has approved (do not change without being asked)
@@ -67,17 +73,19 @@ src/pages/            index, safaris/index + [slug], great-migration, destinatio
 
 6. **Guides section (latest, pushed 205c793):** `/guides/` (stats, filter by speciality + language, sharp guide cards linking to `/guides/[slug]/`, "How a guide is made" path, vehicle features (from Serengeti Smile "Our Vehicles"), office team (from Serengeti Smile "Our Team"), reviews naming the guide, request-a-guide CTA). Each guide page: bio, licences, parks, best sighting, tours they lead, their reviews, other guides, `Travel with X` goes to `/contact/?guide=slug` (contact form has a "Preferred guide" select). Data: `guides`, `officeTeam`, `vehicle`, `guidePath`, `specialities` in content.ts; reviews have a `guide` slug. `.head-row` now lives in global.css.
 
+7. **Laravel (branch `laravel`):** the whole Astro site rebuilt in Laravel with the same look (screenshots of all 15 pages compared pixel by pixel with the Astro build, desktop + 390px), plus working server-side forms. Astro files removed on that branch; main is untouched.
+
 ## Next steps suggested to the client
 - Stage 3: working forms (Formspree), domain on Vercel, SEO (Search Console, Google Business, share images), image compression.
 - Then: CMS, online payments (deposit via card/Pesapal), German/French versions.
 - The client still has to send real content (see TODO below) before launch.
 
 ## Still TODO (waiting on the client)
-- Real photos, videos and logo. Every `<Photo>` without `src` is a placeholder: put files in `public/images/` and pass `src`.
-- WhatsApp number, phone, email and TALA licence (`site.ts`).
+- Real photos, videos and logo. Every `<x-photo>` without `src` is a placeholder: put files in `public/images/` and pass `src`.
+- WhatsApp number, phone, email and TALA licence (`resources/data/site.php`).
 - Real tours and prices, guides (name, photo, start year, languages, specialities, best sighting per guide; office team too), reviews, and real ratings/links for the platforms. **All current content is sample data.**
-- Formspree/Web3Forms endpoint for `contact.astro` (`FORM_ENDPOINT`) and the newsletter (`NEWSLETTER_ENDPOINT` in Footer.astro).
-- Buying the domain and connecting it in Vercel (Settings, Domains).
+- SMTP settings in `.env` so form emails reach the inbox; later connect the newsletter to Mailchimp/Brevo (TODO in ContactController).
+- Buying the domain and PHP hosting for the Laravel version; then merge `laravel` into main.
 - Later stages: CMS, online payments (Stripe/PayPal/Pesapal deposits), more languages, Google Analytics/Search Console.
 
 ## Privacy
