@@ -1,0 +1,73 @@
+# CLAUDE.md: Project memory for Serengeti Guides Safari
+
+This file is the memory of the whole project. Read it first in every new session.
+
+## Client and language
+- The client is the owner of the tour company **SERENGETI GUIDES SAFARI** (domain: serengetiguidessafari.com, not yet bought or connected).
+- **The client writes in Swahili. Always reply in Swahili**, short and clear, with no technical jargon unless needed.
+- The site's content (what visitors read) is in **English**. Code comments are in Swahili.
+- Goal: a site that looks **strong, modern, and not AI-made**. No purple gradients, stock icons, or AI phrases like "Unlock your adventure".
+- The client often sends a screenshot plus a short instruction ("toa hivi", "badilisha hii"). Change exactly what they pointed at, then report back in Swahili.
+
+## Repo, hosting, workflow
+- GitHub: https://github.com/jameshaule2007-spec/serengeti-guides-safari (branch `main`, pushes go straight to main).
+- Hosting: Vercel, connected by the client to the repo. Every push to main updates the site by itself.
+- Push with: `git -c push.negotiate=true push origin main`. A "push negotiation failed" warning is harmless.
+- Cloud environment: "serengeti-guides-safari" (personal). Allowed hosts include serengetismile.com, suricatasafaris.com and www.safaribookings.com, so the reference sites can be fetched with curl.
+- Verify every change: `npm run build`, then `npx astro preview --port 4321` plus a Playwright script (screenshots, page errors, mobile 390px overflow), then `pkill -f "astro preview"`.
+- If a Bash heredoc contains `${...}` and gets blocked, write a Python script in the scratchpad and run it.
+- Do not run `npx astro check`: it tries to install a package and hangs.
+
+## Tech stack
+- **Astro 7.x** (static) + `@astrojs/sitemap`, plain CSS (design tokens in `src/styles/global.css`), TypeScript data files.
+- No Tailwind, no CMS yet. A CMS (Decap/Sanity) is planned as a later stage.
+
+## Structure
+```
+src/data/site.ts      site info (phone/WhatsApp/email/licence are TODO), nav, whatsappLink(),
+                      platforms (SafariBookings/TripAdvisor/Google ratings, TODO real),
+                      hours (office hours), currencies (USD/EUR/GBP rates)
+src/data/tours.ts     Tour type, 14 sample tours, styles, levels, usd(), priceRange()
+src/data/content.ts   guides, destinations (5), reviews, migration (12 months), posts, faqs
+src/components/       Header (mega menu), Footer, TourCard, Photo (placeholder), Price,
+                      CurrencySelect, WhatsAppFab, PageHead
+src/layouts/Base.astro  SEO meta, JSON-LD, Montserrat font, reveal + currency scripts
+src/pages/            index, safaris/index + [slug], great-migration, destinations/index + [slug],
+                      guides, about, reviews, journal/index + [slug], contact (3-step form), faq,
+                      terms, privacy, 404
+```
+
+## Design decisions the client has approved (do not change without being asked)
+- **Font: Montserrat only** (like suricatasafaris.com). Headings are UPPERCASE, weight 400, and `em` inside h1/h2 is **bold laterite** (not italic). History: Fraunces, then Instrument Serif, then Yeseva One + Nunito, then Montserrat (the final choice).
+- Colours: bone `#f3ede2`, bone-2 `#e9e0d0`, ink `#1f1b16`, laterite `#b4502a`, ochre `#d9a441`, acacia `#4f5a32`.
+- **No → arrows** on buttons or lists (the client removed them).
+- **No decorative line** before kicker labels (removed).
+- **No faint lines on dark backgrounds** (footer and trust bar lines removed). A few remain in the migration months grid and the filter bar; remove them only if asked.
+- **TourCard: the original card with sharp corners** (no border-radius, black days box, level pill, tags, route, price, stars, "View safari" button).
+  The client tried rounded cards (with a heart, then an overlay animation) and **rejected them**. Do not bring them back.
+- Navigation: **mega menu** (Safaris and Destinations panels, pill items, burger below 1260px).
+- Safari listing: comfort level tiles (Camping / Mid-range / Luxury) plus a sticky filter bar (level, days, park, style, sort) synced to the URL (`?level=`, `?days=1-3`, `?style=`, `?park=`).
+
+## Ideas taken from the reference sites
+- serengetismile.com: trip types (Wildlife/Beach/Kilimanjaro/Culture), "Why choose us", reviews from SafariBookings/TripAdvisor/Google, "Ready to start" with Call/Email/WhatsApp.
+- suricatasafaris.com: comfort levels, day trips from Arusha, newsletter, office hours, migration packages by level.
+- safaribookings.com: filters, safari cards with rating and price range, links by park and type.
+- exploretravelafrica.com/contact-us: reference for the contact page.
+
+## Stage history
+1. Structure and all pages (sample content).
+2. GitHub plus Vercel.
+3. Client's fixes: arrows, fonts, kicker lines, footer lines.
+4. Safari listing in the style of Suricata/SafariBookings, plus the mega menu.
+5. **Stage 2 (latest):** experience tiles, day trips, Kilimanjaro + 3 day-trip tours, "Why travel with us", platform ratings, USD/EUR/GBP currency switcher (`<Price usd={n} />` + `[data-currency]` select, choice saved in localStorage), new footer (contact blocks, hours, link lists, newsletter, currency).
+
+## Still TODO (waiting on the client)
+- Real photos, videos and logo. Every `<Photo>` without `src` is a placeholder: put files in `public/images/` and pass `src`.
+- WhatsApp number, phone, email and TALA licence (`site.ts`).
+- Real tours and prices, guides, reviews, and real ratings/links for the platforms. **All current content is sample data.**
+- Formspree/Web3Forms endpoint for `contact.astro` (`FORM_ENDPOINT`) and the newsletter (`NEWSLETTER_ENDPOINT` in Footer.astro).
+- Buying the domain and connecting it in Vercel (Settings, Domains).
+- Later stages: CMS, online payments (Stripe/PayPal/Pesapal deposits), more languages, Google Analytics/Search Console.
+
+## Privacy
+- Do not put the client's email or personal details in code, commits or external requests.
