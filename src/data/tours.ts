@@ -1,5 +1,6 @@
 // SAMPLE DATA — badilisha kwa tours, bei na itinerary zenu halisi.
 export type Level = 'Camping' | 'Mid-range' | 'Luxury';
+export type Style = 'Migration' | 'Classic' | 'Family' | 'Honeymoon' | 'Photography' | 'Beach' | 'Kilimanjaro' | 'Day trip';
 
 export type Day = { title: string; body: string; stay?: string; meals?: string };
 
@@ -10,10 +11,10 @@ export type Tour = {
   days: number;
   priceFrom: number; // USD kwa mtu, watu 2+
   priceTo?: number; // bei ya juu (msimu wa juu / malazi bora)
-  style: 'Migration' | 'Classic' | 'Family' | 'Honeymoon' | 'Photography' | 'Beach';
+  style: Style;
   level: Level;
   tourType: 'Private' | 'Private or group';
-  accommodation: 'Camping' | 'Lodge' | 'Lodge & tented camp' | 'Luxury tented camp' | 'Lodge & beach villa';
+  accommodation: 'Camping' | 'Lodge' | 'Lodge & tented camp' | 'Luxury tented camp' | 'Lodge & beach villa' | 'Mountain huts & camps' | 'No overnight';
   route: string[]; // mfano ['Arusha', 'Tarangire', ..., 'Arusha']
   rating?: number; // TODO: rating halisi kutoka TripAdvisor/SafariBookings
   reviewCount?: number;
@@ -319,9 +320,111 @@ export const tours: Tour[] = [
     excluded: standardExcluded,
     image: 'Luxury tent veranda overlooking the plains at sunrise',
   },
+  // ---------- Kilimanjaro ----------
+  {
+    slug: 'kilimanjaro-machame-7-days',
+    title: 'Kilimanjaro by the Machame Route',
+    kicker: '7 days · Kilimanjaro',
+    days: 7,
+    priceFrom: 2150,
+    priceTo: 2650,
+    style: 'Kilimanjaro',
+    level: 'Camping',
+    tourType: 'Private or group',
+    accommodation: 'Mountain huts & camps',
+    route: ['Moshi', 'Machame Gate', 'Barranco', 'Barafu', 'Uhuru Peak', 'Mweka Gate'],
+    rating: 4.9,
+    reviewCount: 27,
+    parks: ['Kilimanjaro'],
+    bestMonths: 'January – March, June – October',
+    summary: 'Seven days, five climate zones and one sunrise on the roof of Africa. Slow pace, strong crew, good acclimatisation.',
+    highlights: ['Licensed mountain guides & porters paid fairly', 'Extra day for acclimatisation', 'Summit at sunrise on Uhuru Peak'],
+    itinerary: [
+      { title: 'Machame Gate to Machame Camp', body: 'Through the rainforest, colobus monkeys overhead.', stay: 'Machame Camp', meals: 'L D' },
+      { title: 'Shira Plateau', body: 'Out of the forest onto the heath, first big views of Kibo.', stay: 'Shira Camp', meals: 'B L D' },
+      { title: 'Lava Tower & Barranco', body: 'Climb high, sleep low: the day that makes the summit possible.', stay: 'Barranco Camp', meals: 'B L D' },
+      { title: 'Barranco Wall to Karanga', body: 'A fun scramble up the wall, then a short day to rest.', stay: 'Karanga Camp', meals: 'B L D' },
+      { title: 'Barafu base camp', body: 'Early dinner, early sleep. Wake-up call at 23:00.', stay: 'Barafu Camp', meals: 'B L D' },
+      { title: 'Summit day', body: 'Stella Point at dawn, Uhuru Peak at sunrise, then down to Mweka.', stay: 'Mweka Camp', meals: 'B L D' },
+      { title: 'Down to Moshi', body: 'Certificates at the gate and a cold drink in Moshi.', meals: 'B' },
+    ],
+    included: ['Licensed mountain guide, assistant guides, cook & porters', 'All park, camping & rescue fees', 'Tents, sleeping mats & mess tent', 'Meals on the mountain & purified water', 'Airport and hotel transfers'],
+    excluded: ['Sleeping bag & personal gear (can be rented)', ...standardExcluded],
+    image: 'Climbers walking above the clouds at sunrise, Kibo glacier behind',
+  },
+  // ---------- Day trips from Arusha ----------
+  {
+    slug: 'arusha-national-park-day-trip',
+    title: 'Arusha National Park in a Day',
+    kicker: '1 day · Day trip',
+    days: 1,
+    priceFrom: 260,
+    priceTo: 340,
+    style: 'Day trip',
+    level: 'Mid-range',
+    tourType: 'Private',
+    accommodation: 'No overnight',
+    route: ['Arusha', 'Arusha National Park', 'Arusha'],
+    rating: 4.8,
+    reviewCount: 19,
+    parks: ['Arusha National Park'],
+    bestMonths: 'All year',
+    summary: 'Giraffes under Mount Meru, colobus monkeys in the forest and a canoe on the Momella Lakes. Back in town for dinner.',
+    highlights: ['Walking safari with an armed ranger', 'Canoeing on Small Momella Lake', 'Perfect first or last day of a trip'],
+    itinerary: [{ title: 'Arusha National Park', body: 'Pick-up at 7:30, game drive, walking safari, picnic lunch and optional canoeing. Back around 17:00.', meals: 'L' }],
+    included: ['Private vehicle & guide', 'Park fees', 'Picnic lunch & water', 'Hotel pick-up in Arusha'],
+    excluded: ['Canoeing fee (optional)', 'Tips', 'Drinks'],
+    image: 'Giraffe in front of Mount Meru, morning light',
+  },
+  {
+    slug: 'ngorongoro-crater-day-trip',
+    title: 'Ngorongoro Crater Day Trip',
+    kicker: '1 day · Day trip',
+    days: 1,
+    priceFrom: 420,
+    priceTo: 560,
+    style: 'Day trip',
+    level: 'Mid-range',
+    tourType: 'Private',
+    accommodation: 'No overnight',
+    route: ['Arusha', 'Ngorongoro Crater', 'Arusha'],
+    rating: 4.9,
+    reviewCount: 31,
+    parks: ['Ngorongoro'],
+    bestMonths: 'All year',
+    summary: 'An early start for one of the great wildlife days on earth: lions, rhino and flamingos on the crater floor.',
+    highlights: ['Six hours on the crater floor', 'Best chance of black rhino in Tanzania', 'Picnic lunch by the hippo pool'],
+    itinerary: [{ title: 'Ngorongoro Crater', body: 'Leave Arusha at 5:30, descend into the crater by 9:00, game drive until mid-afternoon, back in Arusha by evening.', meals: 'B L' }],
+    included: ['Private 4x4 & guide', 'Park & crater fees', 'Breakfast box & picnic lunch', 'Hotel pick-up in Arusha'],
+    excluded: ['Tips', 'Drinks'],
+    image: 'Lions resting on the Ngorongoro Crater floor, crater wall behind',
+  },
+  {
+    slug: 'materuni-waterfalls-coffee-tour',
+    title: 'Materuni Waterfalls & Coffee',
+    kicker: '1 day · Culture',
+    days: 1,
+    priceFrom: 95,
+    priceTo: 140,
+    style: 'Day trip',
+    level: 'Mid-range',
+    tourType: 'Private or group',
+    accommodation: 'No overnight',
+    route: ['Moshi', 'Materuni village', 'Moshi'],
+    rating: 4.9,
+    reviewCount: 22,
+    parks: ['Kilimanjaro'],
+    bestMonths: 'All year',
+    summary: 'Walk through Chagga farms to a 70-metre waterfall, then roast, grind and drink coffee with the family that grew it.',
+    highlights: ['Swim under Materuni falls', 'Hands-on coffee roasting with a Chagga family', 'Local lunch in the village'],
+    itinerary: [{ title: 'Materuni village', body: 'Drive to the foothills of Kilimanjaro, walk to the falls, coffee experience and lunch, back by mid-afternoon.', meals: 'L' }],
+    included: ['Local guide', 'Village & waterfall fees', 'Coffee experience', 'Local lunch', 'Transport from Moshi'],
+    excluded: ['Transport from Arusha (on request)', 'Tips'],
+    image: 'Waterfall in green forest on the slopes of Kilimanjaro',
+  },
 ];
 
-export const styles = ['Migration', 'Classic', 'Family', 'Honeymoon', 'Photography'] as const;
+export const styles: Style[] = ['Migration', 'Classic', 'Family', 'Honeymoon', 'Photography', 'Kilimanjaro', 'Day trip'];
 
 // Viwango vya safari (kama Suricata): kila kimoja na maelezo yake
 export const levels: { key: Level; title: string; tag: string; text: string }[] = [

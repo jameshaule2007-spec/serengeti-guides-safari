@@ -1,6 +1,7 @@
 ---
 import Photo from './Photo.astro';
-import { priceRange, type Tour } from '../data/tours';
+import Price from './Price.astro';
+import { type Tour } from '../data/tours';
 interface Props { tour: Tour; index?: number }
 const { tour, index = 0 } = Astro.props;
 const tones = ['sand', 'dusk', 'grass'] as const;
@@ -38,7 +39,7 @@ const stars = tour.rating ? Math.round(tour.rating) : 0;
 
       <div class="tc__foot">
         <p class="tc__price">
-          <strong>{priceRange(tour)}</strong>
+          <strong><Price usd={tour.priceFrom} />{tour.priceTo && <> – <Price usd={tour.priceTo} /></>}</strong>
           <small>per person (USD)</small>
         </p>
         {tour.rating && (

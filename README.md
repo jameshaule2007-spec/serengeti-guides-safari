@@ -29,7 +29,8 @@ Picha ikifika: weka `public/images/jina.jpg`, kisha `<Photo src="/images/jina.jp
 Video ya hero: angalia comment ya TODO ndani ya `src/pages/index.astro`.
 
 ## TODO kabla ya launch
-- Tafuta `TODO` kwenye code: namba ya WhatsApp, email, leseni ya TALA, endpoint ya fomu (Formspree/Web3Forms)
+- Tafuta `TODO` kwenye code: namba ya WhatsApp, email, leseni ya TALA, endpoint ya fomu (Formspree/Web3Forms), endpoint ya newsletter (Footer.astro)
+- `src/data/site.ts`: ratings halisi za SafariBookings/TripAdvisor/Google (`platforms`), saa za ofisi (`hours`), rates za EUR/GBP (`currencies`)
 - Picha na video halisi, logo
 - Tours, bei, waongozaji na reviews halisi
 - Maandishi ya destinations, blog, terms na privacy

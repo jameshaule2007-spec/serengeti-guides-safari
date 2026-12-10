@@ -16,6 +16,22 @@ export const site = {
   },
 };
 
+// Ratings kwenye platforms. TODO: weka alama halisi na links za profile zenu.
+export const platforms = [
+  { name: 'SafariBookings', score: 4.9, count: 112, url: 'https://www.safaribookings.com/' },
+  { name: 'TripAdvisor', score: 5.0, count: 240, url: 'https://tripadvisor.com/' },
+  { name: 'Google', score: 4.9, count: 86, url: 'https://google.com/maps' },
+];
+
+export const hours = [
+  { days: 'Mon – Fri', time: '08:00 – 18:00' },
+  { days: 'Sat', time: '09:00 – 14:00' },
+  { days: 'Sun', time: 'WhatsApp only' },
+];
+
+// Sarafu: bei zote zimeandikwa kwa USD, hizi ni rates za kubadilisha (TODO: sasisha mara kwa mara)
+export const currencies = { USD: { rate: 1, locale: 'en-US' }, EUR: { rate: 0.86, locale: 'en-IE' }, GBP: { rate: 0.75, locale: 'en-GB' } } as const;
+
 export const nav = [
   { label: 'Safaris', href: '/safaris/' },
   { label: 'Great Migration', href: '/great-migration/' },

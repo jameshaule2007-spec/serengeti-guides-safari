@@ -1,0 +1,6 @@
+---
+// Bei kwa USD. Script ya Base.astro inaibadilisha kuwa EUR/GBP mgeni akichagua.
+interface Props { usd: number }
+const { usd } = Astro.props;
+---
+<span class="money" data-usd={usd}>${usd.toLocaleString('en-US')}</span>

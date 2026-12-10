@@ -71,5 +71,32 @@ const orgSchema = {
       );
       document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
     </script>
+
+    <script>
+      // Sarafu: bei zote ziko kwa USD (data-usd); mgeni akichagua EUR/GBP tunabadilisha zote na kukumbuka chaguo lake.
+      import { currencies } from '../data/site';
+      type Cur = keyof typeof currencies;
+      const KEY = 'sgs-currency';
+      const apply = (cur: Cur) => {
+        const { rate, locale } = currencies[cur];
+        const fmt = new Intl.NumberFormat(locale, { style: 'currency', currency: cur, maximumFractionDigits: 0 });
+        document.querySelectorAll<HTMLElement>('[data-usd]').forEach((el) => {
+          const usd = Number(el.dataset.usd);
+          // zungusha kwa 10 kwa EUR/GBP ili bei zisionekane za ajabu
+          el.textContent = fmt.format(cur === 'USD' ? usd : Math.round((usd * rate) / 10) * 10);
+        });
+        document.querySelectorAll<HTMLSelectElement>('[data-currency]').forEach((s) => (s.value = cur));
+        document.documentElement.dataset.currency = cur;
+      };
+      const saved = localStorage.getItem(KEY) as Cur | null;
+      if (saved && saved in currencies && saved !== 'USD') apply(saved);
+      else document.querySelectorAll<HTMLSelectElement>('[data-currency]').forEach((s) => (s.value = 'USD'));
+      document.addEventListener('change', (e) => {
+        const s = e.target as HTMLSelectElement;
+        if (!s.matches('[data-currency]')) return;
+        localStorage.setItem(KEY, s.value);
+        apply(s.value as Cur);
+      });
+    </script>
   </body>
 </html>

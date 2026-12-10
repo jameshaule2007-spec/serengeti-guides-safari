@@ -3,9 +3,25 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import TourCard from '../components/TourCard.astro';
 import { tours, levels } from '../data/tours';
+import { platforms } from '../data/site';
 import { guides, reviews, destinations, migration, posts } from '../data/content';
 
 const featured = tours.filter((t) => t.featured);
+const dayTrips = tours.filter((t) => t.days === 1);
+const n = (f: (t: (typeof tours)[number]) => boolean) => tours.filter(f).length;
+// Aina za safari (wazo kutoka Serengeti Smile)
+const experiences = [
+  { title: 'Wildlife safaris', text: 'Serengeti, Ngorongoro, Tarangire. Camping to fly-in luxury.', href: '/safaris/', count: `${n((t) => t.days > 1 && t.style !== 'Kilimanjaro')} safaris`, tone: 'sand', img: 'Land Cruiser parked beside a herd of elephants' },
+  { title: 'Beach & Zanzibar', text: 'Finish in the Indian Ocean: spice farms, Stone Town, white sand.', href: '/destinations/zanzibar/', count: 'Add to any safari', tone: 'dusk', img: 'Dhow sailing off a white Zanzibar beach' },
+  { title: 'Kilimanjaro climbs', text: 'Machame and Lemosho routes with a crew that gets you to the top.', href: '/safaris/?style=Kilimanjaro', count: `${n((t) => t.style === 'Kilimanjaro')} route`, tone: 'night', img: 'Climbers above the clouds on Kilimanjaro' },
+  { title: 'Culture & day trips', text: 'Coffee farms, waterfalls, the crater in a day. Easy from Arusha.', href: '/safaris/?style=Day+trip', count: `${n((t) => t.days === 1)} day trips`, tone: 'grass', img: 'Chagga family roasting coffee over a fire' },
+] as const;
+const reasons = [
+  { t: 'Guides, not resellers', d: 'We own our cars and employ our guides. Nobody in the middle taking a cut.' },
+  { t: '24/7 on the ground', d: 'One phone number, answered day and night by someone in Arusha, not a call centre.' },
+  { t: 'Your trip, your pace', d: 'Private vehicle, flexible days. Stay with the lions longer if you want to.' },
+  { t: 'Licensed & fair', d: 'TALA licensed, fully insured, and our porters and crew are paid properly.' },
+];
 const monthNow = new Date().getMonth();
 const now = migration[monthNow];
 ---
@@ -94,6 +110,28 @@ const now = migration[monthNow];
     </div>
   </section>
 
+  <!-- ============ EXPERIENCES ============ -->
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div><p class="kicker">Ways to travel</p><h2>One country, <em>four kinds of trip.</em></h2></div>
+        <a href="/contact/" class="link-arrow">Mix them together</a>
+      </div>
+      <div class="exp">
+        {experiences.map((e) => (
+          <a href={e.href} class="exp__i reveal">
+            <Photo alt={e.img} tone={e.tone} ratio="3/4" />
+            <span class="exp__c">{e.count}</span>
+            <div class="exp__t">
+              <h3>{e.title}</h3>
+              <p>{e.text}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- ============ FEATURED SAFARIS ============ -->
   <section class="section section--sand">
     <div class="wrap">
@@ -134,6 +172,19 @@ const now = migration[monthNow];
     </div>
   </section>
 
+  <!-- ============ DAY TRIPS (wazo kutoka Suricata) ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div><p class="kicker">Short on time?</p><h2>Day trips <em>from Arusha.</em></h2></div>
+        <a href="/safaris/?style=Day+trip" class="link-arrow">All day trips</a>
+      </div>
+      <div class="grid-3">
+        {dayTrips.map((t, i) => <TourCard tour={t} index={i + 1} />)}
+      </div>
+    </div>
+  </section>
+
   <!-- ============ GUIDES ============ -->
   <section class="section">
     <div class="wrap">
@@ -158,6 +209,21 @@ const now = migration[monthNow];
     </div>
   </section>
 
+  <!-- ============ WHY US ============ -->
+  <section class="section section--dark">
+    <div class="wrap">
+      <div class="split reveal">
+        <div><p class="kicker">Why travel with us</p><h2>Small company. <em>Big difference.</em></h2></div>
+        <p class="lede">Most safaris in Tanzania are sold by one company and run by another. Ours are planned, driven and answered by the same people.</p>
+      </div>
+      <ul class="why">
+        {reasons.map((r, i) => (
+          <li class="reveal"><span>{String(i + 1).padStart(2, '0')}</span><h3>{r.t}</h3><p>{r.d}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <!-- ============ HOW IT WORKS ============ -->
   <section class="section section--sand">
     <div class="wrap">
@@ -174,7 +240,22 @@ const now = migration[monthNow];
   <!-- ============ REVIEWS ============ -->
   <section class="section">
     <div class="wrap">
-      <p class="kicker reveal">From our guests</p>
+      <div class="head-row reveal">
+        <div><p class="kicker">From our guests</p><h2>Don't take <em>our word for it.</em></h2></div>
+      </div>
+      <!-- Ratings kwenye platforms (wazo kutoka Serengeti Smile / SafariBookings). TODO: alama halisi -->
+      <ul class="plat reveal">
+        {platforms.map((p) => (
+          <li>
+            <a href={p.url} target="_blank" rel="noopener">
+              <span class="plat__n">{p.name}</span>
+              <strong>{p.score.toFixed(1)}</strong>
+              <span class="plat__s" aria-hidden="true">★★★★★</span>
+              <span class="plat__c">{p.count} reviews</span>
+            </a>
+          </li>
+        ))}
+      </ul>
       <div class="reviews">
         {reviews.map((r) => (
           <blockquote class="reveal">
@@ -311,4 +392,38 @@ const now = migration[monthNow];
   .post h3 { margin-top: 0.75rem; }
   .post:hover h3 { color: var(--laterite); }
   .post p { color: var(--ink-2); font-size: 0.98rem; }
+
+  /* Experiences */
+  .section--tight { padding-bottom: clamp(2rem, 4vw, 3rem); }
+  .exp { display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .exp__i { position: relative; display: block; overflow: hidden; color: var(--bone); text-decoration: none; }
+  .exp__i :global(.photo) { transition: transform 1.2s var(--ease); }
+  .exp__i :global(.photo__label) { display: none; }
+  .exp__i:hover :global(.photo) { transform: scale(1.05); }
+  .exp__i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(31,27,22,0) 40%, rgba(31,27,22,.85) 100%); }
+  .exp__c { position: absolute; z-index: 1; top: 1rem; left: 1rem; background: var(--bone); color: var(--ink); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.4rem 0.7rem; }
+  .exp__t { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 1.25rem; }
+  .exp__t h3 { font-size: 1.15rem; font-weight: 700; margin: 0 0 0.4rem; color: var(--bone); }
+  .exp__t p { font-size: 0.88rem; line-height: 1.45; margin: 0; color: rgba(243,237,226,.8); max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.5s var(--ease), opacity 0.4s; }
+  .exp__i:hover .exp__t p, .exp__i:focus-visible .exp__t p { max-height: 6rem; opacity: 1; }
+  .exp__i:hover h3 { color: var(--ochre); }
+  @media (hover: none) { .exp__t p { max-height: none; opacity: 1; } }
+  @media (max-width: 1000px) { .exp { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .exp { grid-template-columns: 1fr; } .exp__i :global(.photo) { aspect-ratio: 4 / 3 !important; } }
+
+  /* Why us */
+  .why { list-style: none; padding: 0; margin: clamp(2.5rem, 5vw, 4rem) 0 0; display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .why span { display: block; font: 700 0.8rem var(--sans); letter-spacing: 0.14em; color: var(--ochre); margin-bottom: 1rem; }
+  .why h3 { color: var(--bone); margin-bottom: 0.6rem; }
+  .why p { font-size: 0.95rem; }
+
+  /* Platform ratings */
+  .plat { list-style: none; padding: 0; margin: 0 0 clamp(3rem, 6vw, 4.5rem); display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .plat a { display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'n n' 's c' 'st st'; align-items: baseline; gap: 0.2rem 0.75rem; padding: 1.4rem 1.5rem; background: var(--bone-2); text-decoration: none; transition: background 0.3s; }
+  .plat a:hover { background: var(--ink); color: var(--bone); }
+  .plat__n { grid-area: n; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .plat strong { grid-area: s; font: 700 2.6rem/1 var(--sans); color: var(--laterite); }
+  .plat__c { grid-area: c; font-size: 0.85rem; color: var(--muted); }
+  .plat__s { grid-area: st; color: var(--ochre); letter-spacing: 0.15em; }
+  .plat a:hover .plat__c { color: rgba(243,237,226,.7); }
 </style>

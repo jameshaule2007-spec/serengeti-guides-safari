@@ -1,8 +1,10 @@
 ---
+import Price from '../../components/Price.astro';
+import CurrencySelect from '../../components/CurrencySelect.astro';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import TourCard from '../../components/TourCard.astro';
-import { tours, priceRange } from '../../data/tours';
+import { tours } from '../../data/tours';
 import { whatsappLink } from '../../data/site';
 
 export function getStaticPaths() {
@@ -34,12 +36,12 @@ const schema = {
 
   <div class="facts">
     <div class="wrap facts__in">
-      <div><span>Duration</span>{tour.days} days</div>
+      <div><span>Duration</span>{tour.days} {tour.days === 1 ? 'day' : 'days'}</div>
       <div><span>Comfort</span>{tour.level}</div>
       <div><span>Tour type</span>{tour.tourType}</div>
       <div><span>Stay</span>{tour.accommodation}</div>
       <div><span>Best time</span>{tour.bestMonths}</div>
-      <div><span>Price pp</span>{priceRange(tour)}</div>
+      <div><span>Price pp</span><Price usd={tour.priceFrom} />{tour.priceTo && <> – <Price usd={tour.priceTo} /></>}</div>
     </div>
   </div>
 
@@ -85,10 +87,11 @@ const schema = {
       <aside class="book">
         <div class="book__card">
           <p class="kicker">Enquire</p>
-          <p class="book__price">From <strong>${tour.priceFrom.toLocaleString('en-US')}</strong><br /><small>{tour.priceTo ? `up to $${tour.priceTo.toLocaleString('en-US')} · ` : ''}per person, sharing, 2+ guests</small></p>
+          <p class="book__price">From <strong><Price usd={tour.priceFrom} /></strong><br /><small>{tour.priceTo && <>up to <Price usd={tour.priceTo} /> · </>}per person, sharing, 2+ guests</small></p>
           {tour.rating && <p class="book__rating"><span>{'★'.repeat(Math.round(tour.rating))}</span> {tour.rating.toFixed(1)} · {tour.reviewCount} reviews</p>}
           <a href={`/contact/?tour=${tour.slug}`} class="btn">Request this safari</a>
           <a href={whatsappLink(`Hello! I'm interested in "${tour.title}".`)} class="btn btn--ghost" target="_blank" rel="noopener">Ask on WhatsApp</a>
+          <CurrencySelect />
           <p class="book__note">Reply from a guide within 24 hours. No payment needed to enquire.</p>
         </div>
       </aside>

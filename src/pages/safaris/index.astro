@@ -2,14 +2,18 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import TourCard from '../../components/TourCard.astro';
-import { tours, styles, levels, usd } from '../../data/tours';
+import { tours, styles, levels } from '../../data/tours';
+import Price from '../../components/Price.astro';
+import CurrencySelect from '../../components/CurrencySelect.astro';
 import { destinations } from '../../data/content';
 
 const sorted = [...tours].sort((a, b) => a.days - b.days);
-const fromPrice = (lvl: string) => usd(Math.min(...tours.filter((t) => t.level === lvl).map((t) => t.priceFrom)));
-const countFor = (lvl: string) => tours.filter((t) => t.level === lvl).length;
+// bei ya chini kwa kila kiwango, safari za siku 2+ tu (si day trips wala Kilimanjaro)
+const isSafari = (t: (typeof tours)[number]) => t.days > 1 && t.style !== 'Kilimanjaro';
+const fromPrice = (lvl: string) => Math.min(...tours.filter((t) => t.level === lvl && isSafari(t)).map((t) => t.priceFrom));
+const countFor = (lvl: string) => tours.filter((t) => t.level === lvl && isSafari(t)).length;
 ---
-<Base title="Safaris" description="Private and group Tanzania safaris from 2 to 10 days: adventure camping, mid-range lodges and luxury fly-in safaris in the Serengeti, Ngorongoro and Tarangire.">
+<Base title="Safaris" description="Private and group Tanzania safaris, Kilimanjaro climbs and day trips from Arusha: adventure camping, mid-range lodges and luxury fly-in safaris in the Serengeti, Ngorongoro and Tarangire.">
   <PageHead kicker="Safaris" title="Find your safari, <em>then make it yours.</em>" lede="Filter by days, comfort and park. Every itinerary can be changed around your dates and budget." />
 
   <!-- ============ Viwango 3 (Camping / Mid-range / Luxury) ============ -->
@@ -19,7 +23,7 @@ const countFor = (lvl: string) => tours.filter((t) => t.level === lvl).length;
         <button type="button" class="lv" data-level-pick={l.key} aria-pressed="false">
           <span class="lv__n">0{i + 1}</span>
           <span class="lv__t">{l.title}</span>
-          <span class="lv__tag">{l.tag} · from {fromPrice(l.key)} pp</span>
+          <span class="lv__tag">{l.tag} · from <Price usd={fromPrice(l.key)} /> pp</span>
           <span class="lv__d">{l.text}</span>
           <span class="lv__c">{countFor(l.key)} safaris</span>
         </button>
@@ -72,7 +76,7 @@ const countFor = (lvl: string) => tours.filter((t) => t.level === lvl).length;
         <button type="reset" class="fbar__reset">Clear</button>
       </form>
 
-      <p class="count" aria-live="polite"><strong data-count>{tours.length}</strong> safaris found</p>
+      <div class="count-row"><p class="count" aria-live="polite"><strong data-count>{tours.length}</strong> safaris found</p><CurrencySelect /></div>
 
       <div class="grid-3" data-list>
         {sorted.map((t, i) => <TourCard tour={t} index={i} />)}
@@ -136,6 +140,9 @@ const countFor = (lvl: string) => tours.filter((t) => t.level === lvl).length;
 </script>
 
 <style>
+  .count-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+  .count-row { margin-bottom: 2rem; }
+  .count-row .count { margin: 0 !important; }
   .levels-wrap { border-bottom: 1px solid var(--line); }
   .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   .lv {

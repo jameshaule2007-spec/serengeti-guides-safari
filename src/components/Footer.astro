@@ -1,46 +1,103 @@
 ---
-import { nav, site, whatsappLink } from '../data/site';
+import { site, hours, whatsappLink } from '../data/site';
+import { destinations } from '../data/content';
+import CurrencySelect from './CurrencySelect.astro';
 const year = new Date().getFullYear();
+// TODO: weka endpoint ya newsletter (Mailchimp / Brevo / Formspree)
+const NEWSLETTER_ENDPOINT = 'https://formspree.io/f/your-newsletter-id';
+
+const byType = [
+  { label: 'Great Migration', href: '/safaris/?style=Migration' },
+  { label: 'Adventure camping', href: '/safaris/?level=Camping' },
+  { label: 'Mid-range lodges', href: '/safaris/?level=Mid-range' },
+  { label: 'Luxury & fly-in', href: '/safaris/?level=Luxury' },
+  { label: 'Honeymoon', href: '/safaris/?style=Honeymoon' },
+  { label: 'Family', href: '/safaris/?style=Family' },
+  { label: 'Kilimanjaro climbs', href: '/safaris/?style=Kilimanjaro' },
+  { label: 'Day trips', href: '/safaris/?style=Day+trip' },
+];
+const company = [
+  { label: 'About us', href: '/about/' },
+  { label: 'Our guides', href: '/guides/' },
+  { label: 'Guest reviews', href: '/reviews/' },
+  { label: 'Journal', href: '/journal/' },
+  { label: 'FAQ', href: '/faq/' },
+  { label: 'Plan my safari', href: '/contact/' },
+];
 ---
 <footer class="ftr">
   <div class="wrap">
+    <!-- CTA kubwa + njia 3 za kuwasiliana (wazo kutoka Serengeti Smile) -->
     <div class="ftr__big">
-      <p class="kicker">Karibu Tanzania</p>
-      <h2>Ready when the herds are.</h2>
-      <div class="ftr__ctas">
-        <a class="btn btn--light" href="/contact/">Plan my safari</a>
-        <a class="btn btn--ghost" href={whatsappLink()} target="_blank" rel="noopener">WhatsApp us</a>
-      </div>
-    </div>
-    <div class="ftr__cols">
       <div>
+        <p class="kicker">Karibu Tanzania</p>
+        <h2>Ready when the herds are.</h2>
+      </div>
+      <a class="btn btn--light" href="/contact/">Plan my safari</a>
+    </div>
+
+    <ul class="reach">
+      <li>
+        <a href={`tel:${site.phone.replace(/\s/g, '')}`}>
+          <span>Call us</span><strong>{site.phone}</strong><small>Mon – Sat, Arusha time</small>
+        </a>
+      </li>
+      <li>
+        <a href={whatsappLink()} target="_blank" rel="noopener">
+          <span>WhatsApp</span><strong>Chat with a guide</strong><small>Usually replies within the hour</small>
+        </a>
+      </li>
+      <li>
+        <a href={`mailto:${site.email}`}>
+          <span>Email</span><strong>{site.email}</strong><small>Itinerary & price within 24 hours</small>
+        </a>
+      </li>
+    </ul>
+
+    <div class="ftr__cols">
+      <div class="ftr__about">
         <p class="ftr__name">{site.name}</p>
         <p>{site.address}<br />{site.license}</p>
+        <p class="ftr__h">Office hours</p>
+        <dl class="hours">
+          {hours.map((h) => <><dt>{h.days}</dt><dd>{h.time}</dd></>)}
+        </dl>
       </div>
       <div>
-        <p class="ftr__h">Explore</p>
-        <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        <p class="ftr__h">Safaris</p>
+        <ul>{byType.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
       </div>
       <div>
-        <p class="ftr__h">Talk to us</p>
+        <p class="ftr__h">Destinations</p>
         <ul>
-          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>
-          <li><a href="/faq/">FAQ</a></li>
-          <li><a href="/reviews/">Guest reviews</a></li>
+          {destinations.map((d) => <li><a href={`/destinations/${d.slug}/`}>{d.name}</a></li>)}
+          <li><a href="/great-migration/">Migration calendar</a></li>
         </ul>
       </div>
       <div>
-        <p class="ftr__h">Follow</p>
-        <ul>
-          <li><a href={site.social.instagram} rel="noopener">Instagram</a></li>
-          <li><a href={site.social.facebook} rel="noopener">Facebook</a></li>
-          <li><a href={site.social.tripadvisor} rel="noopener">TripAdvisor</a></li>
-        </ul>
+        <p class="ftr__h">Company</p>
+        <ul>{company.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+      <div class="ftr__news">
+        <p class="ftr__h">Newsletter</p>
+        <p>Where the herds are, once a month. No spam, ever.</p>
+        <form action={NEWSLETTER_ENDPOINT} method="POST" class="news">
+          <label class="visually-hidden" for="news-email">Email address</label>
+          <input id="news-email" type="email" name="email" placeholder="Your email" required autocomplete="email" />
+          <button type="submit">Sign up</button>
+        </form>
+        <p class="ftr__h ftr__h--gap">Follow</p>
+        <p class="social">
+          <a href={site.social.instagram} rel="noopener">Instagram</a>
+          <a href={site.social.facebook} rel="noopener">Facebook</a>
+          <a href={site.social.tripadvisor} rel="noopener">TripAdvisor</a>
+        </p>
       </div>
     </div>
+
     <div class="ftr__base">
       <span>© {year} {site.name}. Arusha, Tanzania.</span>
+      <CurrencySelect dark />
       <span><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a></span>
     </div>
   </div>
@@ -49,13 +106,38 @@ const year = new Date().getFullYear();
 <style>
   .ftr { background: var(--ink); color: var(--bone); padding-top: clamp(4rem, 10vw, 7rem); }
   .ftr .kicker { color: var(--ochre); }
-  .ftr__big h2 { font-size: clamp(1.9rem, 4.6vw, 3.8rem); max-width: 16ch; }
-  .ftr__ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2rem 0 4rem; }
-  .ftr__cols { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); padding-block: 3rem; font-size: 0.95rem; color: rgba(243, 237, 226, 0.72); }
-  .ftr__name { font-family: var(--serif); font-size: 1.4rem; color: var(--bone); }
-  .ftr__h { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ochre); }
-  .ftr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  .ftr__big { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem 2rem; margin-bottom: 2.5rem; }
+  .ftr__big h2 { font-size: clamp(1.9rem, 4.6vw, 3.8rem); max-width: 16ch; margin: 0; }
+
+  .ftr .reach { list-style: none; margin: 0 0 clamp(3rem, 6vw, 4.5rem); padding: 0; gap: 1rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .reach a { display: grid; gap: 0.3rem; padding: 1.4rem 1.5rem; background: rgba(243, 237, 226, 0.06); text-decoration: none; transition: background 0.3s; height: 100%; }
+  .reach a:hover { background: var(--laterite); }
+  .reach span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ochre); }
+  .reach a:hover span { color: var(--bone); }
+  .reach strong { font-size: 1.05rem; overflow-wrap: anywhere; }
+  .reach small { font-size: 0.8rem; color: rgba(243, 237, 226, 0.6); }
+  .reach a:hover small { color: rgba(243, 237, 226, 0.85); }
+
+  .ftr__cols { display: grid; gap: 2.5rem 2rem; grid-template-columns: 1.2fr 1fr 1fr 1fr 1.5fr; padding-bottom: 3rem; font-size: 0.92rem; color: rgba(243, 237, 226, 0.72); }
+  @media (max-width: 1000px) { .ftr__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ftr__about, .ftr__news { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .ftr__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ftr__name { font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 1rem; color: var(--bone); }
+  .ftr__h { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ochre); }
+  .ftr__h--gap { margin-top: 1.75rem; }
+  .ftr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
   .ftr a { text-decoration: none; }
   .ftr a:hover { color: var(--ochre); }
-  .ftr__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.5rem 2rem; font-size: 0.8rem; color: rgba(243, 237, 226, 0.5); }
+  .hours { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 1rem; margin: 0; }
+  .hours dt { color: var(--bone); font-weight: 600; }
+  .hours dd { margin: 0; }
+
+  .news { display: flex; margin-top: 0.75rem; }
+  .news input { flex: 1; min-width: 0; font: 500 0.92rem var(--sans); color: var(--bone); background: rgba(243, 237, 226, 0.08); border: 0; padding: 0.85rem 1rem; }
+  .news input::placeholder { color: rgba(243, 237, 226, 0.5); }
+  .news input:focus { outline: 2px solid var(--ochre); outline-offset: -2px; }
+  .news button { font: 700 0.75rem var(--sans); letter-spacing: 0.1em; text-transform: uppercase; background: var(--ochre); color: var(--ink); border: 0; padding: 0 1.1rem; cursor: pointer; transition: background 0.3s; }
+  .news button:hover { background: var(--bone); }
+  .social { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+
+  .ftr__base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.5rem 2rem; font-size: 0.8rem; color: rgba(243, 237, 226, 0.5); }
 </style>
