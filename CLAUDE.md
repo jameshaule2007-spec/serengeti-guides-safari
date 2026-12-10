@@ -28,7 +28,7 @@ src/data/site.ts      site info (phone/WhatsApp/email/licence are TODO), nav, wh
                       platforms (SafariBookings/TripAdvisor/Google ratings, TODO real),
                       hours (office hours), currencies (USD/EUR/GBP rates)
 src/data/tours.ts     Tour type, 14 sample tours, styles, levels, usd(), priceRange()
-src/data/content.ts   guides, destinations (5), reviews, migration (12 months), posts, faqs
+src/data/content.ts   guides (6 sample) + officeTeam/vehicle/guidePath, destinations (5), reviews, migration (12 months), posts, faqs
 src/components/       Header (mega menu), Footer, TourCard, Photo (placeholder), Price,
                       CurrencySelect, WhatsAppFab, PageHead
 src/layouts/Base.astro  SEO meta, JSON-LD, Montserrat font, reveal + currency scripts
@@ -59,7 +59,9 @@ src/pages/            index, safaris/index + [slug], great-migration, destinatio
 2. GitHub plus Vercel.
 3. Client's fixes: arrows, fonts, kicker lines, footer lines.
 4. Safari listing in the style of Suricata/SafariBookings, plus the mega menu.
-5. **Stage 2 (latest):** experience tiles, day trips, Kilimanjaro + 3 day-trip tours, "Why travel with us", platform ratings, USD/EUR/GBP currency switcher (`<Price usd={n} />` + `[data-currency]` select, choice saved in localStorage), new footer (contact blocks, hours, link lists, newsletter, currency).
+5. **Stage 2:** experience tiles, day trips, Kilimanjaro + 3 day-trip tours, "Why travel with us", platform ratings, USD/EUR/GBP currency switcher (`<Price usd={n} />` + `[data-currency]` select, choice saved in localStorage), new footer (contact blocks, hours, link lists, newsletter, currency).
+
+6. **Guides section (latest):** `/guides/` (stats, filter by speciality + language, sharp guide cards linking to `/guides/[slug]/`, "How a guide is made" path, vehicle features (from Serengeti Smile "Our Vehicles"), office team (from Serengeti Smile "Our Team"), reviews naming the guide, request-a-guide CTA). Each guide page: bio, licences, parks, best sighting, tours they lead, their reviews, other guides, `Travel with X` goes to `/contact/?guide=slug` (contact form has a "Preferred guide" select). Data: `guides`, `officeTeam`, `vehicle`, `guidePath`, `specialities` in content.ts; reviews have a `guide` slug. `.head-row` now lives in global.css.
 
 ## Still TODO (waiting on the client)
 - Real photos, videos and logo. Every `<Photo>` without `src` is a placeholder: put files in `public/images/` and pass `src`.
