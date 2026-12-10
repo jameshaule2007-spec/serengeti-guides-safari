@@ -21,6 +21,10 @@ This file is the memory of the whole project. Read it first in every new session
 ## Tech stack
 - **Astro 7.x** (static) + `@astrojs/sitemap`, plain CSS (design tokens in `src/styles/global.css`), TypeScript data files.
 - No Tailwind, no CMS yet. A CMS (Decap/Sanity) is planned as a later stage.
+- **No database (deliberate).** All content lives in TS data files and is built into static HTML (fast, secure, free on Vercel, good for SEO). The client asked about this and was told:
+  1. next step for editing content themselves = a CMS (Decap or Sanity, recommended);
+  2. forms = Formspree (email, no database);
+  3. a real database (Supabase/PostgreSQL) only when we add bookings with dates, online payments or customer accounts.
 
 ## Structure
 ```
@@ -61,12 +65,17 @@ src/pages/            index, safaris/index + [slug], great-migration, destinatio
 4. Safari listing in the style of Suricata/SafariBookings, plus the mega menu.
 5. **Stage 2:** experience tiles, day trips, Kilimanjaro + 3 day-trip tours, "Why travel with us", platform ratings, USD/EUR/GBP currency switcher (`<Price usd={n} />` + `[data-currency]` select, choice saved in localStorage), new footer (contact blocks, hours, link lists, newsletter, currency).
 
-6. **Guides section (latest):** `/guides/` (stats, filter by speciality + language, sharp guide cards linking to `/guides/[slug]/`, "How a guide is made" path, vehicle features (from Serengeti Smile "Our Vehicles"), office team (from Serengeti Smile "Our Team"), reviews naming the guide, request-a-guide CTA). Each guide page: bio, licences, parks, best sighting, tours they lead, their reviews, other guides, `Travel with X` goes to `/contact/?guide=slug` (contact form has a "Preferred guide" select). Data: `guides`, `officeTeam`, `vehicle`, `guidePath`, `specialities` in content.ts; reviews have a `guide` slug. `.head-row` now lives in global.css.
+6. **Guides section (latest, pushed 205c793):** `/guides/` (stats, filter by speciality + language, sharp guide cards linking to `/guides/[slug]/`, "How a guide is made" path, vehicle features (from Serengeti Smile "Our Vehicles"), office team (from Serengeti Smile "Our Team"), reviews naming the guide, request-a-guide CTA). Each guide page: bio, licences, parks, best sighting, tours they lead, their reviews, other guides, `Travel with X` goes to `/contact/?guide=slug` (contact form has a "Preferred guide" select). Data: `guides`, `officeTeam`, `vehicle`, `guidePath`, `specialities` in content.ts; reviews have a `guide` slug. `.head-row` now lives in global.css.
+
+## Next steps suggested to the client
+- Stage 3: working forms (Formspree), domain on Vercel, SEO (Search Console, Google Business, share images), image compression.
+- Then: CMS, online payments (deposit via card/Pesapal), German/French versions.
+- The client still has to send real content (see TODO below) before launch.
 
 ## Still TODO (waiting on the client)
 - Real photos, videos and logo. Every `<Photo>` without `src` is a placeholder: put files in `public/images/` and pass `src`.
 - WhatsApp number, phone, email and TALA licence (`site.ts`).
-- Real tours and prices, guides, reviews, and real ratings/links for the platforms. **All current content is sample data.**
+- Real tours and prices, guides (name, photo, start year, languages, specialities, best sighting per guide; office team too), reviews, and real ratings/links for the platforms. **All current content is sample data.**
 - Formspree/Web3Forms endpoint for `contact.astro` (`FORM_ENDPOINT`) and the newsletter (`NEWSLETTER_ENDPOINT` in Footer.astro).
 - Buying the domain and connecting it in Vercel (Settings, Domains).
 - Later stages: CMS, online payments (Stripe/PayPal/Pesapal deposits), more languages, Google Analytics/Search Console.
