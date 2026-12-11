@@ -18,6 +18,11 @@ This file is the memory of the whole project. Read it first in every new session
 - If a Bash heredoc contains `${...}` and gets blocked, write a Python script in the scratchpad and run it.
 - Do not run `npx astro check`: it tries to install a package and hangs.
 
+## Laravel version (branch `laravel`)
+- The whole site was rebuilt in **Laravel 13** on branch `laravel` (same look, plus server-side contact form and newsletter).
+  Read `CLAUDE.md` on that branch for its structure. Do **not** merge it into main until the client has PHP hosting:
+  Vercel cannot run Laravel, so merging would break the live site. Changes made on main (Astro) must also be made on `laravel`.
+
 ## Tech stack
 - **Astro 7.x** (static) + `@astrojs/sitemap`, plain CSS (design tokens in `src/styles/global.css`), TypeScript data files.
 - No Tailwind, no CMS yet. A CMS (Decap/Sanity) is planned as a later stage.
