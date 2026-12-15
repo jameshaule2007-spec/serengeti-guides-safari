@@ -4,7 +4,7 @@
  * data-cat = kundi kwa Kiingereza (kwa filter), data-text = maandishi yaliyotafsiriwa (kwa utafutaji).
  */
 import Photo from './Photo.astro';
-import { type Post } from '../data/journal';
+import { type Post } from '../data/blog';
 import { guides } from '../data/content';
 import { getLang, useT, fill, fmtDate } from '../i18n';
 const lang = getLang(Astro.params.lang);
@@ -15,7 +15,7 @@ const author = guides.find((g) => g.slug === p.author);
 const title = tr(p.title), excerpt = tr(p.excerpt), cat = tr(p.category);
 ---
 <article class:list={['jc', 'reveal', { 'jc--feat': feat }]} data-cat={p.category} data-text={`${title} ${excerpt} ${cat}`.toLowerCase()}>
-  <a href={`/journal/${p.slug}/`} class="jc__link">
+  <a href={`/blog/${p.slug}/`} class="jc__link">
     <div class="jc__img">
       <Photo alt={tr(p.image)} tone={p.tone} ratio={feat ? '16/10' : '3/2'} />
       <span class="jc__cat">{cat}</span>

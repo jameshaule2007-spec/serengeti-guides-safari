@@ -148,7 +148,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 /* kitu chenye hidden kisionekane hata kama CSS yake inaweka display */
 [hidden] { display: none !important; }
 
-/* ---------- Journal: kadi ya makala (PostCard) hutumika home, /journal/ na kila makala ---------- */
+/* ---------- Blog: kadi ya makala (PostCard) hutumika home, /blog/ na kila makala ---------- */
 .jgrid { display: grid; gap: 3rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 .jc[hidden] { display: none; }
 .jc__link { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }

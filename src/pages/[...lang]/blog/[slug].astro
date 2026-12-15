@@ -7,7 +7,7 @@ import Base from '../../../layouts/Base.astro';
 import Photo from '../../../components/Photo.astro';
 import PostCard from '../../../components/PostCard.astro';
 import TourCard from '../../../components/TourCard.astro';
-import { posts, type Post } from '../../../data/journal';
+import { posts, type Post } from '../../../data/blog';
 import { guides } from '../../../data/content';
 import { tours } from '../../../data/tours';
 import { fmtDate, getLang, useT, langs, fill } from '../../../i18n';
@@ -48,9 +48,9 @@ const schema = {
   <article>
     <header class="ah">
       <div class="wrap">
-        <a href="/journal/" class="back">← {tr("Blog")}</a>
+        <a href="/blog/" class="back">← {tr("Blog")}</a>
         <p class="ah__meta">
-          <a href={`/journal/?cat=${encodeURIComponent(p.category)}`}>{tr(p.category)}</a>
+          <a href={`/blog/?cat=${encodeURIComponent(p.category)}`}>{tr(p.category)}</a>
           <time datetime={p.date}>{fmtDate(lang, p.date, { day: 'numeric', month: 'long', year: 'numeric' })}</time>
           <span>{fill(tr('{n} min read'), { n: p.minutes })}</span>
         </p>
@@ -141,7 +141,7 @@ const schema = {
     <div class="wrap">
       <div class="head-row reveal">
         <div><p class="kicker">{tr("Keep reading")}</p><h2 set:html={tr("More from <em>the field.</em>")} /></div>
-        <a href="/journal/" class="link-arrow">{tr("All stories")}</a>
+        <a href="/blog/" class="link-arrow">{tr("All stories")}</a>
       </div>
       <div class="jgrid">{more3.map((r) => <PostCard p={r} />)}</div>
     </div>

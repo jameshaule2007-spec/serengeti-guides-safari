@@ -1,6 +1,6 @@
 /**
- * Blog / Journal: makundi, viungo vya "Travel guide" na makala 12 (mfano, hadi mteja atume maudhui).
- * Imetoka branch ya laravel (resources/data/journal.php).
+ * Blog: makundi, viungo vya "Travel guide" na makala 12 (mfano, hadi mteja atume maudhui).
+ * Imetoka branch ya laravel (resources/data/journal.php, huko inaitwa Journal).
  * author = slug ya guide (content.ts). tours = slugs za safari (tours.ts). more = kiungo cha /safaris/?{q}.
  * body = sehemu: h (kichwa), p (aya), list (orodha). Muda wa kusoma unahesabiwa hapa chini.
  */
@@ -23,27 +23,27 @@ export const postCategories: string[] = [
 export const guideTopics: { t: string; href: string }[] = [
   {
     "t": "Best time to visit",
-    "href": "/journal/best-time-to-visit-serengeti/"
+    "href": "/blog/best-time-to-visit-serengeti/"
   },
   {
     "t": "How many days?",
-    "href": "/journal/how-many-days-on-safari/"
+    "href": "/blog/how-many-days-on-safari/"
   },
   {
     "t": "Safari costs",
-    "href": "/journal/tanzania-safari-cost/"
+    "href": "/blog/tanzania-safari-cost/"
   },
   {
     "t": "Packing list",
-    "href": "/journal/what-to-pack-for-safari/"
+    "href": "/blog/what-to-pack-for-safari/"
   },
   {
     "t": "Visa & safety",
-    "href": "/journal/tanzania-visa-and-safety/"
+    "href": "/blog/tanzania-visa-and-safety/"
   },
   {
     "t": "The Big Five",
-    "href": "/journal/big-five-in-tanzania/"
+    "href": "/blog/big-five-in-tanzania/"
   },
   {
     "t": "Migration by month",
@@ -55,15 +55,15 @@ export const guideTopics: { t: string; href: string }[] = [
   },
   {
     "t": "Kilimanjaro",
-    "href": "/journal/kilimanjaro-best-time-and-routes/"
+    "href": "/blog/kilimanjaro-best-time-and-routes/"
   },
   {
     "t": "Swahili know-how",
-    "href": "/journal/swahili-for-safari/"
+    "href": "/blog/swahili-for-safari/"
   },
   {
     "t": "Day trips from Arusha",
-    "href": "/journal/day-trips-from-arusha/"
+    "href": "/blog/day-trips-from-arusha/"
   },
   {
     "t": "Safari FAQs",

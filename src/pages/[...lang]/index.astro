@@ -5,7 +5,7 @@ import TourCard from '../../components/TourCard.astro';
 import { tours, levels } from '../../data/tours';
 import { platforms } from '../../data/site';
 import { guides, reviews, destinations, migration } from '../../data/content';
-import { posts } from '../../data/journal';
+import { posts } from '../../data/blog';
 import PostCard from '../../components/PostCard.astro';
 import { fmtDate, getLang, useT, langPaths, fill } from '../../i18n';
 const lang = getLang(Astro.params.lang);
@@ -299,7 +299,7 @@ const now = migration[monthNow];
     <div class="wrap">
       <div class="head-row reveal">
         <div><p class="kicker">{tr("Blog")}</p><h2>{tr("Notes from the field.")}</h2></div>
-        <a href="/journal/" class="link-arrow">{tr("All stories")}</a>
+        <a href="/blog/" class="link-arrow">{tr("All stories")}</a>
       </div>
       <div class="jgrid">
         {posts.slice(0, 3).map((p) => <PostCard p={p} />)}

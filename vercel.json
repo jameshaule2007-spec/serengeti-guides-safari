@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    { "source": "/journal", "destination": "/blog/", "permanent": true },
+    { "source": "/journal/:path*", "destination": "/blog/:path*", "permanent": true },
+    { "source": "/fr/journal", "destination": "/fr/blog/", "permanent": true },
+    { "source": "/fr/journal/:path*", "destination": "/fr/blog/:path*", "permanent": true },
+    { "source": "/it/journal", "destination": "/it/blog/", "permanent": true },
+    { "source": "/it/journal/:path*", "destination": "/it/blog/:path*", "permanent": true }
+  ]
+}

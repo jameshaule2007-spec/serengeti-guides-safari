@@ -55,7 +55,7 @@ src/components/       Header (mega menu), Footer, TourCard, Photo (placeholder),
                       CurrencySelect, WhatsAppFab, PageHead
 src/layouts/Base.astro  SEO meta, JSON-LD, Montserrat font, reveal + currency scripts
 src/pages/            index, safaris/index + [slug], great-migration, destinations/index + [slug],
-                      guides, about, reviews, journal/index + [slug], contact (3-step form), faq,
+                      guides, about, reviews, blog/index + [slug], contact (3-step form), faq,
                       terms, privacy, 404
 ```
 
@@ -71,9 +71,10 @@ src/pages/            index, safaris/index + [slug], great-migration, destinatio
   **Mega menu stays** (the client asked for it back): "Safaris" and "Destinations" open their panels on hover
   and go to their pages on click (on touch: first tap panel, second tap page).
   The same panel content is ALSO shown at the top of each page: `.spanel` on /safaris/ and `.dpanel` on /destinations/.
-- **Blog** (menu label "Blog", URL stays /journal/; the client asked for a blog section). Ported from the laravel branch:
-  `src/data/journal.ts` (categories, guideTopics, 12 sample posts, read time computed), `PostCard.astro` (card CSS `.jgrid .jc` in global.css).
-  /journal/: featured latest post, topic chips + search (`?cat=` `?q=`, data-cat stays English, search uses translated text),
+- **Blog** at **/blog/** (the client asked to remove "Journal" completely; old /journal/ URLs redirect to /blog/ in `vercel.json`).
+  Ported from the laravel branch (where it is still called Journal):
+  `src/data/blog.ts` (categories, guideTopics, 12 sample posts, read time computed), `PostCard.astro` (card CSS `.jgrid .jc` in global.css).
+  /blog/: featured latest post, topic chips + search (`?cat=` `?q=`, data-cat stays English, search uses translated text),
   travel guide links, most read. Each post: meta, byline (guide), sticky contents, share, body, guide's tip, "N … safaris" link,
   author box, related safaris, more posts, BlogPosting JSON-LD. Home shows the 3 newest. All text translated in fr/it.json.
   French text uses non-breaking spaces before : ? ! ; and inside « ».

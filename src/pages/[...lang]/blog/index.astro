@@ -1,12 +1,12 @@
 ---
 /**
- * Blog (URL /journal/): kadi kubwa ya makala mpya zaidi, chips za makundi + utafutaji (?cat= ?q=),
+ * Blog (URL /blog/): kadi kubwa ya makala mpya zaidi, chips za makundi + utafutaji (?cat= ?q=),
  * "Tanzania travel guide" (viungo vya mada) na "Most read". Mawazo: Suricata, SafariBookings, Serengeti Smile.
  */
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import PostCard from '../../../components/PostCard.astro';
-import { posts, postCategories, guideTopics } from '../../../data/journal';
+import { posts, postCategories, guideTopics } from '../../../data/blog';
 import { whatsappLink } from '../../../data/site';
 import { getLang, useT, langPaths, fill } from '../../../i18n';
 const lang = getLang(Astro.params.lang);
@@ -54,7 +54,7 @@ const popular = posts.filter((p) => p.popular).slice(0, 5);
       <aside class="mostread reveal" aria-labelledby="mr-h">
         <h3 id="mr-h">{tr("Most read")}</h3>
         <ol>
-          {popular.map((p) => <li><a href={`/journal/${p.slug}/`}>{tr(p.title)}<span>{tr(p.category)} · {fill(tr('{n} min'), { n: p.minutes })}</span></a></li>)}
+          {popular.map((p) => <li><a href={`/blog/${p.slug}/`}>{tr(p.title)}<span>{tr(p.category)} · {fill(tr('{n} min'), { n: p.minutes })}</span></a></li>)}
         </ol>
       </aside>
     </div>
