@@ -71,34 +71,8 @@ const items: Item[] = [
     },
   },
   { label: 'Great Migration', href: '/great-migration/' },
-  {
-    label: 'Destinations',
-    href: '/destinations/',
-    mega: {
-      image: 'Lone acacia on the Serengeti plains at golden hour',
-      tone: 'sand',
-      caption: 'Northern Tanzania’s great parks, and the Indian Ocean coast.',
-      cta: { label: 'All destinations', href: '/destinations/' },
-      columns: [
-        {
-          title: 'National parks',
-          links: destinations.filter((d) => d.slug !== 'zanzibar').map((d) => ({ label: d.name, href: `/destinations/${d.slug}/`, note: `Best: ${d.best}` })),
-        },
-        {
-          title: 'Beach & islands',
-          links: destinations.filter((d) => d.slug === 'zanzibar').map((d) => ({ label: d.name, href: `/destinations/${d.slug}/`, note: 'Safari & beach combos' })),
-        },
-        {
-          title: 'Plan around nature',
-          links: [
-            { label: 'Migration month by month', href: '/great-migration/' },
-            { label: 'Best time to visit', href: '/journal/best-time-to-visit-serengeti/' },
-            { label: 'What to pack', href: '/journal/what-to-pack-for-safari/' },
-          ],
-        },
-      ],
-    },
-  },
+  // Destinations haina tena paneli: maudhui yake yamehamia kwenye ukurasa wa /destinations/ (ombi la mteja)
+  { label: 'Destinations', href: '/destinations/' },
   // 'Our Guides' imetolewa kwenye menu kwa ombi la mteja; kurasa /guides/ bado zipo
   { label: 'Journal', href: '/journal/' },
   { label: 'About', href: '/about/' },

@@ -68,8 +68,9 @@ src/pages/            index, safaris/index + [slug], great-migration, destinatio
 - **TourCard: the original card with sharp corners** (no border-radius, black days box, level pill, tags, route, price, stars, "View safari" button).
   The client tried rounded cards (with a heart, then an overlay animation) and **rejected them**. Do not bring them back.
 - Navigation: **mega menu** (Safaris and Destinations panels, pill items, burger below 1260px).
-  Clicking "Safaris" or "Destinations" opens its own page (/safaris/, /destinations/); hover opens the panel.
-  On touch devices the first tap opens the panel, the second tap opens the page.
+  Only "Safaris" has a panel. Clicking it opens /safaris/; hover opens the panel (on touch: first tap panel, second tap page).
+  "Destinations" is a plain link: **at the client's request its panel content (parks, beach, plan around nature)
+  now sits on the /destinations/ page** (section `.dpanel`).
 - Destination pages (/destinations/<slug>/): facts, why go, wildlife, seasons, where to stay, getting there, guide tip,
   related safaris, other places. The text lives in `src/data/content.ts` (destinations) and is translated in `src/i18n/*.json`.
 - `[hidden]` is always `display:none` (global.css), so the safari filter really hides cards.
