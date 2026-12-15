@@ -121,6 +121,9 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .page-head--center { text-align: center; }
 .page-head--center h1, .page-head--center .lede { margin-inline: auto; }
 .page-head--center .lede { max-width: 46rem; }
+/* vitu vya ziada ndani ya kichwa (facts, tags, takwimu) navyo katikati */
+.page-head--center .dknown { justify-content: center; }
+.page-head--center .gstats span { margin-inline: auto; }
 
 /* ---------- Reveal on scroll ---------- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }

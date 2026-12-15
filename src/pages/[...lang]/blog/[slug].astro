@@ -157,16 +157,17 @@ const schema = {
 
 <style>
   .ah { padding-top: 9rem; }
-  .ah > .wrap:first-child { max-width: 960px; }
+  .ah > .wrap:first-child { max-width: 960px; text-align: center; } /* katikati, kama vichwa vingine */
+  .ah .lede { margin-inline: auto; max-width: 46rem; }
   .ah h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); margin: 0.6rem 0 1.2rem; }
   .back { display: inline-block; font-size: 0.85rem; color: var(--muted); text-decoration: none; margin-bottom: 2rem; }
   .back:hover { color: var(--laterite); }
-  .ah__meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .ah__meta { justify-content: center; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
   .ah__meta a { color: var(--laterite); font-weight: 600; text-decoration: none; }
   .byline { display: inline-flex; align-items: center; gap: 1rem; margin-top: 1.5rem; text-decoration: none; }
   .byline :global(.photo) { width: 56px; border-radius: 50%; overflow: hidden; flex: none; }
   .byline :global(.photo__label) { display: none; }
-  .byline > span { font-size: 0.85rem; color: var(--muted); }
+  .byline > span { font-size: 0.85rem; color: var(--muted); text-align: left; }
   .byline strong { display: block; color: var(--ink); font-size: 0.95rem; }
   .byline:hover strong { color: var(--laterite); }
   .ah__img { margin-top: 3rem; }

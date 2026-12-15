@@ -2,9 +2,9 @@
 import { getLang, useT } from '../i18n';
 const lang = getLang(Astro.params.lang);
 const tr = useT(lang);
-// center = maandishi katikati (ukurasa wa Safaris, ombi la mteja)
+// vichwa vyote vya kurasa viko katikati (ombi la mteja); center={false} kurudisha kushoto
 interface Props { kicker: string; title: string; lede?: string; center?: boolean }
-const { kicker, title, lede, center = false } = Astro.props;
+const { kicker, title, lede, center = true } = Astro.props;
 ---
 <header class:list={['page-head', { 'page-head--center': center }]}>
   <div class="wrap">
