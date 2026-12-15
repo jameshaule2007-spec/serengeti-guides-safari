@@ -67,10 +67,10 @@ src/pages/            index, safaris/index + [slug], great-migration, destinatio
 - **No faint lines on dark backgrounds** (footer and trust bar lines removed). A few remain in the migration months grid and the filter bar; remove them only if asked.
 - **TourCard: the original card with sharp corners** (no border-radius, black days box, level pill, tags, route, price, stars, "View safari" button).
   The client tried rounded cards (with a heart, then an overlay animation) and **rejected them**. Do not bring them back.
-- Navigation: pill items, burger below 1260px.
-  **At the client's request the menu has no drop-down panels any more**: "Safaris" and "Destinations" are plain links.
-  The panel content now sits at the top of each page: `.spanel` on /safaris/ (comfort, length, style, most popular)
-  and `.dpanel` on /destinations/ (parks, beach, plan around nature). The mega code in Header.astro stays, unused.
+- Navigation: **mega menu** (Safaris and Destinations panels, pill items, burger below 1260px).
+  **Mega menu stays** (the client asked for it back): "Safaris" and "Destinations" open their panels on hover
+  and go to their pages on click (on touch: first tap panel, second tap page).
+  The same panel content is ALSO shown at the top of each page: `.spanel` on /safaris/ and `.dpanel` on /destinations/.
 - Destination pages (/destinations/<slug>/): facts, why go, wildlife, seasons, where to stay, getting there, guide tip,
   related safaris, other places. The text lives in `src/data/content.ts` (destinations) and is translated in `src/i18n/*.json`.
 - `[hidden]` is always `display:none` (global.css), so the safari filter really hides cards.
