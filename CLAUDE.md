@@ -29,7 +29,8 @@ This file is the memory of the whole project. Read it first in every new session
 - `src/i18n/index.ts`: `getLang(Astro.params.lang)`, `useT(lang)` → `tr('English text')`, `fill(tr('{n} days'), { n })`, `fmtDate`, `pathFor`.
   Translations are `src/i18n/fr.json` and `it.json`: key = the English text, value = translation. A missing key shows English (nothing breaks).
 - `src/middleware.ts` adds `/fr` or `/it` to every internal link at build time. Links with `hreflang` (the language switcher) are left alone.
-- Language switcher: `EN FR IT` in the header (desktop and mobile). FR/IT header is a bit wider and switches to the burger below 1400px.
+- Language switcher (client asked for this look): a button with a round flag + code + chevron opens a white rounded menu with flags and names
+  (English (UK), Français, Italiano), current one outlined. `src/components/Flag.astro`. On phones under 480px only the flag + chevron show. FR/IT header is a bit wider and switches to the burger below 1400px.
 - New text in a template: wrap it in `tr("...")` and add the French and Italian translation to the JSON files.
   To list every translatable string: `I18N_COLLECT=/path/keys.json npm run build`.
 - Translations were written by Claude; a native speaker should review them before launch. The Laravel branch does not have languages yet.

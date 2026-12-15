@@ -11,7 +11,7 @@ export const langs = ['en', 'fr', 'it'] as const;
 export type Lang = (typeof langs)[number];
 
 export const langMeta: Record<Lang, { label: string; name: string; locale: string; og: string }> = {
-  en: { label: 'EN', name: 'English', locale: 'en-GB', og: 'en_GB' },
+  en: { label: 'EN', name: 'English (UK)', locale: 'en-GB', og: 'en_GB' },
   fr: { label: 'FR', name: 'Français', locale: 'fr-FR', og: 'fr_FR' },
   it: { label: 'IT', name: 'Italiano', locale: 'it-IT', og: 'it_IT' },
 };
