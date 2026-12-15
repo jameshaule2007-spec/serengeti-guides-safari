@@ -255,12 +255,6 @@ export const migration = [
   { m: 'Dec', area: 'Southern plains', note: 'Back to the south — the circle closes.', x: 62, y: 70 },
 ];
 
-export const posts = [
-  { slug: 'best-time-to-visit-serengeti', title: 'The best time to visit the Serengeti (a guide’s honest answer)', date: '2026-11-20', excerpt: 'Short version: there is no bad month. Long version: it depends what you want to see.' },
-  { slug: 'what-to-pack-for-safari', title: 'What to pack for a Tanzania safari', date: '2026-10-02', excerpt: 'Soft bags, neutral colours, and the one thing everyone forgets.' },
-  { slug: 'mara-river-crossing-explained', title: 'How a Mara River crossing really happens', date: '2026-08-14', excerpt: 'Hours of waiting, three minutes of chaos. What we watch for.' },
-];
-
 export const faqs = [
   { q: 'Is the safari private?', a: 'Yes. Every safari is private — your own vehicle and your own guide. No shared group tours unless you ask for one.' },
   { q: 'When is the best time to see the Great Migration?', a: 'Calving in Ndutu: January–March. River crossings in the north: July–October. See our month-by-month map.' },

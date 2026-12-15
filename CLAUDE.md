@@ -71,10 +71,16 @@ src/pages/            index, safaris/index + [slug], great-migration, destinatio
   **Mega menu stays** (the client asked for it back): "Safaris" and "Destinations" open their panels on hover
   and go to their pages on click (on touch: first tap panel, second tap page).
   The same panel content is ALSO shown at the top of each page: `.spanel` on /safaris/ and `.dpanel` on /destinations/.
+- **Blog** (menu label "Blog", URL stays /journal/; the client asked for a blog section). Ported from the laravel branch:
+  `src/data/journal.ts` (categories, guideTopics, 12 sample posts, read time computed), `PostCard.astro` (card CSS `.jgrid .jc` in global.css).
+  /journal/: featured latest post, topic chips + search (`?cat=` `?q=`, data-cat stays English, search uses translated text),
+  travel guide links, most read. Each post: meta, byline (guide), sticky contents, share, body, guide's tip, "N … safaris" link,
+  author box, related safaris, more posts, BlogPosting JSON-LD. Home shows the 3 newest. All text translated in fr/it.json.
+  French text uses non-breaking spaces before : ? ! ; and inside « ».
 - Destination pages (/destinations/<slug>/): facts, why go, wildlife, seasons, where to stay, getting there, guide tip,
   related safaris, other places. The text lives in `src/data/content.ts` (destinations) and is translated in `src/i18n/*.json`.
 - `[hidden]` is always `display:none` (global.css), so the safari filter really hides cards.
-  Menu: Home, Safaris, Great Migration, Destinations, Journal, About. **"Our Guides" was removed from the menu at the client's request**
+  Menu: Home, Safaris, Great Migration, Destinations, Blog, About. **"Our Guides" was removed from the menu at the client's request**
   (the /guides/ pages still exist, linked from the footer). Do not put it back unless asked. Same change is on branch `laravel`.
 - Safari listing: comfort level tiles (Camping / Mid-range / Luxury) plus a sticky filter bar (level, days, park, style, sort) synced to the URL (`?level=`, `?days=1-3`, `?style=`, `?park=`).
 

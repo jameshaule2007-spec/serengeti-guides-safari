@@ -4,7 +4,9 @@ import Photo from '../../components/Photo.astro';
 import TourCard from '../../components/TourCard.astro';
 import { tours, levels } from '../../data/tours';
 import { platforms } from '../../data/site';
-import { guides, reviews, destinations, migration, posts } from '../../data/content';
+import { guides, reviews, destinations, migration } from '../../data/content';
+import { posts } from '../../data/journal';
+import PostCard from '../../components/PostCard.astro';
 import { fmtDate, getLang, useT, langPaths, fill } from '../../i18n';
 const lang = getLang(Astro.params.lang);
 const tr = useT(lang);
@@ -292,21 +294,15 @@ const now = migration[monthNow];
     </div>
   </section>
 
-  <!-- ============ JOURNAL ============ -->
+  <!-- ============ BLOG ============ -->
   <section class="section">
     <div class="wrap">
       <div class="head-row reveal">
-        <div><p class="kicker">{tr("Journal")}</p><h2>{tr("Notes from the field.")}</h2></div>
+        <div><p class="kicker">{tr("Blog")}</p><h2>{tr("Notes from the field.")}</h2></div>
         <a href="/journal/" class="link-arrow">{tr("All stories")}</a>
       </div>
-      <div class="grid-3">
-        {posts.map((p) => (
-          <a href={`/journal/${p.slug}/`} class="post reveal">
-            <time datetime={p.date}>{fmtDate(lang, p.date, { month: 'long', year: 'numeric' })}</time>
-            <h3>{tr(p.title)}</h3>
-            <p>{tr(p.excerpt)}</p>
-          </a>
-        ))}
+      <div class="jgrid">
+        {posts.slice(0, 3).map((p) => <PostCard p={p} />)}
       </div>
     </div>
   </section>
@@ -389,12 +385,7 @@ const now = migration[monthNow];
   .dest__b { color: var(--ink-2); font-size: 0.95rem; }
   @media (max-width: 760px) { .dest a { grid-template-columns: 2.2rem 1fr; } .dest__b { display: none; } }
 
-  /* Journal */
-  .post { text-decoration: none; display: block; border-top: 1px solid var(--line); padding-top: 1.25rem; }
-  .post time { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-  .post h3 { margin-top: 0.75rem; }
-  .post:hover h3 { color: var(--laterite); }
-  .post p { color: var(--ink-2); font-size: 0.98rem; }
+  /* Blog: kadi ziko global.css (.jgrid .jc) */
 
   /* Experiences */
   .section--tight { padding-bottom: clamp(2rem, 4vw, 3rem); }

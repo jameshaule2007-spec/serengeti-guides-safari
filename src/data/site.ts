@@ -37,7 +37,7 @@ export const nav = [
   { label: 'Safaris', href: '/safaris/' },
   { label: 'Great Migration', href: '/great-migration/' },
   { label: 'Destinations', href: '/destinations/' },
-  { label: 'Journal', href: '/journal/' },
+  { label: 'Blog', href: '/journal/' },
   { label: 'About', href: '/about/' },
 ];
 
