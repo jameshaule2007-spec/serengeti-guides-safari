@@ -119,16 +119,17 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         {items.map((it, i) => (
           <li class:list={['nav__item', { 'has-mega': it.mega }]} data-item>
             {it.mega ? (
-              <button
-                type="button"
+              <a
+                href={it.href}
                 class:list={['pill', { 'is-current': isActive(it.href) }]}
+                aria-haspopup="true"
                 aria-expanded="false"
                 aria-controls={`mega-${i}`}
                 data-trigger
               >
                 {tr(it.label)}
                 <svg class="pill__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
-              </button>
+              </a>
             ) : (
               <a href={it.href} class:list={['pill', { 'is-current': isActive(it.href) }]} aria-current={isActive(it.href) ? 'page' : undefined}>{tr(it.label)}</a>
             )}
@@ -244,7 +245,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   // ---------- Mega menu ----------
   let closeTimer: number | undefined;
   const panelOf = (li: HTMLElement) => li.querySelector('[data-panel]') as HTMLElement;
-  const triggerOf = (li: HTMLElement) => li.querySelector('[data-trigger]') as HTMLButtonElement;
+  const triggerOf = (li: HTMLElement) => li.querySelector('[data-trigger]') as HTMLAnchorElement;
 
   function open(li: HTMLElement) {
     clearTimeout(closeTimer);
@@ -268,7 +269,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
   const canHover = window.matchMedia('(hover: hover)').matches;
   items.forEach((li) => {
-    triggerOf(li).addEventListener('click', () => (li.classList.contains('is-open') ? closeAll() : open(li)));
+    // Kubofya "Safaris"/"Destinations" kunapeleka kwenye ukurasa wake. Paneli inafunguka kwa hover,
+    // kwa kishale cha chini kwenye keyboard, na (kwenye skrini za kugusa) kwa mguso wa kwanza.
+    triggerOf(li).addEventListener('click', (e) => { if (!canHover && !li.classList.contains('is-open')) { e.preventDefault(); open(li); } });
+    triggerOf(li).addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); open(li); panelOf(li).querySelector('a')?.focus(); } });
     if (canHover) {
       li.addEventListener('mouseenter', () => open(li));
       li.addEventListener('mouseleave', () => { closeTimer = window.setTimeout(closeAll, 180); });

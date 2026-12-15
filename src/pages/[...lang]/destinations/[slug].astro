@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Photo from '../../../components/Photo.astro';
 import TourCard from '../../../components/TourCard.astro';
-import { destinations } from '../../../data/content';
+import { destinations, guides } from '../../../data/content';
 import { tours } from '../../../data/tours';
 import { getLang, useT, langs, fill } from '../../../i18n';
 const lang = getLang(Astro.params.lang);
@@ -12,32 +12,190 @@ export function getStaticPaths() {
   return langs.flatMap((l) => destinations.map((d) => ({ params: { lang: l === 'en' ? undefined : l, slug: d.slug }, props: { d } })));
 }
 const { d } = Astro.props;
+// thamani ya filter ya /safaris/?park= (neno la kwanza la jina)
 const key = d.name.split(' ')[0];
-const related = tours.filter((t) => t.parks.some((p) => p.includes(key))).slice(0, 3);
+const matching = tours.filter((t) => t.parks.some((p) => p.includes(key)));
+const related = matching.slice(0, 3);
+const guide = guides.find((g) => g.slug === d.tip.guide);
+const others = destinations.filter((x) => x.slug !== d.slug);
+const levelOf: Record<string, string> = { Camping: 'Camping', 'Mid-range': 'Mid-range', Luxury: 'Luxury' };
+const tones = ['sand', 'grass', 'dusk', 'night'] as const;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristDestination',
+  name: d.name,
+  description: d.blurb,
+  touristType: d.known,
+};
 ---
-<Base title={tr(d.name)} description={tr(d.blurb)}>
+<Base title={tr(d.name)} description={tr(d.blurb)} schema={schema}>
   <PageHead kicker={tr("Destination")} title={tr(d.name)} lede={tr(d.blurb)}>
-    <p class="facts"><span>{tr("Size:")} {tr(d.size)}</span><span>{tr("Best time:")} {tr(d.best)}</span></p>
+    <dl class="dfacts">
+      <div><dt>{tr("Size")}</dt><dd>{tr(d.size)}</dd></div>
+      <div><dt>{tr("Best time")}</dt><dd>{tr(d.best)}</dd></div>
+      <div><dt>{tr("From Arusha")}</dt><dd>{tr(d.drive)}</dd></div>
+      <div><dt>{tr("Safaris")}</dt><dd>{matching.length}</dd></div>
+    </dl>
+    <ul class="dknown">{d.known.map((k) => <li>{tr(k)}</li>)}</ul>
   </PageHead>
+
+  <!-- ============ UTANGULIZI ============ -->
   <section class="section">
-    <div class="wrap split">
+    <div class="wrap split dintro">
       <Photo alt={tr(d.image)} tone="sand" ratio="4/5" />
-      <div>
-        <!-- TODO: andika maelezo marefu (maneno 600–1000) kwa SEO: wanyama, malazi, jinsi ya kufika -->
-        <p class="lede">{fill(tr('Full guide to {place} coming soon — wildlife, where to stay, and how we plan time here.'), { place: tr(d.name) })}</p>
-        <a href="/contact/" class="btn">{tr("Plan a trip here")}</a>
+      <div class="reveal">
+        <p class="kicker">{tr("Why go")}</p>
+        {d.intro.map((p, i) => <p class:list={[{ lede: i === 0 }]}>{tr(p)}</p>)}
+        <div class="dbtns">
+          <a href="/contact/" class="btn">{tr("Plan a trip here")}</a>
+          {matching.length > 0 && <a href={`/safaris/?park=${encodeURIComponent(key)}`} class="btn btn--ghost">{fill(tr('See {n} safaris'), { n: matching.length })}</a>}
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- ============ WANYAMA ============ -->
+  <section class="section section--dark">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div><p class="kicker">{tr("Wildlife")}</p><h2 set:html={tr('What you <em>will see.</em>')} /></div>
+      </div>
+      <ol class="dwild">
+        {d.wildlife.map((w, i) => (
+          <li class="reveal"><span>{String(i + 1).padStart(2, '0')}</span><h3>{tr(w.t)}</h3><p>{tr(w.d)}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ MISIMU ============ -->
+  <section class="section">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="kicker">{tr("When to go")}</p>
+        <h2 set:html={tr('Every season <em>has a story.</em>')} />
+        <p>{tr("We'll tell you if a month isn't right for what you want to see.")}</p>
+        {d.slug === 'serengeti' && <a href="/great-migration/" class="link-arrow">{tr("Migration month by month")}</a>}
+      </div>
+      <ul class="dseasons">
+        {d.seasons.map((s) => <li class="reveal"><strong>{tr(s.t)}</strong><span>{tr(s.d)}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ MALAZI ============ -->
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div><p class="kicker">{tr("Where to stay")}</p><h2 set:html={tr('Choose your <em>comfort.</em>')} /></div>
+      </div>
+      <div class="dstays">
+        {d.stays.map((s, i) => {
+          const lvl = levelOf[s.t];
+          const inner = (<><Photo alt={tr(s.t)} tone={tones[i % 4]} ratio="3/2" /><h3>{tr(s.t)}</h3><p>{tr(s.d)}</p></>);
+          return lvl
+            ? <a class="dstay reveal" href={`/safaris/?level=${encodeURIComponent(lvl)}&park=${encodeURIComponent(key)}`}>{inner}</a>
+            : <div class="dstay reveal">{inner}</div>;
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KUFIKA + USHAURI WA GUIDE ============ -->
+  <section class="section">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="kicker">{tr("Getting there")}</p>
+        <h2 set:html={tr('How we <em>get you there.</em>')} />
+        <p class="lede">{tr(d.getting)}</p>
+      </div>
+      {guide && (
+        <blockquote class="dtip reveal">
+          <p class="kicker">{fill(tr("{name}'s tip"), { name: guide.name.split(' ')[0] })}</p>
+          <p class="dtip__q">“{tr(d.tip.text)}”</p>
+          <a href={`/guides/${guide.slug}/`} class="dtip__by">
+            <Photo alt={tr(guide.image)} tone={guide.tone} ratio="1/1" />
+            <span><strong>{guide.name}</strong>{tr(guide.role)}</span>
+          </a>
+        </blockquote>
+      )}
+    </div>
+  </section>
+
+  <!-- ============ SAFARI ============ -->
   {related.length > 0 && (
     <section class="section section--sand">
       <div class="wrap">
-        <p class="kicker">{tr("Safaris visiting")} {tr(d.name)}</p>
+        <div class="head-row reveal">
+          <div><p class="kicker">{tr("Safaris visiting")} {tr(d.name)}</p><h2 set:html={tr('Ready-made, <em>easy to change.</em>')} /></div>
+          <a href={`/safaris/?park=${encodeURIComponent(key)}`} class="link-arrow">{fill(tr('See {n} safaris'), { n: matching.length })}</a>
+        </div>
         <div class="grid-3">{related.map((t, i) => <TourCard tour={t} index={i} />)}</div>
       </div>
     </section>
   )}
+
+  <!-- ============ DESTINATIONS NYINGINE ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div><p class="kicker">{tr("Combine it with")}</p><h2 set:html={tr('Other places <em>we love.</em>')} /></div>
+        <a href="/destinations/" class="link-arrow">{tr("All destinations")}</a>
+      </div>
+      <div class="dothers">
+        {others.map((o, i) => (
+          <a href={`/destinations/${o.slug}/`} class="dother reveal">
+            <Photo alt={tr(o.image)} tone={tones[i % 4]} ratio="4/5" />
+            <h3>{tr(o.name)}</h3>
+            <p>{tr(o.drive)}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
 </Base>
+
 <style>
-  .facts { display: flex; gap: 2rem; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .dfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.2rem 2rem; margin: 2.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 860px; }
+  .dfacts dt { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .dfacts dd { margin: 0.3rem 0 0; font-size: 1.05rem; font-weight: 600; }
+  .dknown { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .dknown li { font-size: 0.78rem; font-weight: 600; padding: 0.45rem 0.85rem; background: var(--bone-2); border-radius: 999px; }
+  @media (min-width: 900px) { .dintro { grid-template-columns: 5fr 6fr; align-items: center; } }
+  .dintro p:not(.kicker):not(.lede) { color: var(--ink-2); }
+  .dbtns { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+
+  .dwild { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 2.5rem 2rem; }
+  .dwild span { font-size: 0.8rem; color: var(--ochre); font-weight: 600; letter-spacing: 0.1em; }
+  .dwild h3 { margin: 0.8rem 0 0.6rem; font-size: 1.3rem; }
+  .dwild p { margin: 0; font-size: 0.98rem; }
+
+  @media (min-width: 900px) { .split:has(.dseasons) { grid-template-columns: 2fr 3fr; } }
+  .dseasons { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ink); }
+  .dseasons li { display: grid; gap: 0.3rem 2rem; padding: 1.3rem 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 640px) { .dseasons li { grid-template-columns: 13rem 1fr; } }
+  .dseasons strong { font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .dseasons span { color: var(--ink-2); }
+
+  .dstays { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 2rem; }
+  .dstay { text-decoration: none; display: block; }
+  .dstay h3 { margin: 1.1rem 0 0.5rem; font-size: 1.2rem; }
+  a.dstay:hover h3 { color: var(--laterite); }
+  .dstay p { margin: 0; color: var(--ink-2); font-size: 0.98rem; }
+
+  .dtip { margin: 0; padding: clamp(1.8rem, 4vw, 2.8rem); background: var(--ink); color: var(--bone); align-self: start; }
+  .dtip .kicker { color: var(--ochre); margin: 0 0 1rem; }
+  .dtip__q { font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.45; margin: 0 0 1.8rem; color: var(--bone); }
+  .dtip__by { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--bone); }
+  .dtip__by :global(.photo) { width: 56px; border-radius: 50%; overflow: hidden; flex: none; }
+  .dtip__by :global(.photo__label) { display: none; }
+  .dtip__by span { font-size: 0.82rem; color: rgba(243, 237, 226, 0.7); }
+  .dtip__by strong { display: block; color: var(--bone); font-size: 0.95rem; }
+  .dtip__by:hover strong { color: var(--ochre); }
+
+  .dothers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1.5rem; }
+  .dother { text-decoration: none; }
+  .dother h3 { margin: 1rem 0 0.3rem; font-size: 1.1rem; }
+  .dother:hover h3 { color: var(--laterite); }
+  .dother p { margin: 0; font-size: 0.85rem; color: var(--muted); }
 </style>

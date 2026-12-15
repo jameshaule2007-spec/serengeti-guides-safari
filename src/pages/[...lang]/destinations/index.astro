@@ -3,28 +3,85 @@ import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Photo from '../../../components/Photo.astro';
 import { destinations } from '../../../data/content';
-import { getLang, useT, langPaths } from '../../../i18n';
+import { tours } from '../../../data/tours';
+import { getLang, useT, langPaths, fill } from '../../../i18n';
 const lang = getLang(Astro.params.lang);
 const tr = useT(lang);
 export const getStaticPaths = langPaths;
+const tones = ['sand', 'grass', 'dusk', 'night', 'sand'] as const;
+const countFor = (name: string) => tours.filter((t) => t.parks.some((p) => p.includes(name.split(' ')[0]))).length;
 ---
 <Base title={tr("Destinations")} description={tr("Serengeti, Ngorongoro Crater, Tarangire, Lake Manyara and Zanzibar — where we take our guests in Tanzania.")}>
-  <PageHead kicker="Destinations" title="Northern Tanzania, <em>and the coast.</em>" />
+  <PageHead kicker="Destinations" title="Northern Tanzania, <em>and the coast.</em>" lede="Five places, one loop. Most safaris combine two or three parks, and many end on the beach in Zanzibar.">
+    <ul class="dnav">
+      {destinations.map((d) => <li><a href={`#${d.slug}`}>{tr(d.name)}</a></li>)}
+    </ul>
+  </PageHead>
+
   <section class="section">
-    <div class="wrap grid-3">
+    <div class="wrap">
       {destinations.map((d, i) => (
-        <a href={`/destinations/${d.slug}/`} class="d reveal">
-          <Photo alt={tr(d.image)} tone={(['sand', 'grass', 'dusk'] as const)[i % 3]} ratio="1/1" />
-          <h2>{tr(d.name)}</h2>
-          <p>{tr(d.blurb)}</p>
-        </a>
+        <article class:list={['drow', 'reveal', { 'drow--flip': i % 2 === 1 }]} id={d.slug}>
+          <a href={`/destinations/${d.slug}/`} class="drow__img" tabindex="-1" aria-hidden="true">
+            <Photo alt={tr(d.image)} tone={tones[i]} ratio="4/3" />
+          </a>
+          <div class="drow__body">
+            <p class="kicker">{String(i + 1).padStart(2, '0')} · {tr(d.drive)}</p>
+            <h2><a href={`/destinations/${d.slug}/`}>{tr(d.name)}</a></h2>
+            <p class="lede">{tr(d.blurb)}</p>
+            <ul class="drow__known">{d.known.map((k) => <li>{tr(k)}</li>)}</ul>
+            <dl class="drow__facts">
+              <div><dt>{tr("Size")}</dt><dd>{tr(d.size)}</dd></div>
+              <div><dt>{tr("Best time")}</dt><dd>{tr(d.best)}</dd></div>
+              <div><dt>{tr("Safaris")}</dt><dd>{countFor(d.name)}</dd></div>
+            </dl>
+            <a href={`/destinations/${d.slug}/`} class="btn">{fill(tr('Explore {place}'), { place: tr(d.name) })}</a>
+          </div>
+        </article>
       ))}
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="wrap dcta reveal">
+      <div>
+        <p class="kicker">{tr("Combine them")}</p>
+        <h2 set:html={tr('Not sure where <em>to start?</em>')} />
+        <p class="lede">{tr("Tell us how many days you have and what you want to see. A guide will put the parks in the right order for you.")}</p>
+      </div>
+      <div class="dcta__btns">
+        <a href="/contact/" class="btn btn--light">{tr("Plan my safari")}</a>
+        <a href="/great-migration/" class="link-arrow">{tr("Migration month by month")}</a>
+      </div>
     </div>
   </section>
 </Base>
 <style>
-  .d { text-decoration: none; }
-  .d h2 { font-size: 2rem; margin-top: 1.25rem; }
-  .d:hover h2 { color: var(--laterite); }
-  .d p { color: var(--ink-2); font-size: 0.98rem; }
+  .dnav { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .dnav a { display: inline-block; font: 500 0.85rem/1 var(--sans); padding: 0.7rem 1.1rem; border: 1px solid var(--ink-2); border-radius: 999px; text-decoration: none; transition: background 0.2s, color 0.2s; }
+  .dnav a:hover { background: var(--ink); color: var(--bone); }
+
+  .drow { display: grid; gap: 2rem; align-items: center; padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line); scroll-margin-top: 6rem; }
+  .drow:first-child { border-top: 0; padding-top: 0; }
+  @media (min-width: 900px) {
+    .drow { grid-template-columns: 6fr 5fr; gap: 5rem; }
+    .drow--flip .drow__img { order: 2; }
+  }
+  .drow__img { display: block; overflow: hidden; }
+  .drow__img :global(.photo) { transition: transform 0.8s var(--ease); }
+  .drow__img:hover :global(.photo) { transform: scale(1.03); }
+  .drow h2 { margin: 0.4rem 0 1rem; }
+  .drow h2 a { text-decoration: none; }
+  .drow h2 a:hover { color: var(--laterite); }
+  .drow__known { list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .drow__known li { font-size: 0.78rem; font-weight: 600; padding: 0.4rem 0.8rem; background: var(--bone-2); border-radius: 999px; }
+  .drow__facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 1rem 2.5rem; margin: 0 0 2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+  .drow__facts dt { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .drow__facts dd { margin: 0.25rem 0 0; font-weight: 600; }
+  @media (max-width: 520px) { .drow__facts { grid-template-columns: 1fr 1fr; } }
+
+  .dcta { display: grid; gap: 2rem; align-items: end; }
+  .dcta h2 { margin-top: 0; }
+  .dcta__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+  @media (min-width: 900px) { .dcta { grid-template-columns: 2fr 1fr; } .dcta__btns { justify-content: flex-end; } }
 </style>

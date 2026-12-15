@@ -85,7 +85,7 @@ export const tours: Tour[] = [
     days: 6,
     priceFrom: 2890,
     style: 'Migration',
-    parks: ['Ngorongoro', 'Ndutu', 'Serengeti'],
+    parks: ['Lake Manyara', 'Ngorongoro', 'Ndutu', 'Serengeti'],
     bestMonths: 'January – March',
     summary:
       'Half a million calves born in a few weeks — and every predator in the plains knows it. The most dramatic wildlife of the year.',
@@ -303,7 +303,7 @@ export const tours: Tour[] = [
     route: ['Arusha', 'Central Serengeti (fly)', 'Northern Serengeti', 'Ngorongoro', 'Arusha'],
     rating: 5.0,
     reviewCount: 14,
-    parks: ['Serengeti', 'Ngorongoro'],
+    parks: ['Serengeti', 'Lake Manyara', 'Ngorongoro'],
     bestMonths: 'June – October',
     summary: 'Fly over the long drives, stay in the best small camps, and have the far corners of the Serengeti nearly to yourselves.',
     highlights: ['Light-aircraft flights', 'Small luxury camps (8–12 tents)', 'Optional hot-air balloon'],

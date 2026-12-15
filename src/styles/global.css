@@ -144,3 +144,6 @@ p { margin: 0 0 1em; max-width: 62ch; }
 /* ---------- Kichwa cha section chenye link upande wa kulia ---------- */
 .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 .head-row h2 { margin: 0; max-width: 16ch; }
+
+/* kitu chenye hidden kisionekane hata kama CSS yake inaweka display */
+[hidden] { display: none !important; }
