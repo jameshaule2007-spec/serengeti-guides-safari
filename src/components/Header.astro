@@ -25,6 +25,7 @@ type Item = {
 const popular = tours.filter((t) => t.featured).slice(0, 3);
 
 const items: Item[] = [
+  { label: 'Home', href: '/' },
   {
     label: 'Safaris',
     href: '/safaris/',
@@ -94,11 +95,11 @@ const items: Item[] = [
       ],
     },
   },
-  { label: 'Our Guides', href: '/guides/' },
+  // 'Our Guides' imetolewa kwenye menu kwa ombi la mteja; kurasa /guides/ bado zipo
   { label: 'Journal', href: '/journal/' },
   { label: 'About', href: '/about/' },
 ];
-const isActive = (href: string) => path.startsWith(href);
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 <header class:list={['hdr', { 'hdr--overlay': overlay }]} data-header>
   <div class="wrap hdr__in">

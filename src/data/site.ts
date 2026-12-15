@@ -33,10 +33,10 @@ export const hours = [
 export const currencies = { USD: { rate: 1, locale: 'en-US' }, EUR: { rate: 0.86, locale: 'en-IE' }, GBP: { rate: 0.75, locale: 'en-GB' } } as const;
 
 export const nav = [
+  { label: 'Home', href: '/' },
   { label: 'Safaris', href: '/safaris/' },
   { label: 'Great Migration', href: '/great-migration/' },
   { label: 'Destinations', href: '/destinations/' },
-  { label: 'Our Guides', href: '/guides/' },
   { label: 'Journal', href: '/journal/' },
   { label: 'About', href: '/about/' },
 ];
