@@ -315,15 +315,15 @@ const now = migration[monthNow];
   .hero__media :global(.hero__ph) { position: absolute; inset: 0; height: 100%; }
   .hero__media :global(.photo__label) { display: none; }
   .hero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(31,27,22,.35) 0%, rgba(31,27,22,0) 35%, rgba(31,27,22,.75) 100%); }
-  .hero__content { position: relative; z-index: 1; width: 100%; padding-top: 8rem; padding-bottom: clamp(3rem, 6vw, 4.5rem); }
+  .hero__content { position: relative; z-index: 1; width: 100%; padding-top: 8rem; padding-bottom: clamp(3rem, 6vw, 4.5rem); text-align: center; } /* katikati, kama kurasa nyingine (ombi la mteja) */
   .hero .kicker { color: var(--ochre); }
-  .hero h1 { font-size: clamp(2rem, 5vw, 4.6rem); max-width: 17ch; font-weight: 400; margin-bottom: 2rem; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 4.6rem); max-width: 17ch; font-weight: 400; margin: 0 auto 2rem; }
   .hero h1 em { color: var(--ochre); font-weight: 700; }
-  .hero__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 2rem; }
+  .hero__foot { display: flex; flex-direction: column; align-items: center; gap: 1.75rem; }
   .hero .lede { color: rgba(243,237,226,.85); max-width: 40ch; margin: 0; }
-  .hero__ctas { display: flex; align-items: center; gap: 1.75rem; }
+  .hero__ctas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.75rem; }
   /* Search bar */
-  .search { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; margin-top: 2.5rem; background: var(--bone); color: var(--ink); box-shadow: 0 20px 50px -20px rgba(0,0,0,.6); }
+  .search { text-align: left; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; margin-top: 2.5rem; background: var(--bone); color: var(--ink); box-shadow: 0 20px 50px -20px rgba(0,0,0,.6); }
   .search__f { padding: 0.9rem 1.2rem; border-right: 1px solid var(--line); display: grid; gap: 0.15rem; }
   .search label { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
   .search select { font: 600 1rem var(--sans); color: var(--ink); background: transparent; border: 0; padding: 0.15rem 0; cursor: pointer; }

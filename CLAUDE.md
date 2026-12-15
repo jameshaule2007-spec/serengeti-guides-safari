@@ -70,7 +70,7 @@ src/pages/            index, safaris/index + [slug], great-migration, destinatio
 - Navigation: **mega menu** (Safaris and Destinations panels, pill items, burger below 1260px).
   **Menu words are not in capitals** ("Home", "Great Migration"; client's request), desktop and mobile menu.
 - **Page headings are centred on every page** (client's request): `PageHead` centres by default (`center={false}` to undo),
-  and the blog article header is centred too. Headings beside a photo or form (safari detail, guide detail, contact) and the home hero stay as they were.
+  the blog article header and the home hero are centred too. Headings beside a photo or form (safari detail, guide detail, contact) stay as they were.
   **Mega menu stays** (the client asked for it back): "Safaris" and "Destinations" open their panels on hover
   and go to their pages on click (on touch: first tap panel, second tap page).
   The same panel content is ALSO shown at the top of each page: `.spanel` on /safaris/ and `.dpanel` on /destinations/.
