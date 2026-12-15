@@ -17,8 +17,8 @@
   --line: rgba(31, 27, 22, 0.14);
 
   /* Fonts */
-  --serif: 'Montserrat', system-ui, sans-serif; /* vichwa */
-  --sans: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Plus Jakarta Sans', system-ui, sans-serif; /* vichwa (font ya mteja, kama Freeca Pay) */
+  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Vipimo */
   --wrap: 1240px;

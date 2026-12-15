@@ -60,7 +60,7 @@ src/pages/            index, safaris/index + [slug], great-migration, destinatio
 ```
 
 ## Design decisions the client has approved (do not change without being asked)
-- **Font: Montserrat only** (like suricatasafaris.com). Headings are UPPERCASE, weight 400, and `em` inside h1/h2 is **bold laterite** (not italic). History: Fraunces, then Instrument Serif, then Yeseva One + Nunito, then Montserrat (the final choice).
+- **Font: Plus Jakarta Sans only** (client's request, taken from a screenshot of freecapay.com; loaded from Google Fonts in Base.astro). Headings are UPPERCASE, weight 400, and `em` inside h1/h2 is **bold laterite** (not italic). History: Fraunces, then Instrument Serif, then Yeseva One + Nunito, then Montserrat, then Plus Jakarta Sans (current).
 - Colours: bone `#f3ede2`, bone-2 `#e9e0d0`, ink `#1f1b16`, laterite `#b4502a`, ochre `#d9a441`, acacia `#4f5a32`.
 - **No → arrows** on buttons or lists (the client removed them).
 - **No decorative line** before kicker labels (removed).

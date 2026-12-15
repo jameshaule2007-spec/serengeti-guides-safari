@@ -348,10 +348,10 @@ const now = migration[monthNow];
   .months { list-style: none; padding: 0; margin: clamp(3rem, 6vw, 4.5rem) 0 3rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border-top: 1px solid rgba(243,237,226,.2); }
   .months li { padding: 1rem 0.5rem 0 0; border-left: 1px solid rgba(243,237,226,.08); padding-left: 0.5rem; }
   .months__m { display: block; font: 400 1.3rem/1 var(--serif); margin-bottom: 0.5rem; }
-  .months__a { font-size: 0.72rem; line-height: 1.3; color: rgba(243,237,226,.55); }
+  .months__a { font-size: 0.72rem; line-height: 1.3; color: rgba(243,237,226,.55); overflow-wrap: anywhere; hyphens: auto; }
   .months .is-now { border-top: 3px solid var(--ochre); margin-top: -2px; }
   .months .is-now .months__m { color: var(--ochre); }
-  @media (max-width: 800px) { .months { grid-template-columns: repeat(4, 1fr); row-gap: 1.5rem; } }
+  @media (max-width: 800px) { .months { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 1.5rem; } }
 
   /* Guides */
   .guide { margin: 0; display: block; text-decoration: none; color: inherit; }
