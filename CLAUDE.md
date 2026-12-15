@@ -53,7 +53,7 @@ src/data/tours.ts     Tour type, 14 sample tours, styles, levels, usd(), priceRa
 src/data/content.ts   guides (6 sample) + officeTeam/vehicle/guidePath, destinations (5), reviews, migration (12 months), posts, faqs
 src/components/       Header (mega menu), Footer, TourCard, Photo (placeholder), Price,
                       CurrencySelect, WhatsAppFab, PageHead
-src/layouts/Base.astro  SEO meta, JSON-LD, Montserrat font, reveal + currency scripts
+src/layouts/Base.astro  SEO meta, JSON-LD, Plus Jakarta Sans font, reveal + currency scripts
 src/pages/            index, safaris/index + [slug], great-migration, destinations/index + [slug],
                       guides, about, reviews, blog/index + [slug], contact (3-step form), faq,
                       terms, privacy, 404
