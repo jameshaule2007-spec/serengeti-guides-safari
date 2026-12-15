@@ -34,10 +34,12 @@ const orgSchema = {
 };
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} translate="no">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Tuna tafsiri zetu (EN/FR/IT): Chrome isitoe kidirisha cha Google Translate -->
+    <meta name="google" content="notranslate" />
     <title>{tr(fullTitle)}</title>
     <meta name="description" content={tr(description)} />
     <link rel="canonical" href={canonical} />

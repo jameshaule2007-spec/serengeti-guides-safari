@@ -33,6 +33,7 @@ This file is the memory of the whole project. Read it first in every new session
   (English (UK), Français, Italiano), current one outlined. `src/components/Flag.astro`. On phones under 480px only the flag + chevron show. FR/IT header is a bit wider and switches to the burger below 1400px.
 - New text in a template: wrap it in `tr("...")` and add the French and Italian translation to the JSON files.
   To list every translatable string: `I18N_COLLECT=/path/keys.json npm run build`.
+- `notranslate` (meta + `translate="no"` on <html>) stops the Google Translate popup in Chrome: the client did not want it.
 - Translations were written by Claude; a native speaker should review them before launch. The Laravel branch does not have languages yet.
 
 ## Tech stack
