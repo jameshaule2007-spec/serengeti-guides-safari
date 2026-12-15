@@ -1,22 +1,26 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import { faqs } from '../data/content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { faqs } from '../../data/content';
+import { getLang, useT, langPaths } from '../../i18n';
+const lang = getLang(Astro.params.lang);
+const tr = useT(lang);
+export const getStaticPaths = langPaths;
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 ---
-<Base title="FAQ" description="Answers to common questions about booking a Tanzania safari: visas, payments, safety and the Great Migration." schema={schema}>
-  <PageHead kicker="FAQ" title="Good questions." />
+<Base title={tr("FAQ")} description={tr("Answers to common questions about booking a Tanzania safari: visas, payments, safety and the Great Migration.")} schema={schema}>
+  <PageHead kicker={tr("FAQ")} title={tr("Good questions.")} />
   <section class="section">
     <div class="wrap">
       <div class="faq">
         {faqs.map((f) => (
           <details>
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
+            <summary>{tr(f.q)}</summary>
+            <p>{tr(f.a)}</p>
           </details>
         ))}
       </div>

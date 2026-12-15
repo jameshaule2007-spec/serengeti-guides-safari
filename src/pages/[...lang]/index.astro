@@ -1,20 +1,24 @@
 ---
-import Base from '../layouts/Base.astro';
-import Photo from '../components/Photo.astro';
-import TourCard from '../components/TourCard.astro';
-import { tours, levels } from '../data/tours';
-import { platforms } from '../data/site';
-import { guides, reviews, destinations, migration, posts } from '../data/content';
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import TourCard from '../../components/TourCard.astro';
+import { tours, levels } from '../../data/tours';
+import { platforms } from '../../data/site';
+import { guides, reviews, destinations, migration, posts } from '../../data/content';
+import { fmtDate, getLang, useT, langPaths, fill } from '../../i18n';
+const lang = getLang(Astro.params.lang);
+const tr = useT(lang);
+export const getStaticPaths = langPaths;
 
 const featured = tours.filter((t) => t.featured);
 const dayTrips = tours.filter((t) => t.days === 1);
 const n = (f: (t: (typeof tours)[number]) => boolean) => tours.filter(f).length;
 // Aina za safari (wazo kutoka Serengeti Smile)
 const experiences = [
-  { title: 'Wildlife safaris', text: 'Serengeti, Ngorongoro, Tarangire. Camping to fly-in luxury.', href: '/safaris/', count: `${n((t) => t.days > 1 && t.style !== 'Kilimanjaro')} safaris`, tone: 'sand', img: 'Land Cruiser parked beside a herd of elephants' },
+  { title: 'Wildlife safaris', text: 'Serengeti, Ngorongoro, Tarangire. Camping to fly-in luxury.', href: '/safaris/', count: fill(tr('{n} safaris'), { n: n((t) => t.days > 1 && t.style !== 'Kilimanjaro') }), tone: 'sand', img: 'Land Cruiser parked beside a herd of elephants' },
   { title: 'Beach & Zanzibar', text: 'Finish in the Indian Ocean: spice farms, Stone Town, white sand.', href: '/destinations/zanzibar/', count: 'Add to any safari', tone: 'dusk', img: 'Dhow sailing off a white Zanzibar beach' },
-  { title: 'Kilimanjaro climbs', text: 'Machame and Lemosho routes with a crew that gets you to the top.', href: '/safaris/?style=Kilimanjaro', count: `${n((t) => t.style === 'Kilimanjaro')} route`, tone: 'night', img: 'Climbers above the clouds on Kilimanjaro' },
-  { title: 'Culture & day trips', text: 'Coffee farms, waterfalls, the crater in a day. Easy from Arusha.', href: '/safaris/?style=Day+trip', count: `${n((t) => t.days === 1)} day trips`, tone: 'grass', img: 'Chagga family roasting coffee over a fire' },
+  { title: 'Kilimanjaro climbs', text: 'Machame and Lemosho routes with a crew that gets you to the top.', href: '/safaris/?style=Kilimanjaro', count: fill(tr('{n} route'), { n: n((t) => t.style === 'Kilimanjaro') }), tone: 'night', img: 'Climbers above the clouds on Kilimanjaro' },
+  { title: 'Culture & day trips', text: 'Coffee farms, waterfalls, the crater in a day. Easy from Arusha.', href: '/safaris/?style=Day+trip', count: fill(tr('{n} day trips'), { n: n((t) => t.days === 1) }), tone: 'grass', img: 'Chagga family roasting coffee over a fire' },
 ] as const;
 const reasons = [
   { t: 'Guides, not resellers', d: 'We own our cars and employ our guides. Nobody in the middle taking a cut.' },
@@ -30,59 +34,59 @@ const now = migration[monthNow];
   <section class="hero">
     <div class="hero__media">
       <!-- TODO: weka video halisi: <video autoplay muted loop playsinline poster="/images/hero.jpg"><source src="/video/hero.mp4" type="video/mp4"></video> -->
-      <Photo alt="Hero video — guide's vehicle on the plains at dawn" tone="night" ratio="auto" class="hero__ph" eager />
+      <Photo alt={tr("Hero video — guide's vehicle on the plains at dawn")} tone="night" ratio="auto" class="hero__ph" eager />
     </div>
     <div class="wrap hero__content">
-      <p class="kicker">Private safaris · Northern Tanzania</p>
-      <h1>The Serengeti,<br /><em>read by someone</em><br />who grew up in it.</h1>
+      <p class="kicker">{tr("Private safaris · Northern Tanzania")}</p>
+      <h1>{tr("The Serengeti,")}<br /><em>{tr("read by someone")}</em><br />{tr("who grew up in it.")}</h1>
       <div class="hero__foot">
-        <p class="lede">Tanzanian-owned. Guide-led. Every safari is private and built around you, not a brochure.</p>
+        <p class="lede">{tr("Tanzanian-owned. Guide-led. Every safari is private and built around you, not a brochure.")}</p>
         <div class="hero__ctas">
-          <a href="/contact/" class="btn btn--light">Plan my safari</a>
-          <a href="/safaris/" class="link-arrow">See all safaris</a>
+          <a href="/contact/" class="btn btn--light">{tr("Plan my safari")}</a>
+          <a href="/safaris/" class="link-arrow">{tr("See all safaris")}</a>
         </div>
       </div>
 
       <!-- Search ya haraka: inapeleka /safaris/ na filters -->
-      <form class="search" action="/safaris/" method="get" role="search" aria-label="Find a safari">
+      <form class="search" action="/safaris/" method="get" role="search" aria-label={tr("Find a safari")}>
         <div class="search__f">
-          <label for="s-park">Where to</label>
+          <label for="s-park">{tr("Where to")}</label>
           <select id="s-park" name="park">
-            <option value="">Anywhere in Tanzania</option>
-            {destinations.map((d) => <option value={d.name.split(' ')[0]}>{d.name}</option>)}
+            <option value="">{tr("Anywhere in Tanzania")}</option>
+            {destinations.map((d) => <option value={d.name.split(' ')[0]}>{tr(d.name)}</option>)}
           </select>
         </div>
         <div class="search__f">
-          <label for="s-days">How long</label>
+          <label for="s-days">{tr("How long")}</label>
           <select id="s-days" name="days">
-            <option value="">Any length</option>
-            <option value="1-3">1 – 3 days</option>
-            <option value="4-6">4 – 6 days</option>
-            <option value="7-99">7+ days</option>
+            <option value="">{tr("Any length")}</option>
+            <option value="1-3">{tr("1 – 3 days")}</option>
+            <option value="4-6">{tr("4 – 6 days")}</option>
+            <option value="7-99">{tr("7+ days")}</option>
           </select>
         </div>
         <div class="search__f">
-          <label for="s-level">Comfort</label>
+          <label for="s-level">{tr("Comfort")}</label>
           <select id="s-level" name="level">
-            <option value="">All levels</option>
-            {levels.map((l) => <option value={l.key}>{l.title}</option>)}
+            <option value="">{tr("All levels")}</option>
+            {levels.map((l) => <option value={l.key}>{tr(l.title)}</option>)}
           </select>
         </div>
-        <button type="submit" class="search__go">Show {tours.length} safaris</button>
+        <button type="submit" class="search__go">{tr("Show")} {tr(tours.length)} {tr("safaris")}</button>
       </form>
     </div>
     <div class="hero__now" aria-live="polite">
-      <span>Right now, the herds are in</span>
-      <strong>{now.area}</strong>
+      <span>{tr("Right now, the herds are in")}</span>
+      <strong>{tr(now.area)}</strong>
     </div>
   </section>
 
   <div class="trust">
     <div class="wrap trust__in">
-      <span><strong>★ 4.9</strong> on TripAdvisor</span>
-      <span><strong>100%</strong> private vehicles</span>
-      <span><strong>24h</strong> reply from a real guide</span>
-      <span><strong>TALA</strong> licensed, Arusha</span>
+      <span><strong>★ 4.9</strong> {tr("on TripAdvisor")}</span>
+      <span><strong>100%</strong> {tr("private vehicles")}</span>
+      <span><strong>{tr("24h")}</strong> {tr("reply from a real guide")}</span>
+      <span><strong>TALA</strong> {tr("licensed, Arusha")}</span>
     </div>
   </div>
 
@@ -90,23 +94,21 @@ const now = migration[monthNow];
   <section class="section">
     <div class="wrap split">
       <div class="reveal">
-        <p class="kicker">Who we are</p>
-        <h2>We are guides first. A company second.</h2>
+        <p class="kicker">{tr("Who we are")}</p>
+        <h2>{tr("We are guides first. A company second.")}</h2>
       </div>
       <div class="reveal">
         <p class="lede">
-          Serengeti Guides Safari was started by guides who spent years driving for other companies. We wanted to run safaris
-          the way we would want them: unhurried, honest about what you will see, and with the person who plans your trip also
-          the person who drives it.
+          {tr("Serengeti Guides Safari was started by guides who spent years driving for other companies. We wanted to run safaris the way we would want them: unhurried, honest about what you will see, and with the person who plans your trip also the person who drives it.")}
         </p>
-        <a href="/about/" class="link-arrow">Our story</a>
+        <a href="/about/" class="link-arrow">{tr("Our story")}</a>
       </div>
     </div>
     <div class="wrap stats reveal">
-      <div><strong>18</strong><span>years guiding in the Serengeti</span></div>
-      <div><strong>100%</strong><span>private, never shared vehicles</span></div>
-      <div><strong>4.9</strong><span>average rating on TripAdvisor</span></div>
-      <div><strong>TALA</strong><span>licensed operator, Arusha</span></div>
+      <div><strong>18</strong><span>{tr("years guiding in the Serengeti")}</span></div>
+      <div><strong>100%</strong><span>{tr("private, never shared vehicles")}</span></div>
+      <div><strong>4.9</strong><span>{tr("average rating on TripAdvisor")}</span></div>
+      <div><strong>TALA</strong><span>{tr("licensed operator, Arusha")}</span></div>
     </div>
   </section>
 
@@ -114,17 +116,17 @@ const now = migration[monthNow];
   <section class="section section--tight">
     <div class="wrap">
       <div class="head-row reveal">
-        <div><p class="kicker">Ways to travel</p><h2>One country, <em>four kinds of trip.</em></h2></div>
-        <a href="/contact/" class="link-arrow">Mix them together</a>
+        <div><p class="kicker">{tr("Ways to travel")}</p><h2>{tr("One country,")} <em>{tr("four kinds of trip.")}</em></h2></div>
+        <a href="/contact/" class="link-arrow">{tr("Mix them together")}</a>
       </div>
       <div class="exp">
         {experiences.map((e) => (
           <a href={e.href} class="exp__i reveal">
-            <Photo alt={e.img} tone={e.tone} ratio="3/4" />
-            <span class="exp__c">{e.count}</span>
+            <Photo alt={tr(e.img)} tone={e.tone} ratio="3/4" />
+            <span class="exp__c">{tr(e.count)}</span>
             <div class="exp__t">
-              <h3>{e.title}</h3>
-              <p>{e.text}</p>
+              <h3>{tr(e.title)}</h3>
+              <p>{tr(e.text)}</p>
             </div>
           </a>
         ))}
@@ -137,10 +139,10 @@ const now = migration[monthNow];
     <div class="wrap">
       <div class="head-row reveal">
         <div>
-          <p class="kicker">Safaris</p>
-          <h2>Starting points, <em>not packages.</em></h2>
+          <p class="kicker">{tr("Safaris")}</p>
+          <h2>{tr("Starting points,")} <em>{tr("not packages.")}</em></h2>
         </div>
-        <a href="/safaris/" class="link-arrow">All safaris</a>
+        <a href="/safaris/" class="link-arrow">{tr("All safaris")}</a>
       </div>
       <div class="grid-3">
         {featured.map((t, i) => <TourCard tour={t} index={i} />)}
@@ -153,22 +155,22 @@ const now = migration[monthNow];
     <div class="wrap">
       <div class="split">
         <div class="reveal">
-          <p class="kicker">The Great Migration</p>
-          <h2>Two million animals. <em>One loop.</em> Every year.</h2>
+          <p class="kicker">{tr("The Great Migration")}</p>
+          <h2>{tr("Two million animals.")} <em>{tr("One loop.")}</em> {tr("Every year.")}</h2>
         </div>
         <p class="lede reveal">
-          The herds never stop moving. Pick a month and we'll tell you exactly where they should be, and where we'd park the car.
+          {tr("The herds never stop moving. Pick a month and we'll tell you exactly where they should be, and where we'd park the car.")}
         </p>
       </div>
       <ol class="months reveal">
         {migration.map((m, i) => (
           <li class:list={{ 'is-now': i === monthNow }}>
-            <span class="months__m">{m.m}</span>
-            <span class="months__a">{m.area}</span>
+            <span class="months__m">{tr(m.m)}</span>
+            <span class="months__a">{tr(m.area)}</span>
           </li>
         ))}
       </ol>
-      <a href="/great-migration/" class="btn btn--light">Month-by-month map</a>
+      <a href="/great-migration/" class="btn btn--light">{tr("Month-by-month map")}</a>
     </div>
   </section>
 
@@ -176,8 +178,8 @@ const now = migration[monthNow];
   <section class="section">
     <div class="wrap">
       <div class="head-row reveal">
-        <div><p class="kicker">Short on time?</p><h2>Day trips <em>from Arusha.</em></h2></div>
-        <a href="/safaris/?style=Day+trip" class="link-arrow">All day trips</a>
+        <div><p class="kicker">{tr("Short on time?")}</p><h2>{tr("Day trips")} <em>{tr("from Arusha.")}</em></h2></div>
+        <a href="/safaris/?style=Day+trip" class="link-arrow">{tr("All day trips")}</a>
       </div>
       <div class="grid-3">
         {dayTrips.map((t, i) => <TourCard tour={t} index={i + 1} />)}
@@ -190,18 +192,18 @@ const now = migration[monthNow];
     <div class="wrap">
       <div class="head-row reveal">
         <div>
-          <p class="kicker">Your guide</p>
-          <h2>The person next to you <em>matters most.</em></h2>
+          <p class="kicker">{tr("Your guide")}</p>
+          <h2>{tr("The person next to you")} <em>{tr("matters most.")}</em></h2>
         </div>
-        <a href="/guides/" class="link-arrow">Meet all guides</a>
+        <a href="/guides/" class="link-arrow">{tr("Meet all guides")}</a>
       </div>
       <div class="grid-3">
         {guides.slice(0, 3).map((g) => (
           <a href={`/guides/${g.slug}/`} class="guide reveal">
-            <Photo alt={g.image} tone={g.tone} ratio="3/4" />
+            <Photo alt={tr(g.image)} tone={g.tone} ratio="3/4" />
             <div class="guide__cap">
-              <p class="guide__q">“{g.quote}”</p>
-              <p class="guide__n">{g.name}<span>{g.role} · {new Date().getFullYear() - g.since} yrs</span></p>
+              <p class="guide__q">“{tr(g.quote)}”</p>
+              <p class="guide__n">{tr(g.name)}<span>{tr(g.role)} · {fill(tr('{n} yrs'), { n: new Date().getFullYear() - g.since })}</span></p>
             </div>
           </a>
         ))}
@@ -213,12 +215,12 @@ const now = migration[monthNow];
   <section class="section section--dark">
     <div class="wrap">
       <div class="split reveal">
-        <div><p class="kicker">Why travel with us</p><h2>Small company. <em>Big difference.</em></h2></div>
-        <p class="lede">Most safaris in Tanzania are sold by one company and run by another. Ours are planned, driven and answered by the same people.</p>
+        <div><p class="kicker">{tr("Why travel with us")}</p><h2>{tr("Small company.")} <em>{tr("Big difference.")}</em></h2></div>
+        <p class="lede">{tr("Most safaris in Tanzania are sold by one company and run by another. Ours are planned, driven and answered by the same people.")}</p>
       </div>
       <ul class="why">
         {reasons.map((r, i) => (
-          <li class="reveal"><span>{String(i + 1).padStart(2, '0')}</span><h3>{r.t}</h3><p>{r.d}</p></li>
+          <li class="reveal"><span>{String(i + 1).padStart(2, '0')}</span><h3>{tr(r.t)}</h3><p>{tr(r.d)}</p></li>
         ))}
       </ul>
     </div>
@@ -227,12 +229,12 @@ const now = migration[monthNow];
   <!-- ============ HOW IT WORKS ============ -->
   <section class="section section--sand">
     <div class="wrap">
-      <p class="kicker reveal">How it works</p>
+      <p class="kicker reveal">{tr("How it works")}</p>
       <ol class="steps">
-        <li class="reveal"><span>01</span><h3>Tell us your dream</h3><p>Dates, who's travelling, what you hope to see. Two minutes.</p></li>
-        <li class="reveal"><span>02</span><h3>A guide writes back</h3><p>Within 24 hours, a real itinerary with real prices — not an auto-reply.</p></li>
-        <li class="reveal"><span>03</span><h3>Shape it together</h3><p>Change anything until it's right. A 30% deposit secures it.</p></li>
-        <li class="reveal"><span>04</span><h3>We meet you at the airport</h3><p>Same guide from the first hello to the last goodbye.</p></li>
+        <li class="reveal"><span>01</span><h3>{tr("Tell us your dream")}</h3><p>{tr("Dates, who's travelling, what you hope to see. Two minutes.")}</p></li>
+        <li class="reveal"><span>02</span><h3>{tr("A guide writes back")}</h3><p>{tr("Within 24 hours, a real itinerary with real prices — not an auto-reply.")}</p></li>
+        <li class="reveal"><span>03</span><h3>{tr("Shape it together")}</h3><p>{tr("Change anything until it's right. A 30% deposit secures it.")}</p></li>
+        <li class="reveal"><span>04</span><h3>{tr("We meet you at the airport")}</h3><p>{tr("Same guide from the first hello to the last goodbye.")}</p></li>
       </ol>
     </div>
   </section>
@@ -241,17 +243,17 @@ const now = migration[monthNow];
   <section class="section">
     <div class="wrap">
       <div class="head-row reveal">
-        <div><p class="kicker">From our guests</p><h2>Don't take <em>our word for it.</em></h2></div>
+        <div><p class="kicker">{tr("From our guests")}</p><h2>{tr("Don't take")} <em>{tr("our word for it.")}</em></h2></div>
       </div>
       <!-- Ratings kwenye platforms (wazo kutoka Serengeti Smile / SafariBookings). TODO: alama halisi -->
       <ul class="plat reveal">
         {platforms.map((p) => (
           <li>
             <a href={p.url} target="_blank" rel="noopener">
-              <span class="plat__n">{p.name}</span>
+              <span class="plat__n">{tr(p.name)}</span>
               <strong>{p.score.toFixed(1)}</strong>
               <span class="plat__s" aria-hidden="true">★★★★★</span>
-              <span class="plat__c">{p.count} reviews</span>
+              <span class="plat__c">{tr(p.count)} {tr("reviews")}</span>
             </a>
           </li>
         ))}
@@ -259,12 +261,12 @@ const now = migration[monthNow];
       <div class="reviews">
         {reviews.slice(0, 3).map((r) => (
           <blockquote class="reveal">
-            <p>“{r.text}”</p>
-            <footer>{r.name}, {r.from}<span>{r.trip} · via {r.source}</span></footer>
+            <p>“{tr(r.text)}”</p>
+            <footer>{tr(r.name)}, {tr(r.from)}<span>{tr(r.trip)} {tr("· via")} {tr(r.source)}</span></footer>
           </blockquote>
         ))}
       </div>
-      <a href="/reviews/" class="link-arrow">Read all reviews</a>
+      <a href="/reviews/" class="link-arrow">{tr("Read all reviews")}</a>
     </div>
   </section>
 
@@ -272,16 +274,16 @@ const now = migration[monthNow];
   <section class="section section--sand">
     <div class="wrap">
       <div class="head-row reveal">
-        <div><p class="kicker">Where we go</p><h2>Northern Tanzania, <em>and the coast.</em></h2></div>
-        <a href="/destinations/" class="link-arrow">All destinations</a>
+        <div><p class="kicker">{tr("Where we go")}</p><h2>{tr("Northern Tanzania,")} <em>{tr("and the coast.")}</em></h2></div>
+        <a href="/destinations/" class="link-arrow">{tr("All destinations")}</a>
       </div>
       <ul class="dest">
         {destinations.map((d, i) => (
           <li class="reveal">
             <a href={`/destinations/${d.slug}/`}>
               <span class="dest__i">{String(i + 1).padStart(2, '0')}</span>
-              <span class="dest__n">{d.name}</span>
-              <span class="dest__b">{d.blurb}</span>
+              <span class="dest__n">{tr(d.name)}</span>
+              <span class="dest__b">{tr(d.blurb)}</span>
               
             </a>
           </li>
@@ -294,15 +296,15 @@ const now = migration[monthNow];
   <section class="section">
     <div class="wrap">
       <div class="head-row reveal">
-        <div><p class="kicker">Journal</p><h2>Notes from the field.</h2></div>
-        <a href="/journal/" class="link-arrow">All stories</a>
+        <div><p class="kicker">{tr("Journal")}</p><h2>{tr("Notes from the field.")}</h2></div>
+        <a href="/journal/" class="link-arrow">{tr("All stories")}</a>
       </div>
       <div class="grid-3">
         {posts.map((p) => (
           <a href={`/journal/${p.slug}/`} class="post reveal">
-            <time datetime={p.date}>{new Date(p.date).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</time>
-            <h3>{p.title}</h3>
-            <p>{p.excerpt}</p>
+            <time datetime={p.date}>{fmtDate(lang, p.date, { month: 'long', year: 'numeric' })}</time>
+            <h3>{tr(p.title)}</h3>
+            <p>{tr(p.excerpt)}</p>
           </a>
         ))}
       </div>

@@ -1,0 +1,30 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { posts } from '../../../data/content';
+import { fmtDate, getLang, useT, langs } from '../../../i18n';
+const lang = getLang(Astro.params.lang);
+const tr = useT(lang);
+export function getStaticPaths() {
+  return langs.flatMap((l) => posts.map((p) => ({ params: { lang: l === 'en' ? undefined : l, slug: p.slug }, props: { p } })));
+}
+const { p } = Astro.props;
+---
+<Base title={tr(p.title)} description={tr(p.excerpt)}>
+  <article class="art">
+    <div class="wrap narrow">
+      <a href="/journal/" class="back">{tr("← Journal")}</a>
+      <time datetime={p.date}>{fmtDate(lang, p.date, { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+      <h1>{tr(p.title)}</h1>
+      <p class="lede">{tr(p.excerpt)}</p>
+      <!-- TODO: makala kamili. Baadaye tuhamishie kwenye CMS / Markdown -->
+      <p>{tr("Article body goes here.")}</p>
+    </div>
+  </article>
+</Base>
+<style>
+  .art { padding-block: 9rem 6rem; }
+  .narrow { max-width: 760px; }
+  .art h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+  .back { display: block; font-size: 0.85rem; color: var(--muted); text-decoration: none; margin-bottom: 2rem; }
+  time { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+</style>

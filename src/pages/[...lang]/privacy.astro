@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getLang, useT, langPaths } from '../../i18n';
+const lang = getLang(Astro.params.lang);
+const tr = useT(lang);
+export const getStaticPaths = langPaths;
+---
+<Base title={tr("Privacy policy")}>
+  <PageHead kicker={tr("Legal")} title={tr("Privacy policy")} />
+  <section class="section"><div class="wrap">
+    <!-- TODO: maandishi rasmi ya kisheria -->
+    <p>{tr("Content to be provided.")}</p>
+  </div></section>
+</Base>

@@ -9,10 +9,13 @@ import Photo from './Photo.astro';
 import { site } from '../data/site';
 import { tours, levels, priceRange } from '../data/tours';
 import { destinations } from '../data/content';
+import { getLang, useT, langs, langMeta, pathFor, stripLang } from '../i18n';
+const lang = getLang(Astro.params.lang);
+const tr = useT(lang);
 
 interface Props { overlay?: boolean }
 const { overlay = false } = Astro.props;
-const path = Astro.url.pathname;
+const path = stripLang(Astro.url.pathname); // path bila /fr au /it
 
 type Link = { label: string; href: string; note?: string };
 type Column = { title: string; links: Link[] };
@@ -107,10 +110,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       <span class="brand__mark" aria-hidden="true">
         <svg viewBox="0 0 40 24"><path d="M2 20h36M20 20V9M10 10c4-5 16-5 20 0M6 13c6-7 22-7 28 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </span>
-      <span class="brand__name">Serengeti Guides<small>Safari · Tanzania</small></span>
+      <span class="brand__name">{tr("Serengeti Guides")}<small>{tr("Safari · Tanzania")}</small></span>
     </a>
 
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" aria-label={tr("Main")}>
       <ul class="nav__list">
         {items.map((it, i) => (
           <li class:list={['nav__item', { 'has-mega': it.mega }]} data-item>
@@ -122,33 +125,33 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
                 aria-controls={`mega-${i}`}
                 data-trigger
               >
-                {it.label}
+                {tr(it.label)}
                 <svg class="pill__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
               </button>
             ) : (
-              <a href={it.href} class:list={['pill', { 'is-current': isActive(it.href) }]} aria-current={isActive(it.href) ? 'page' : undefined}>{it.label}</a>
+              <a href={it.href} class:list={['pill', { 'is-current': isActive(it.href) }]} aria-current={isActive(it.href) ? 'page' : undefined}>{tr(it.label)}</a>
             )}
 
             {it.mega && (
               <div class="mega" id={`mega-${i}`} data-panel hidden>
                 <div class="wrap mega__in">
                   <div class="mega__media">
-                    <Photo alt={it.mega.image} tone={it.mega.tone} ratio="4/5" />
+                    <Photo alt={tr(it.mega.image)} tone={it.mega.tone} ratio="4/5" />
                     <div class="mega__cap">
-                      <p>{it.mega.caption}</p>
-                      <a href={it.mega.cta.href} class="mega__cta">{it.mega.cta.label}</a>
+                      <p>{tr(it.mega.caption)}</p>
+                      <a href={it.mega.cta.href} class="mega__cta">{tr(it.mega.cta.label)}</a>
                     </div>
                   </div>
                   <div class="mega__cols" style={`--cols:${it.mega.columns.length}`}>
                     {it.mega.columns.map((col) => (
                       <div class="mega__col">
-                        <p class="mega__h">{col.title}</p>
+                        <p class="mega__h">{tr(col.title)}</p>
                         <ul>
                           {col.links.map((l) => (
                             <li>
                               <a href={l.href} class="mega__link">
-                                <span>{l.label}</span>
-                                {l.note && <small>{l.note}</small>}
+                                <span>{tr(l.label)}</span>
+                                {l.note && <small>{tr(l.note)}</small>}
                               </a>
                             </li>
                           ))}
@@ -164,10 +167,17 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       </ul>
     </nav>
 
-    <a href="/contact/" class="btn hdr__cta">Plan my safari</a>
+    <!-- Kubadilisha lugha: link ya ukurasa uleule kwa lugha nyingine (hreflang = haziguswi na middleware) -->
+    <nav class="lang" aria-label={tr('Language')}>
+      {langs.map((l) => (
+        <a href={pathFor(l, Astro.url.pathname)} hreflang={l} lang={l} title={langMeta[l].name} aria-current={l === lang ? 'true' : undefined} data-lang-link={l}>{langMeta[l].label}</a>
+      ))}
+    </nav>
+
+    <a href="/contact/" class="btn hdr__cta">{tr("Plan my safari")}</a>
 
     <button class="burger" aria-expanded="false" aria-controls="mobile-nav" data-burger>
-      <span class="visually-hidden">Menu</span><i></i><i></i>
+      <span class="visually-hidden">{tr("Menu")}</span><i></i><i></i>
     </button>
   </div>
 
@@ -180,22 +190,22 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         <li>
           {it.mega ? (
             <details>
-              <summary>{it.label}</summary>
+              <summary>{tr(it.label)}</summary>
               {it.mega.columns.map((col) => (
                 <div class="mnav__group">
-                  <p class="mega__h">{col.title}</p>
-                  <ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+                  <p class="mega__h">{tr(col.title)}</p>
+                  <ul>{col.links.map((l) => <li><a href={l.href}>{tr(l.label)}</a></li>)}</ul>
                 </div>
               ))}
-              <a href={it.mega.cta.href} class="mnav__all">{it.mega.cta.label}</a>
+              <a href={it.mega.cta.href} class="mnav__all">{tr(it.mega.cta.label)}</a>
             </details>
           ) : (
-            <a href={it.href} class="mnav__top">{it.label}</a>
+            <a href={it.href} class="mnav__top">{tr(it.label)}</a>
           )}
         </li>
       ))}
     </ul>
-    <a href="/contact/" class="btn mnav__btn">Plan my safari</a>
+    <a href="/contact/" class="btn mnav__btn">{tr("Plan my safari")}</a>
   </div>
 </header>
 
@@ -268,7 +278,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .hdr { position: fixed; inset: 0 0 auto; z-index: 50; color: var(--ink); transition: background 0.4s var(--ease), color 0.4s var(--ease), box-shadow 0.4s; }
   .hdr--overlay { color: var(--bone); }
   .hdr.is-scrolled, .hdr.is-open, .hdr.is-mega { background: var(--bone); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
-  .hdr__in { display: flex; align-items: center; gap: 1.5rem; height: 5rem; }
+  .hdr__in { display: flex; align-items: center; gap: 1rem; height: 5rem; }
 
   .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; margin-right: auto; }
   .brand__mark { width: 2.4rem; color: var(--ochre); }
@@ -292,6 +302,12 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
   .hdr--overlay:not(.is-scrolled):not(.is-open):not(.is-mega) .hdr__cta { background: transparent; border-color: var(--bone); }
   .hdr__cta { padding: 0.8rem 1.2rem; white-space: nowrap; }
+
+  /* ---------- Lugha ---------- */
+  .lang { display: flex; align-items: center; gap: 0.1rem; }
+  .lang a { font: 700 0.72rem/1 var(--sans); letter-spacing: 0.06em; text-decoration: none; color: inherit; padding: 0.45rem 0.3rem; opacity: 0.55; border-bottom: 1.5px solid transparent; transition: opacity 0.2s; }
+  .lang a:hover { opacity: 1; }
+  .lang a[aria-current] { opacity: 1; border-bottom-color: currentColor; }
 
   /* ---------- Mega panel ---------- */
   .mega {
@@ -358,6 +374,12 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   @media (max-width: 1260px) {
     .nav, .hdr__cta { display: none; }
     .burger { display: block; }
+  }
+  /* Kifaransa na Kiitaliano: maneno ni marefu zaidi: header pana kidogo, na burger mapema kidogo */
+  :global(html:not([lang='en'])) .hdr__in { max-width: 1440px; }
+  @media (max-width: 1400px) {
+    :global(html:not([lang='en'])) .nav, :global(html:not([lang='en'])) .hdr__cta { display: none; }
+    :global(html:not([lang='en'])) .burger { display: block; }
   }
   [hidden] { display: none !important; }
 </style>

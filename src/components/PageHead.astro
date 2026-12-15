@@ -1,12 +1,15 @@
 ---
+import { getLang, useT } from '../i18n';
+const lang = getLang(Astro.params.lang);
+const tr = useT(lang);
 interface Props { kicker: string; title: string; lede?: string }
 const { kicker, title, lede } = Astro.props;
 ---
 <header class="page-head">
   <div class="wrap">
-    <p class="kicker">{kicker}</p>
-    <h1 set:html={title} />
-    {lede && <p class="lede">{lede}</p>}
+    <p class="kicker">{tr(kicker)}</p>
+    <h1 set:html={tr(title)} />
+    {lede && <p class="lede">{tr(lede)}</p>}
     <slot />
   </div>
 </header>

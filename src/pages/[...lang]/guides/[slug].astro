@@ -1,13 +1,16 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Photo from '../../components/Photo.astro';
-import TourCard from '../../components/TourCard.astro';
-import { guides, reviews, type Guide } from '../../data/content';
-import { tours } from '../../data/tours';
-import { whatsappLink } from '../../data/site';
+import Base from '../../../layouts/Base.astro';
+import Photo from '../../../components/Photo.astro';
+import TourCard from '../../../components/TourCard.astro';
+import { guides, reviews, type Guide } from '../../../data/content';
+import { tours } from '../../../data/tours';
+import { whatsappLink } from '../../../data/site';
+import { getLang, useT, langs, fill } from '../../../i18n';
+const lang = getLang(Astro.params.lang);
+const tr = useT(lang);
 
 export function getStaticPaths() {
-  return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+  return langs.flatMap((l) => guides.map((guide) => ({ params: { lang: l === 'en' ? undefined : l, slug: guide.slug }, props: { guide } })));
 }
 interface Props { guide: Guide }
 const { guide: g } = Astro.props;
@@ -26,29 +29,29 @@ const schema = {
   worksFor: { '@type': 'TravelAgency', name: 'Serengeti Guides Safari' },
 };
 ---
-<Base title={`${g.name}, ${g.role}`} description={`${g.name} has guided in Tanzania since ${g.since}. Speaks ${g.languages.join(', ')}. ${g.quote}`} schema={schema}>
+<Base title={`${g.name}, ${g.role}`} description={`${g.name} has guided in Tanzania since ${g.since}. Speaks ${g.languages.map(tr).join(', ')}. ${g.quote}`} schema={schema}>
   <!-- ============ HERO ============ -->
   <header class="gh">
     <div class="wrap gh__grid">
       <div class="gh__media">
-        <Photo alt={g.image} tone={g.tone} ratio="4/5" eager />
-        <span class="gh__since"><strong>{year - g.since}</strong>years guiding</span>
+        <Photo alt={tr(g.image)} tone={g.tone} ratio="4/5" eager />
+        <span class="gh__since"><strong>{year - g.since}</strong>{tr("years guiding")}</span>
       </div>
       <div class="gh__text">
-        <a href="/guides/" class="back">All guides</a>
-        <p class="kicker">{g.role}</p>
-        <h1>{given} <em>{rest.join(' ')}</em></h1>
-        <p class="gh__q">“{g.quote}”</p>
+        <a href="/guides/" class="back">{tr("All guides")}</a>
+        <p class="kicker">{tr(g.role)}</p>
+        <h1>{given} <em>{rest.map(tr).join(' ')}</em></h1>
+        <p class="gh__q">“{tr(g.quote)}”</p>
         <dl class="gh__facts">
-          <div><dt>Guiding since</dt><dd>{g.since}</dd></div>
-          <div><dt>From</dt><dd>{g.home}</dd></div>
-          <div><dt>Languages</dt><dd>{g.languages.join(', ')}</dd></div>
-          <div><dt>Favourite sighting</dt><dd>{g.favourite}</dd></div>
+          <div><dt>{tr("Guiding since")}</dt><dd>{tr(g.since)}</dd></div>
+          <div><dt>{tr("Home town")}</dt><dd>{tr(g.home)}</dd></div>
+          <div><dt>{tr("Languages")}</dt><dd>{g.languages.map(tr).join(', ')}</dd></div>
+          <div><dt>{tr("Favourite sighting")}</dt><dd>{tr(g.favourite)}</dd></div>
         </dl>
-        <ul class="gh__tags">{g.specialities.map((s) => <li>{s}</li>)}</ul>
+        <ul class="gh__tags">{g.specialities.map((s) => <li>{tr(s)}</li>)}</ul>
         <div class="gh__btns">
-          <a href={`/contact/?guide=${g.slug}`} class="btn">Travel with {first}</a>
-          <a href={whatsappLink(`Hello! I would like to travel with ${g.name}. Is ${first} free on my dates?`)} class="btn btn--ghost">Check {first}'s dates</a>
+          <a href={`/contact/?guide=${g.slug}`} class="btn">{tr("Travel with")} {first}</a>
+          <a href={whatsappLink(`Hello! I would like to travel with ${g.name}. Is ${first} free on my dates?`)} class="btn btn--ghost">{fill(tr("Check {name}'s dates"), { name: first })}</a>
         </div>
       </div>
     </div>
@@ -58,15 +61,15 @@ const schema = {
   <section class="section">
     <div class="wrap story">
       <div class="reveal">
-        <p class="kicker">About {first}</p>
-        <h2>In the field <em>since {g.since}.</em></h2>
-        {g.bio.map((p) => <p class="story__p">{p}</p>)}
+        <p class="kicker">{fill(tr("About {name}"), { name: first })}</p>
+        <h2>{tr("In the field")} <em>{tr("since")} {tr(g.since)}.</em></h2>
+        {g.bio.map((p) => <p class="story__p">{tr(p)}</p>)}
       </div>
       <aside class="reveal story__side">
-        <h3>Training & licences</h3>
-        <ul class="certs">{g.certs.map((c) => <li>{c}</li>)}</ul>
-        <h3>Knows best</h3>
-        <ul class="parks">{g.parks.map((p) => <li>{p}</li>)}</ul>
+        <h3>{tr("Training & licences")}</h3>
+        <ul class="certs">{g.certs.map((c) => <li>{tr(c)}</li>)}</ul>
+        <h3>{tr("Knows best")}</h3>
+        <ul class="parks">{g.parks.map((p) => <li>{tr(p)}</li>)}</ul>
       </aside>
     </div>
   </section>
@@ -74,9 +77,9 @@ const schema = {
   <!-- ============ BEST SIGHTING ============ -->
   <section class="section section--dark">
     <div class="wrap sight reveal">
-      <p class="kicker">{first}'s best day in the bush</p>
-      <h2>{g.sighting.title}</h2>
-      <p class="lede">{g.sighting.text}</p>
+      <p class="kicker">{fill(tr("{name}'s best day in the bush"), { name: first })}</p>
+      <h2>{tr(g.sighting.title)}</h2>
+      <p class="lede">{tr(g.sighting.text)}</p>
     </div>
   </section>
 
@@ -85,8 +88,8 @@ const schema = {
     <section class="section">
       <div class="wrap">
         <div class="head-row reveal">
-          <div><p class="kicker">Ride with {first}</p><h2>Safaris {first} <em>often leads.</em></h2></div>
-          <a href="/safaris/" class="link-arrow">All safaris</a>
+          <div><p class="kicker">{tr("Ride with")} {first}</p><h2 set:html={fill(tr('Safaris {name} <em>often leads.</em>'), { name: first })} /></div>
+          <a href="/safaris/" class="link-arrow">{tr("All safaris")}</a>
         </div>
         <div class="grid-3">{led.map((t, i) => <TourCard tour={t!} index={i} />)}</div>
       </div>
@@ -97,12 +100,12 @@ const schema = {
   {said.length > 0 && (
     <section class="section section--sand">
       <div class="wrap">
-        <p class="kicker reveal">Guests on {first}</p>
+        <p class="kicker reveal">{tr("Guests on")} {first}</p>
         <div class="said">
           {said.map((r) => (
             <blockquote class="reveal">
-              <p>“{r.text}”</p>
-              <footer>{r.name}, {r.from}<span>{r.trip} · via {r.source}</span></footer>
+              <p>“{tr(r.text)}”</p>
+              <footer>{tr(r.name)}, {tr(r.from)}<span>{tr(r.trip)} {tr("· via")} {tr(r.source)}</span></footer>
             </blockquote>
           ))}
         </div>
@@ -114,14 +117,14 @@ const schema = {
   <section class="section">
     <div class="wrap">
       <div class="head-row reveal">
-        <div><p class="kicker">The rest of the team</p><h2>Meet <em>the others.</em></h2></div>
-        <a href="/guides/" class="link-arrow">All guides</a>
+        <div><p class="kicker">{tr("The rest of the team")}</p><h2>{tr("Meet")} <em>{tr("the others.")}</em></h2></div>
+        <a href="/guides/" class="link-arrow">{tr("All guides")}</a>
       </div>
       <div class="others">
         {others.map((o) => (
           <a href={`/guides/${o.slug}/`} class="oc reveal">
-            <Photo alt={o.image} tone={o.tone} ratio="1/1" />
-            <div><p>{o.role}</p><h3>{o.name}</h3><span>{o.languages.join(' · ')}</span></div>
+            <Photo alt={tr(o.image)} tone={o.tone} ratio="1/1" />
+            <div><p>{tr(o.role)}</p><h3>{tr(o.name)}</h3><span>{o.languages.map(tr).join(' · ')}</span></div>
           </a>
         ))}
       </div>

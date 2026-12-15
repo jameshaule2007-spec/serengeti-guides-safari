@@ -2,6 +2,9 @@
 import Photo from './Photo.astro';
 import Price from './Price.astro';
 import { type Tour } from '../data/tours';
+import { getLang, useT, fill } from '../i18n';
+const lang = getLang(Astro.params.lang);
+const tr = useT(lang);
 interface Props { tour: Tour; index?: number }
 const { tour, index = 0 } = Astro.props;
 const tones = ['sand', 'dusk', 'grass'] as const;
@@ -14,42 +17,42 @@ const stars = tour.rating ? Math.round(tour.rating) : 0;
   data-days={tour.days}
   data-price={tour.priceFrom}
   data-type={tour.tourType}
-  data-parks={tour.parks.join('|')}
+  data-parks={tour.parks.map(tr).join('|')}
 >
   <a href={`/safaris/${tour.slug}/`} class="tc__link">
     <div class="tc__img">
-      <Photo alt={tour.image} tone={tones[index % 3]} ratio="4/3" />
-      <div class="tc__days"><strong>{tour.days}</strong><span>{tour.days === 1 ? 'day' : 'days'}</span></div>
-      <span class="tc__level">{tour.level}</span>
+      <Photo alt={tr(tour.image)} tone={tones[index % 3]} ratio="4/3" />
+      <div class="tc__days"><strong>{tr(tour.days)}</strong><span>{tr(tour.days === 1 ? 'day' : 'days')}</span></div>
+      <span class="tc__level">{tr(tour.level)}</span>
     </div>
 
     <div class="tc__body">
-      <h3>{tour.title}</h3>
+      <h3>{tr(tour.title)}</h3>
       <p class="tc__tags">
-        <span>{tour.tourType} tour</span>
-        <span>{tour.accommodation}</span>
-        <span>{tour.style}</span>
+        <span>{tr(tour.tourType)} {tr("tour")}</span>
+        <span>{tr(tour.accommodation)}</span>
+        <span>{tr(tour.style)}</span>
       </p>
       <p class="tc__route">
-        <span class="tc__label">You visit</span>
+        <span class="tc__label">{tr("You visit")}</span>
         {tour.route.map((r, i) => (
-          <>{i > 0 && <i aria-hidden="true">·</i>}<span>{r}</span></>
+          <>{i > 0 && <i aria-hidden="true">·</i>}<span>{tr(r)}</span></>
         ))}
       </p>
 
       <div class="tc__foot">
         <p class="tc__price">
           <strong><Price usd={tour.priceFrom} />{tour.priceTo && <> – <Price usd={tour.priceTo} /></>}</strong>
-          <small>per person (USD)</small>
+          <small>{tr("per person (USD)")}</small>
         </p>
         {tour.rating && (
-          <p class="tc__rating" aria-label={`Rated ${tour.rating} out of 5 from ${tour.reviewCount} reviews`}>
+          <p class="tc__rating" aria-label={fill(tr('Rated {r} out of 5 from {n} reviews'), { r: tour.rating, n: tour.reviewCount })}>
             <span class="stars" aria-hidden="true">{'★'.repeat(stars)}{'☆'.repeat(5 - stars)}</span>
-            <span>{tour.rating.toFixed(1)} · {tour.reviewCount} reviews</span>
+            <span>{tour.rating.toFixed(1)} · {fill(tr('{n} reviews'), { n: tour.reviewCount })}</span>
           </p>
         )}
       </div>
-      <span class="tc__cta">View safari</span>
+      <span class="tc__cta">{tr("View safari")}</span>
     </div>
   </a>
 </article>

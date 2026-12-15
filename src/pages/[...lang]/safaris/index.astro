@@ -1,11 +1,15 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
-import TourCard from '../../components/TourCard.astro';
-import { tours, styles, levels } from '../../data/tours';
-import Price from '../../components/Price.astro';
-import CurrencySelect from '../../components/CurrencySelect.astro';
-import { destinations } from '../../data/content';
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import TourCard from '../../../components/TourCard.astro';
+import { tours, styles, levels } from '../../../data/tours';
+import Price from '../../../components/Price.astro';
+import CurrencySelect from '../../../components/CurrencySelect.astro';
+import { destinations } from '../../../data/content';
+import { getLang, useT, langPaths, fill } from '../../../i18n';
+const lang = getLang(Astro.params.lang);
+const tr = useT(lang);
+export const getStaticPaths = langPaths;
 
 const sorted = [...tours].sort((a, b) => a.days - b.days);
 // bei ya chini kwa kila kiwango, safari za siku 2+ tu (si day trips wala Kilimanjaro)
@@ -13,19 +17,19 @@ const isSafari = (t: (typeof tours)[number]) => t.days > 1 && t.style !== 'Kilim
 const fromPrice = (lvl: string) => Math.min(...tours.filter((t) => t.level === lvl && isSafari(t)).map((t) => t.priceFrom));
 const countFor = (lvl: string) => tours.filter((t) => t.level === lvl && isSafari(t)).length;
 ---
-<Base title="Safaris" description="Private and group Tanzania safaris, Kilimanjaro climbs and day trips from Arusha: adventure camping, mid-range lodges and luxury fly-in safaris in the Serengeti, Ngorongoro and Tarangire.">
+<Base title={tr("Safaris")} description={tr("Private and group Tanzania safaris, Kilimanjaro climbs and day trips from Arusha: adventure camping, mid-range lodges and luxury fly-in safaris in the Serengeti, Ngorongoro and Tarangire.")}>
   <PageHead kicker="Safaris" title="Find your safari, <em>then make it yours.</em>" lede="Filter by days, comfort and park. Every itinerary can be changed around your dates and budget." />
 
   <!-- ============ Viwango 3 (Camping / Mid-range / Luxury) ============ -->
   <section class="levels-wrap">
-    <div class="wrap levels" role="group" aria-label="Choose comfort level">
+    <div class="wrap levels" role="group" aria-label={tr("Choose comfort level")}>
       {levels.map((l, i) => (
         <button type="button" class="lv" data-level-pick={l.key} aria-pressed="false">
           <span class="lv__n">0{i + 1}</span>
-          <span class="lv__t">{l.title}</span>
-          <span class="lv__tag">{l.tag} · from <Price usd={fromPrice(l.key)} /> pp</span>
-          <span class="lv__d">{l.text}</span>
-          <span class="lv__c">{countFor(l.key)} safaris</span>
+          <span class="lv__t">{tr(l.title)}</span>
+          <span class="lv__tag">{tr(l.tag)} {tr("· from")} <Price usd={fromPrice(l.key)} /> {tr("pp")}</span>
+          <span class="lv__d">{tr(l.text)}</span>
+          <span class="lv__c">{fill(tr('{n} safaris'), { n: countFor(l.key) })}</span>
         </button>
       ))}
     </div>
@@ -36,57 +40,57 @@ const countFor = (lvl: string) => tours.filter((t) => t.level === lvl && isSafar
       <!-- ============ Filter bar ============ -->
       <form class="fbar" data-filters onsubmit="return false">
         <div class="fbar__f">
-          <label for="f-level">Comfort</label>
+          <label for="f-level">{tr("Comfort")}</label>
           <select id="f-level" name="level">
-            <option value="">All levels</option>
-            {levels.map((l) => <option value={l.key}>{l.title}</option>)}
+            <option value="">{tr("All levels")}</option>
+            {levels.map((l) => <option value={l.key}>{tr(l.title)}</option>)}
           </select>
         </div>
         <div class="fbar__f">
-          <label for="f-days">Days</label>
+          <label for="f-days">{tr("Days")}</label>
           <select id="f-days" name="days">
-            <option value="">Any length</option>
-            <option value="1-3">1 – 3 days</option>
-            <option value="4-6">4 – 6 days</option>
-            <option value="7-99">7+ days</option>
+            <option value="">{tr("Any length")}</option>
+            <option value="1-3">{tr("1 – 3 days")}</option>
+            <option value="4-6">{tr("4 – 6 days")}</option>
+            <option value="7-99">{tr("7+ days")}</option>
           </select>
         </div>
         <div class="fbar__f">
-          <label for="f-park">Destination</label>
+          <label for="f-park">{tr("Destination")}</label>
           <select id="f-park" name="park">
-            <option value="">Anywhere</option>
-            {destinations.map((d) => <option value={d.name.split(' ')[0]}>{d.name}</option>)}
+            <option value="">{tr("Anywhere")}</option>
+            {destinations.map((d) => <option value={d.name.split(' ')[0]}>{tr(d.name)}</option>)}
           </select>
         </div>
         <div class="fbar__f">
-          <label for="f-style">Style</label>
+          <label for="f-style">{tr("Style")}</label>
           <select id="f-style" name="style">
-            <option value="">Any style</option>
-            {styles.map((s) => <option>{s}</option>)}
+            <option value="">{tr("Any style")}</option>
+            {styles.map((s) => <option>{tr(s)}</option>)}
           </select>
         </div>
         <div class="fbar__f">
-          <label for="f-sort">Sort by</label>
+          <label for="f-sort">{tr("Sort by")}</label>
           <select id="f-sort" name="sort">
-            <option value="days">Shortest first</option>
-            <option value="price-asc">Price: low to high</option>
-            <option value="price-desc">Price: high to low</option>
+            <option value="days">{tr("Shortest first")}</option>
+            <option value="price-asc">{tr("Price: low to high")}</option>
+            <option value="price-desc">{tr("Price: high to low")}</option>
           </select>
         </div>
-        <button type="reset" class="fbar__reset">Clear</button>
+        <button type="reset" class="fbar__reset">{tr("Clear")}</button>
       </form>
 
-      <div class="count-row"><p class="count" aria-live="polite"><strong data-count>{tours.length}</strong> safaris found</p><CurrencySelect /></div>
+      <div class="count-row"><p class="count" aria-live="polite"><strong data-count>{tr(tours.length)}</strong> {tr("safaris found")}</p><CurrencySelect /></div>
 
       <div class="grid-3" data-list>
         {sorted.map((t, i) => <TourCard tour={t} index={i} />)}
       </div>
-      <p class="empty" data-empty hidden>No safari matches all of these — but we can build one. <a href="/contact/" class="link-arrow">Ask a guide</a></p>
+      <p class="empty" data-empty hidden>{tr("No safari matches all of these — but we can build one.")} <a href="/contact/" class="link-arrow">{tr("Ask a guide")}</a></p>
 
       <aside class="custom">
-        <h2>Can't find the right one?</h2>
-        <p class="lede">Most of our guests end up with a custom safari. Tell us your dates and budget and a guide will design it with you.</p>
-        <a href="/contact/" class="btn">Design my own safari</a>
+        <h2>{tr("Can't find the right one?")}</h2>
+        <p class="lede">{tr("Most of our guests end up with a custom safari. Tell us your dates and budget and a guide will design it with you.")}</p>
+        <a href="/contact/" class="btn">{tr("Design my own safari")}</a>
       </aside>
     </div>
   </section>
@@ -169,9 +173,9 @@ const countFor = (lvl: string) => tours.filter((t) => t.level === lvl && isSafar
     display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) auto; gap: 0;
     background: var(--ink); color: var(--bone); margin-bottom: 1.5rem; scroll-margin-top: 6rem;
   }
-  .fbar__f { padding: 0.8rem 1rem; border-right: 1px solid rgba(243, 237, 226, 0.12); display: grid; gap: 0.15rem; }
+  .fbar__f { padding: 0.8rem 1rem; border-right: 1px solid rgba(243, 237, 226, 0.12); display: grid; gap: 0.15rem; min-width: 0; }
   .fbar label { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ochre); }
-  .fbar select { font: 600 0.95rem var(--sans); color: var(--bone); background: transparent; border: 0; padding: 0.2rem 0; cursor: pointer; appearance: none; }
+  .fbar select { font: 600 0.95rem var(--sans); color: var(--bone); background: transparent; border: 0; padding: 0.2rem 0; cursor: pointer; appearance: none; width: 100%; min-width: 0; text-overflow: ellipsis; }
   .fbar select option { color: var(--ink); }
   .fbar select:focus-visible { outline: 1px solid var(--ochre); }
   .fbar__reset { font: 700 0.75rem var(--sans); letter-spacing: 0.1em; text-transform: uppercase; background: transparent; color: rgba(243, 237, 226, 0.7); border: 0; padding: 0 1.4rem; cursor: pointer; }

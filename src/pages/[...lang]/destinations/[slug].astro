@@ -1,0 +1,43 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Photo from '../../../components/Photo.astro';
+import TourCard from '../../../components/TourCard.astro';
+import { destinations } from '../../../data/content';
+import { tours } from '../../../data/tours';
+import { getLang, useT, langs, fill } from '../../../i18n';
+const lang = getLang(Astro.params.lang);
+const tr = useT(lang);
+export function getStaticPaths() {
+  return langs.flatMap((l) => destinations.map((d) => ({ params: { lang: l === 'en' ? undefined : l, slug: d.slug }, props: { d } })));
+}
+const { d } = Astro.props;
+const key = d.name.split(' ')[0];
+const related = tours.filter((t) => t.parks.some((p) => p.includes(key))).slice(0, 3);
+---
+<Base title={tr(d.name)} description={tr(d.blurb)}>
+  <PageHead kicker={tr("Destination")} title={tr(d.name)} lede={tr(d.blurb)}>
+    <p class="facts"><span>{tr("Size:")} {tr(d.size)}</span><span>{tr("Best time:")} {tr(d.best)}</span></p>
+  </PageHead>
+  <section class="section">
+    <div class="wrap split">
+      <Photo alt={tr(d.image)} tone="sand" ratio="4/5" />
+      <div>
+        <!-- TODO: andika maelezo marefu (maneno 600–1000) kwa SEO: wanyama, malazi, jinsi ya kufika -->
+        <p class="lede">{fill(tr('Full guide to {place} coming soon — wildlife, where to stay, and how we plan time here.'), { place: tr(d.name) })}</p>
+        <a href="/contact/" class="btn">{tr("Plan a trip here")}</a>
+      </div>
+    </div>
+  </section>
+  {related.length > 0 && (
+    <section class="section section--sand">
+      <div class="wrap">
+        <p class="kicker">{tr("Safaris visiting")} {tr(d.name)}</p>
+        <div class="grid-3">{related.map((t, i) => <TourCard tour={t} index={i} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .facts { display: flex; gap: 2rem; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+</style>

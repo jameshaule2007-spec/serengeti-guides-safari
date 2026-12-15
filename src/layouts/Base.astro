@@ -4,6 +4,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFab from '../components/WhatsAppFab.astro';
 import { site } from '../data/site';
+import { getLang, useT, langs, langMeta, pathFor } from '../i18n';
+const lang = getLang(Astro.params.lang);
+const tr = useT(lang);
 
 interface Props {
   title?: string;
@@ -17,7 +20,7 @@ const {
   overlayHeader = false,
   schema,
 } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} — Private Tanzania Safaris with Local Guides`;
+const fullTitle = title ? `${tr(title)} | ${site.name}` : `${site.name} — ${tr('Private Tanzania Safaris with Local Guides')}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 const orgSchema = {
@@ -31,21 +34,24 @@ const orgSchema = {
 };
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <title>{tr(fullTitle)}</title>
+    <meta name="description" content={tr(description)} />
     <link rel="canonical" href={canonical} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(pathFor(l, Astro.url.pathname), Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(pathFor('en', Astro.url.pathname), Astro.site)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#1f1b16" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={tr(description)} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={langMeta[lang].og} />
     <!-- TODO: og:image ikifika picha halisi -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -58,7 +64,7 @@ const orgSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(schema ?? orgSchema)} />
   </head>
   <body>
-    <a class="visually-hidden" href="#main">Skip to content</a>
+    <a class="visually-hidden" href="#main">{tr("Skip to content")}</a>
     <Header overlay={overlayHeader} />
     <main id="main"><slot /></main>
     <Footer />

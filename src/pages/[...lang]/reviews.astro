@@ -1,18 +1,22 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import { reviews, guides } from '../data/content';
-import { site, platforms } from '../data/site';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { reviews, guides } from '../../data/content';
+import { site, platforms } from '../../data/site';
+import { getLang, useT, langPaths } from '../../i18n';
+const lang = getLang(Astro.params.lang);
+const tr = useT(lang);
+export const getStaticPaths = langPaths;
 ---
-<Base title="Guest reviews" description="What guests say about their safari with Serengeti Guides Safari.">
+<Base title={tr("Guest reviews")} description={tr("What guests say about their safari with Serengeti Guides Safari.")}>
   <PageHead kicker="Reviews" title="In our guests' <em>own words.</em>">
-    <a href={site.social.tripadvisor} class="link-arrow" rel="noopener">See us on TripAdvisor</a>
+    <a href={site.social.tripadvisor} class="link-arrow" rel="noopener">{tr("See us on TripAdvisor")}</a>
   </PageHead>
   <section class="section">
     <div class="wrap">
       <ul class="plat">
         {platforms.map((p) => (
-          <li><a href={p.url} target="_blank" rel="noopener"><span>{p.name}</span><strong>{p.score.toFixed(1)}</strong><small>★★★★★ · {p.count} reviews</small></a></li>
+          <li><a href={p.url} target="_blank" rel="noopener"><span>{tr(p.name)}</span><strong>{p.score.toFixed(1)}</strong><small>★★★★★ · {tr(p.count)} {tr("reviews")}</small></a></li>
         ))}
       </ul>
     </div>
@@ -20,9 +24,9 @@ import { site, platforms } from '../data/site';
       <!-- TODO: weka TripAdvisor widget au reviews halisi -->
       {reviews.map((r) => (
         <blockquote class="reveal">
-          <p>“{r.text}”</p>
-          <footer>{r.name}, {r.from} <span>· {r.trip} · {r.source}</span>
-            {r.guide && <a class="rguide" href={`/guides/${r.guide}/`}>Guide: {guides.find((g) => g.slug === r.guide)?.name}</a>}
+          <p>“{tr(r.text)}”</p>
+          <footer>{tr(r.name)}, {tr(r.from)} <span>· {tr(r.trip)} · {tr(r.source)}</span>
+            {r.guide && <a class="rguide" href={`/guides/${r.guide}/`}>{tr('Guide')}: {guides.find((g) => g.slug === r.guide)?.name}</a>}
           </footer>
         </blockquote>
       ))}

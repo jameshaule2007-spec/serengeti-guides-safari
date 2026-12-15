@@ -1,4 +1,7 @@
 ---
+import { getLang, useT } from '../i18n';
+const lang = getLang(Astro.params.lang);
+const tr = useT(lang);
 // Bei kwa USD. Script ya Base.astro inaibadilisha kuwa EUR/GBP mgeni akichagua.
 interface Props { usd: number }
 const { usd } = Astro.props;
