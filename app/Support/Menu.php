@@ -14,6 +14,7 @@ class Menu
         $destinations = Content::destinations();
 
         return [
+            ['label' => 'Home', 'href' => '/'],
             [
                 'label' => 'Safaris',
                 'href' => '/safaris',
@@ -83,7 +84,7 @@ class Menu
                     ],
                 ],
             ],
-            ['label' => 'Our Guides', 'href' => '/guides'],
+            // 'Our Guides' imetolewa kwenye menu kwa ombi la mteja; kurasa /guides bado zipo (footer, makala)
             ['label' => 'Journal', 'href' => '/journal'],
             ['label' => 'About', 'href' => '/about'],
         ];
@@ -93,6 +94,10 @@ class Menu
     public static function isActive(string $href): bool
     {
         $path = '/'.ltrim(request()->path(), '/');
+
+        if ($href === '/') {
+            return $path === '/';
+        }
 
         return $path === $href || str_starts_with($path, rtrim($href, '/').'/');
     }

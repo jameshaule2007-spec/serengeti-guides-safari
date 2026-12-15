@@ -57,6 +57,8 @@ tests/Feature/ExampleTest.php  every page loads, every journal post loads, 404, 
 - **TourCard: the original card with sharp corners** (no border-radius, black days box, level pill, tags, route, price, stars, "View safari" button).
   The client tried rounded cards (with a heart, then an overlay animation) and **rejected them**. Do not bring them back.
 - Navigation: **mega menu** (Safaris and Destinations panels, pill items, burger below 1260px).
+  Menu order (Laravel): Home, Safaris, Great Migration, Destinations, Journal, About. **"Our Guides" was removed from the menu at the client's request**
+  (the /guides pages still exist and are linked from the footer and journal authors). Do not put it back unless asked.
 - Safari listing: comfort level tiles (Camping / Mid-range / Luxury) plus a sticky filter bar (level, days, park, style, sort) synced to the URL (`?level=`, `?days=1-3`, `?style=`, `?park=`).
 
 ## Ideas taken from the reference sites
