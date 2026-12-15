@@ -18,6 +18,14 @@ class ExampleTest extends TestCase
         }
     }
 
+    public function test_every_journal_post_loads(): void
+    {
+        foreach (\App\Support\Content::posts() as $p) {
+            $this->get("/journal/{$p['slug']}")->assertOk()->assertSee('In this article')->assertSee('About the author');
+        }
+        $this->get('/journal')->assertOk()->assertSee('Most read')->assertSee('Tanzania travel guide');
+    }
+
     public function test_unknown_pages_return_404(): void
     {
         $this->get('/safaris/no-such-safari')->assertNotFound()->assertSee('get lost sometimes');

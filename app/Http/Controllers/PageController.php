@@ -46,7 +46,7 @@ class PageController extends Controller
             'migration' => Content::migration(),
             'monthNow' => $month,
             'now' => Content::migration()[$month],
-            'posts' => Content::posts(),
+            'posts' => Content::posts()->take(3),
         ]);
     }
 
@@ -169,12 +169,54 @@ class PageController extends Controller
 
     public function journal(): View
     {
-        return view('pages.journal.index', ['posts' => Content::posts()]);
+        $posts = Content::posts();
+
+        return view('pages.journal.index', [
+            'posts' => $posts,
+            'categories' => Content::postCategories(),
+            'topics' => Content::guideTopics(),
+            'authors' => Content::guides()->keyBy('slug'),
+            'popular' => $posts->where('popular', true)->take(5),
+        ]);
     }
 
     public function post(string $slug): View
     {
-        return view('pages.journal.show', ['p' => Content::post($slug) ?? abort(404)]);
+        $p = Content::post($slug) ?? abort(404);
+        $posts = Content::posts();
+        $author = Content::guide($p['author']);
+
+        // idadi ya safari zinazolingana na kiungo cha 'more' (mf. park=Serengeti)
+        $more = null;
+        if ($p['more']) {
+            parse_str($p['more']['q'], $q);
+            $count = Content::tours()->filter(fn ($t) => isset($q['park'])
+                ? str_contains(implode('|', $t['parks']), $q['park'])
+                : $t['style'] === ($q['style'] ?? null))->count();
+            $more = $p['more'] + ['count' => $count];
+        }
+
+        return view('pages.journal.show', [
+            'p' => $p,
+            'author' => $author,
+            'more' => $more,
+            'tours' => collect($p['tours'])->map(fn ($s) => Content::tour($s))->filter()->take(3)->values(),
+            // makala za kundi moja kwanza, kisha nyingine mpya
+            'related' => $posts->where('slug', '!=', $slug)->partition(fn ($x) => $x['category'] === $p['category'])
+                ->flatten(1)->take(3)->values(),
+            'popular' => $posts->where('popular', true)->where('slug', '!=', $slug)->take(4),
+            'schema' => [
+                '@context' => 'https://schema.org',
+                '@type' => 'BlogPosting',
+                'headline' => $p['title'],
+                'description' => $p['excerpt'],
+                'datePublished' => $p['date'],
+                'articleSection' => $p['category'],
+                'author' => ['@type' => 'Person', 'name' => $author['name'] ?? 'Serengeti Guides Safari', 'url' => url("/guides/{$p['author']}")],
+                'publisher' => ['@type' => 'TravelAgency', 'name' => Content::site('name'), 'url' => url('/')],
+                'mainEntityOfPage' => url()->current(),
+            ],
+        ]);
     }
 
     public function faq(): View

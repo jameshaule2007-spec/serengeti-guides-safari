@@ -56,7 +56,24 @@ class Content
     public static function destination(string $slug): ?array { return self::destinations()->firstWhere('slug', $slug); }
     public static function reviews(): Collection { return collect(self::get('content', 'reviews')); }
     public static function migration(): array { return self::get('content', 'migration'); }
-    public static function posts(): Collection { return collect(self::get('content', 'posts')); }
+    // Journal: makala mpya kwanza; 'minutes' = muda wa kusoma (maneno 200 kwa dakika)
+    public static function posts(): Collection
+    {
+        return collect(self::get('journal', 'posts'))
+            ->map(function (array $p) {
+                $words = str_word_count($p['excerpt']);
+                foreach ($p['body'] as $s) {
+                    $words += str_word_count($s['h'].' '.implode(' ', $s['p'] ?? []).' '.implode(' ', $s['list'] ?? []));
+                }
+
+                return $p + ['minutes' => max(2, (int) ceil($words / 200))];
+            })
+            ->sortByDesc('date')
+            ->values();
+    }
+
     public static function post(string $slug): ?array { return self::posts()->firstWhere('slug', $slug); }
+    public static function postCategories(): array { return self::get('journal', 'categories'); }
+    public static function guideTopics(): array { return self::get('journal', 'guideTopics'); }
     public static function faqs(): array { return self::get('content', 'faqs'); }
 }

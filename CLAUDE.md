@@ -33,18 +33,19 @@ This file is the memory of the whole project. Read it first in every new session
 ```
 resources/data/site.php     site info (phone/WhatsApp/email/licence TODO), platforms, hours, currencies
 resources/data/tours.php    levels, styles, 14 sample tours
-resources/data/content.php  guides, specialities, officeTeam, vehicle, guidePath, destinations, reviews, migration, posts, faqs
+resources/data/content.php  guides, specialities, officeTeam, vehicle, guidePath, destinations, reviews, migration, faqs
+resources/data/journal.php  journal: categories, guideTopics (travel guide links), 12 posts (author = guide slug, tours, more, body, tip)
 app/Support/Content.php     reads the data files (Content::tours(), Content::guide($slug), ...)
 app/Support/Menu.php        mega menu items + isActive()
 app/helpers.php             usd(), price_range(), whatsapp_link(), pad2(), park_key()
 app/Http/Controllers/       PageController (all pages + sitemap.xml), ContactController (contact + newsletter)
 routes/web.php              URLs without trailing slash (/safaris, /safaris/{slug}, /guides/{slug}, /contact?tour=&guide=)
-resources/views/components/ layout (SEO, JSON-LD, `page` prop = page CSS file), photo, price, tour-card, page-head, currency-select
+resources/views/components/ layout (SEO, JSON-LD, `page` prop = page CSS file), photo, price, tour-card, post-card, page-head, currency-select
 resources/views/partials/   header (mega menu), footer (newsletter form), whatsapp-fab
 resources/views/pages/      home, safaris/{index,show}, migration, destinations/{index,show}, guides/{index,show},
                             about, reviews, journal/{index,show}, contact, faq, legal; errors/404
-public/css/app.css + public/css/pages/*.css, public/js/{app,safaris,guides,contact,migration}.js
-tests/Feature/ExampleTest.php  every page loads, 404, contact form sends + validates
+public/css/app.css + public/css/pages/*.css, public/js/{app,safaris,guides,contact,migration,journal}.js
+tests/Feature/ExampleTest.php  every page loads, every journal post loads, 404, contact form sends + validates
 ```
 
 ## Design decisions the client has approved (do not change without being asked)
@@ -63,6 +64,8 @@ tests/Feature/ExampleTest.php  every page loads, 404, contact form sends + valid
 - suricatasafaris.com: comfort levels, day trips from Arusha, newsletter, office hours, migration packages by level.
 - safaribookings.com: filters, safari cards with rating and price range, links by park and type.
 - exploretravelafrica.com/contact-us: reference for the contact page.
+- Journal (stage 8): Suricata (topic categories, "Tanzania travel guide" hub of topic links), SafariBookings (author byline + bio,
+  "Most read", headings as questions, "N Ngorongoro safaris" link to the listing), Serengeti Smile (date + title + excerpt, topics: packing, Big Five, family, costs).
 
 ## Stage history
 1. Structure and all pages (sample content).
@@ -74,6 +77,12 @@ tests/Feature/ExampleTest.php  every page loads, 404, contact form sends + valid
 6. **Guides section (latest, pushed 205c793):** `/guides/` (stats, filter by speciality + language, sharp guide cards linking to `/guides/[slug]/`, "How a guide is made" path, vehicle features (from Serengeti Smile "Our Vehicles"), office team (from Serengeti Smile "Our Team"), reviews naming the guide, request-a-guide CTA). Each guide page: bio, licences, parks, best sighting, tours they lead, their reviews, other guides, `Travel with X` goes to `/contact/?guide=slug` (contact form has a "Preferred guide" select). Data: `guides`, `officeTeam`, `vehicle`, `guidePath`, `specialities` in content.ts; reviews have a `guide` slug. `.head-row` now lives in global.css.
 
 7. **Laravel (branch `laravel`):** the whole Astro site rebuilt in Laravel with the same look (screenshots of all 15 pages compared pixel by pixel with the Astro build, desktop + 390px), plus working server-side forms. Astro files removed on that branch; main is untouched.
+
+8. **Journal (branch `laravel` only, not on the Astro main):** `/journal` has a large featured card (latest post), topic chips + search (`?cat=` `?q=`, public/js/journal.js),
+   sharp post cards (category label, date, read time, author guide), "Tanzania travel guide" topic links and "Most read". Each post `/journal/{slug}`:
+   category, date, read time, byline with the guide, table of contents (sticky), share (WhatsApp/Facebook/email/copy), body sections, guide's tip box,
+   "N … safaris" link to the filtered listing, author box (Travel with X), related safaris (TourCard), more posts, BlogPosting JSON-LD.
+   12 sample posts written in English; home shows the 3 newest. Read time is computed in `Content::posts()`.
 
 ## Next steps suggested to the client
 - Stage 3: working forms (Formspree), domain on Vercel, SEO (Search Console, Google Business, share images), image compression.

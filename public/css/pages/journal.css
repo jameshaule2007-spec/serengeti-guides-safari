@@ -1,11 +1,37 @@
 /* journal: styles za ukurasa huu tu (ndani ya <main>) */
-:where(main) .pl { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ink); }
-:where(main) .pl a { display: grid; gap: 0.5rem 3rem; padding: 2rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-@media (min-width: 800px) {
-  :where(main) .pl a { grid-template-columns: 10rem 1fr; }
-  :where(main) .pl p { grid-column: 2; }
+:where(main) .section--tight { padding-top: clamp(2rem, 4vw, 3rem); }
+:where(main) .jfilter { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
+:where(main) .jfilter__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+:where(main) .jchip { font: 500 0.85rem/1 var(--sans); padding: 0.7rem 1.1rem; border: 1px solid var(--ink-2); background: transparent; color: var(--ink); border-radius: 999px; cursor: pointer; transition: background 0.2s, color 0.2s; }
+:where(main) .jchip:hover { background: var(--bone-2); }
+:where(main) .jchip.is-on { background: var(--ink); color: var(--bone); border-color: var(--ink); }
+:where(main) .jfilter__search input { font: 500 0.9rem var(--sans); width: min(100%, 300px); padding: 0.7rem 1.1rem; border: 1px solid var(--ink-2); border-radius: 999px; background: var(--bone); color: var(--ink); }
+:where(main) .jfilter__search { flex: 0 1 300px; }
+:where(main) .jfilter__search input { width: 100%; }
+:where(main) .jcount { margin: 1.5rem 0 2.5rem; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+:where(main) .jcount strong { color: var(--ink); }
+:where(main) .jempty { padding: 3rem 0; font-size: 1.1rem; }
+:where(main) .jempty a { color: var(--laterite); }
+
+/* Travel guide (Suricata) + Most read (SafariBookings) */
+:where(main) .jhub { display: grid; gap: 3.5rem; }
+@media (min-width: 1000px) { :where(main) .jhub { grid-template-columns: 2fr 1fr; gap: 5rem; } }
+:where(main) .jhub h2 { margin-top: 0; }
+:where(main) .topics { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); border-top: 1px solid var(--ink); }
+:where(main) .topics a { display: flex; gap: 1rem; align-items: baseline; padding: 1.1rem 0.25rem; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 600; transition: color 0.2s, padding 0.3s var(--ease); }
+:where(main) .topics a span { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
+:where(main) .topics a:hover { color: var(--laterite); padding-left: 0.6rem; }
+:where(main) .mostread { background: var(--bone); padding: 2rem; align-self: start; }
+:where(main) .mostread h3 { margin: 0 0 1.2rem; font-size: 1rem; letter-spacing: 0.12em; }
+:where(main) .mostread ol { margin: 0; padding: 0; list-style: none; counter-reset: mr; }
+:where(main) .mostread li { counter-increment: mr; display: grid; grid-template-columns: 2.2rem 1fr; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+:where(main) .mostread li::before { content: counter(mr); font-size: 1.6rem; color: var(--laterite); line-height: 1; }
+:where(main) .mostread a { text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.35; }
+:where(main) .mostread a:hover { color: var(--laterite); }
+:where(main) .mostread a span { display: block; font-weight: 400; font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; }
+/* simu: chips zinasogezwa kando badala ya mistari 4 */
+@media (max-width: 640px) {
+  :where(main) .jfilter__chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) 0.3rem; scrollbar-width: none; }
+  :where(main) .jchip { flex: none; }
+  :where(main) .jfilter__search { flex-basis: 100%; }
 }
-:where(main) .pl time { font-size: 0.8rem; color: var(--muted); padding-top: 0.6rem; }
-:where(main) .pl h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin: 0; }
-:where(main) .pl a:hover h2 { color: var(--laterite); }
-:where(main) .pl p { color: var(--ink-2); margin: 0; }
