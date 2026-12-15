@@ -2,10 +2,11 @@
 import { getLang, useT } from '../i18n';
 const lang = getLang(Astro.params.lang);
 const tr = useT(lang);
-interface Props { kicker: string; title: string; lede?: string }
-const { kicker, title, lede } = Astro.props;
+// center = maandishi katikati (ukurasa wa Safaris, ombi la mteja)
+interface Props { kicker: string; title: string; lede?: string; center?: boolean }
+const { kicker, title, lede, center = false } = Astro.props;
 ---
-<header class="page-head">
+<header class:list={['page-head', { 'page-head--center': center }]}>
   <div class="wrap">
     <p class="kicker">{tr(kicker)}</p>
     <h1 set:html={tr(title)} />
