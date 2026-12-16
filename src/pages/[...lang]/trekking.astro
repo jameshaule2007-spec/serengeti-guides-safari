@@ -1,0 +1,150 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import TourCard from '../../components/TourCard.astro';
+import Price from '../../components/Price.astro';
+import { tours } from '../../data/tours';
+import { getLang, useT, langPaths } from '../../i18n';
+const lang = getLang(Astro.params.lang);
+const tr = useT(lang);
+export const getStaticPaths = langPaths;
+
+// Safari zote za kupanda milima: Kilimanjaro + Trekking (Mount Meru)
+const treks = tours.filter((t) => t.style === 'Kilimanjaro' || t.style === 'Trekking').sort((a, b) => b.days - a.days);
+const cheapest = Math.min(...treks.map((t) => t.priceFrom));
+
+// Ulinganisho wa njia (slug = link ya safari husika)
+const routes = [
+  { name: 'Lemosho', slug: 'kilimanjaro-lemosho-8-days', days: '8', sleep: 'Tents', crowd: 'Quiet', success: 'Very high', for: 'Best views and the best chance of reaching the top' },
+  { name: 'Machame', slug: 'kilimanjaro-machame-7-days', days: '7', sleep: 'Tents', crowd: 'Busy', success: 'High', for: 'Beautiful and varied, our most popular route' },
+  { name: 'Marangu', slug: 'kilimanjaro-marangu-6-days', days: '6', sleep: 'Huts', crowd: 'Busy', success: 'Good', for: 'Beds in huts instead of tents' },
+  { name: 'Mount Meru', slug: 'mount-meru-4-days', days: '4', sleep: 'Huts', crowd: 'Quiet', success: 'High', for: 'A shorter climb, or practice before Kilimanjaro' },
+];
+
+const crew = [
+  { t: 'Licensed mountain guides', p: 'Every guide is licensed by Kilimanjaro National Park and trained in first aid at altitude.' },
+  { t: 'Health checks twice a day', p: 'We check your oxygen and pulse every morning and evening. Oxygen is carried on every climb.' },
+  { t: 'Porters treated fairly', p: 'Fair pay, good food, warm gear and loads that are weighed at the gate.' },
+  { t: 'Slow is safe', p: 'Pole pole: we walk slowly and choose routes with time to get used to the altitude.' },
+];
+
+const qa = [
+  { q: 'Do I need climbing experience?', a: 'No. Kilimanjaro and Mount Meru are long walks, not technical climbs. You need good fitness, warm clothes and patience.' },
+  { q: 'When is the best time to climb?', a: 'The dry months: January to March and June to October. April and May are the long rains, and November brings short rains.' },
+  { q: 'Which route should I choose?', a: 'For the best chance of reaching the top, Lemosho. For a classic, varied climb, Machame. If you prefer a bed to a tent, Marangu.' },
+  { q: 'Can I rent gear?', a: 'Yes. Sleeping bags, jackets, poles and more can be rented in Moshi. We send you a full packing list after booking.' },
+  { q: 'Can I add a safari after the climb?', a: 'Yes, and most of our climbers do. A few days in the Serengeti or Ngorongoro is a perfect way to rest your legs.' },
+];
+---
+<Base title={tr("Trekking & Kilimanjaro climbs")} description={tr("Climb Kilimanjaro by the Lemosho, Machame or Marangu route, or Mount Meru, with licensed Tanzanian mountain guides, a fair-paid crew and daily health checks.")}>
+  <PageHead kicker="Trekking" title="Climb <em>Kilimanjaro.</em>" lede="The roof of Africa, 5,895 m, and its quieter neighbour Mount Meru. Licensed guides, a strong crew and a slow pace that gets you to the top.">
+    <dl class="dfacts">
+      <div><dt>{tr("Duration")}</dt><dd>{tr("4 – 8 days")}</dd></div>
+      <div><dt>{tr("Highest point")}</dt><dd>5,895 m</dd></div>
+      <div><dt>{tr("Best time")}</dt><dd>{tr("Jan – Mar, Jun – Oct")}</dd></div>
+      <div><dt>{tr("From")}</dt><dd><Price usd={cheapest} /> {tr("pp")}</dd></div>
+    </dl>
+  </PageHead>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div><p class="kicker">{tr("Choose your route")}</p><h2>{tr("Four ways")} <em>{tr("to the top.")}</em></h2></div>
+        <a href="/blog/kilimanjaro-best-time-and-routes/" class="link-arrow">{tr("Read our Kilimanjaro guide")}</a>
+      </div>
+      <div class="tbl" role="region" aria-label={tr("Route comparison")} tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">{tr("Route")}</th><th scope="col">{tr("Days")}</th><th scope="col">{tr("Sleep in")}</th><th scope="col">{tr("Crowds")}</th><th scope="col">{tr("Summit success")}</th><th scope="col">{tr("Best for")}</th></tr>
+          </thead>
+          <tbody>
+            {routes.map((r) => (
+              <tr>
+                <th scope="row"><a href={`/safaris/${r.slug}/`}>{tr(r.name)}</a></th>
+                <td>{r.days}</td><td>{tr(r.sleep)}</td><td>{tr(r.crowd)}</td><td>{tr(r.success)}</td><td>{tr(r.for)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div><p class="kicker">{tr("Climbs")}</p><h2>{tr("Our treks")} <em>{tr("and prices.")}</em></h2></div>
+      </div>
+      <div class="grid-3">{treks.map((t, i) => <TourCard tour={t} index={i} />)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker reveal">{tr("Your mountain crew")}</p>
+      <ol class="steps">
+        {crew.map((s, i) => <li class="reveal"><span>{String(i + 1).padStart(2, '0')}</span><h3>{tr(s.t)}</h3><p>{tr(s.p)}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="wrap qa">
+      <div>
+        <p class="kicker">{tr("Good to know")}</p>
+        <h2>{tr("Trekking")} <em>{tr("questions.")}</em></h2>
+      </div>
+      <div class="faq">
+        {qa.map((f) => (
+          <details>
+            <summary>{tr(f.q)}</summary>
+            <p>{tr(f.a)}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="wrap cta">
+      <h2>{tr("Ready for the roof of Africa?")}</h2>
+      <p class="lede">{tr("Tell us your dates and fitness level. A mountain guide will suggest the right route and send you a price.")}</p>
+      <a href="/contact/" class="btn btn--light">{tr("Plan my climb")}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .dfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1.2rem 2rem; margin: 2.5rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 760px; }
+  .dfacts dt { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .dfacts dd { margin: 0.3rem 0 0; font-size: 1.05rem; font-weight: 600; }
+
+  .tbl { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  tbody th { font-weight: 700; white-space: nowrap; }
+  tbody th a { color: var(--laterite); text-decoration: none; }
+  tbody th a:hover { text-decoration: underline; }
+  td { color: var(--ink-2); }
+
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .steps li { padding-top: 0.5rem; }
+  .steps span { font: 300 3rem/1 var(--serif); color: var(--laterite); display: block; margin-bottom: 1rem; }
+  .steps p { color: var(--ink-2); font-size: 0.98rem; }
+
+  .qa { display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .qa { grid-template-columns: 1fr 1.6fr; align-items: start; } }
+  .qa h2 { margin: 0; }
+  .faq { border-top: 1px solid var(--ink); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { font: 400 clamp(1.1rem, 1.8vw, 1.35rem)/1.35 var(--serif); padding: 1.3rem 2.5rem 1.3rem 0; cursor: pointer; list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; position: absolute; right: 0; top: 1.2rem; color: var(--laterite); }
+  details[open] summary::after { content: '–'; }
+  details p { color: var(--ink-2); padding-bottom: 1.3rem; margin: 0; }
+
+  .cta { text-align: center; }
+  .cta h2 { margin: 0 auto 1rem; }
+  .cta .lede { max-width: 40rem; margin: 0 auto 2rem; }
+</style>

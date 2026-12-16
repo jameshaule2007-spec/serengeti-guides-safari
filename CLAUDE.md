@@ -74,6 +74,9 @@ src/pages/            index, safaris/index + [slug], great-migration, destinatio
   **Mega menu stays** (the client asked for it back): "Safaris" and "Destinations" open their panels on hover
   and go to their pages on click (on touch: first tap panel, second tap page).
   The same panel content is ALSO shown at the top of each page: `.spanel` on /safaris/ and `.dpanel` on /destinations/.
+- **Trekking** page at **/trekking/**: route comparison table, all tours with style 'Kilimanjaro' or 'Trekking' (Lemosho 8d, Machame 7d, Marangu 6d, Mount Meru 4d), crew steps, FAQ, CTA. "Kilimanjaro & trekking" links point here.
+- **Gallery** at **/gallery/**: photos in `src/data/gallery.ts` (placeholders until the client sends real photos: put files in /public/images/gallery/ and fill `src`), category chips (`?cat=`), lightbox with arrows/keys.
+- **Contact us** at **/contact-us/**: phone/WhatsApp/email/office cards, short message form (same TODO Formspree endpoint), hours, social links, Google map. /contact/ stays the multi-step "Plan my safari" form.
 - **Day trips** page at **/day-trips/** (client request): all tours with style 'Day trip' (5: Arusha NP, Ngorongoro, Tarangire, Lake Manyara, Materuni), facts strip, how-it-works steps, day-trip FAQ, CTA. All "Day trips" links point here. Header is 1440px wide for all languages; EN burger below 1300px.
 - **Blog** at **/blog/** (the client asked to remove "Journal" completely; old /journal/ URLs redirect to /blog/ in `vercel.json`).
   Ported from the laravel branch (where it is still called Journal):
@@ -85,7 +88,7 @@ src/pages/            index, safaris/index + [slug], great-migration, destinatio
 - Destination pages (/destinations/<slug>/): facts, why go, wildlife, seasons, where to stay, getting there, guide tip,
   related safaris, other places. The text lives in `src/data/content.ts` (destinations) and is translated in `src/i18n/*.json`.
 - `[hidden]` is always `display:none` (global.css), so the safari filter really hides cards.
-  Menu: Home, Safaris, Great Migration, Day trips, Destinations, Blog, About. **"Our Guides" was removed from the menu at the client's request**
+  Desktop menu: Safaris, Trekking, Day trips, Destinations, Gallery, Blog, About, Contact (Home and Great Migration were taken off the top row so the new pages fit; logo = Home, Great Migration is inside the Safaris/Destinations panels; the mobile menu still lists Home and Great Migration). **"Our Guides" was removed from the menu at the client's request**
   (the /guides/ pages still exist, linked from the footer). Do not put it back unless asked. Same change is on branch `laravel`.
 - Safari listing: comfort level tiles (Camping / Mid-range / Luxury) plus a sticky filter bar (level, days, park, style, sort) synced to the URL (`?level=`, `?days=1-3`, `?style=`, `?park=`).
 

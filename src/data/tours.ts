@@ -1,6 +1,6 @@
 // SAMPLE DATA — badilisha kwa tours, bei na itinerary zenu halisi.
 export type Level = 'Camping' | 'Mid-range' | 'Luxury';
-export type Style = 'Migration' | 'Classic' | 'Family' | 'Honeymoon' | 'Photography' | 'Beach' | 'Kilimanjaro' | 'Day trip';
+export type Style = 'Migration' | 'Classic' | 'Family' | 'Honeymoon' | 'Photography' | 'Beach' | 'Kilimanjaro' | 'Trekking' | 'Day trip';
 
 export type Day = { title: string; body: string; stay?: string; meals?: string };
 
@@ -352,6 +352,97 @@ export const tours: Tour[] = [
     excluded: ['Sleeping bag & personal gear (can be rented)', ...standardExcluded],
     image: 'Climbers walking above the clouds at sunrise, Kibo glacier behind',
   },
+  {
+    slug: 'kilimanjaro-lemosho-8-days',
+    title: 'Kilimanjaro by the Lemosho Route',
+    kicker: '8 days · Kilimanjaro',
+    days: 8,
+    priceFrom: 2550,
+    priceTo: 3100,
+    style: 'Kilimanjaro',
+    level: 'Camping',
+    tourType: 'Private or group',
+    accommodation: 'Mountain huts & camps',
+    route: ['Moshi', 'Lemosho Gate', 'Shira Plateau', 'Barranco', 'Barafu', 'Uhuru Peak', 'Mweka Gate'],
+    rating: 5.0,
+    reviewCount: 14,
+    parks: ['Kilimanjaro'],
+    bestMonths: 'January – March, June – October',
+    summary: 'The quiet, beautiful way up from the west. One more day on the mountain means better acclimatisation and a higher chance of reaching the top.',
+    highlights: ['Fewest people in the first days', 'Crossing the whole Shira Plateau', 'Highest summit success of all routes'],
+    itinerary: [
+      { title: 'Lemosho Gate to Mti Mkubwa', body: 'A short walk through thick rainforest on the western side.', stay: 'Mti Mkubwa Camp', meals: 'L D' },
+      { title: 'Shira 1 Camp', body: 'Out of the forest and up onto the edge of the Shira Plateau.', stay: 'Shira 1 Camp', meals: 'B L D' },
+      { title: 'Across the Shira Plateau', body: 'An easy day across the plateau with Kibo ahead of you.', stay: 'Shira 2 Camp', meals: 'B L D' },
+      { title: 'Lava Tower & Barranco', body: 'Climb high, sleep low: the day that makes the summit possible.', stay: 'Barranco Camp', meals: 'B L D' },
+      { title: 'Barranco Wall to Karanga', body: 'A fun scramble up the wall, then a short day to rest.', stay: 'Karanga Camp', meals: 'B L D' },
+      { title: 'Barafu base camp', body: 'Early dinner, early sleep. Wake-up call at 23:00.', stay: 'Barafu Camp', meals: 'B L D' },
+      { title: 'Summit day', body: 'Stella Point at dawn, Uhuru Peak at sunrise, then down to Mweka.', stay: 'Mweka Camp', meals: 'B L D' },
+      { title: 'Down to Moshi', body: 'Certificates at the gate and a cold drink in Moshi.', meals: 'B' },
+    ],
+    included: ['Licensed mountain guide, assistant guides, cook & porters', 'All park, camping & rescue fees', 'Tents, sleeping mats & mess tent', 'Meals on the mountain & purified water', 'Airport and hotel transfers'],
+    excluded: ['Sleeping bag & personal gear (can be rented)', ...standardExcluded],
+    image: 'Tents on the Shira Plateau with Kibo peak behind',
+  },
+  {
+    slug: 'kilimanjaro-marangu-6-days',
+    title: 'Kilimanjaro by the Marangu Route',
+    kicker: '6 days · Kilimanjaro',
+    days: 6,
+    priceFrom: 1850,
+    priceTo: 2300,
+    style: 'Kilimanjaro',
+    level: 'Camping',
+    tourType: 'Private or group',
+    accommodation: 'Mountain huts & camps',
+    route: ['Moshi', 'Marangu Gate', 'Mandara Hut', 'Horombo Hut', 'Kibo Hut', 'Uhuru Peak', 'Marangu Gate'],
+    rating: 4.7,
+    reviewCount: 11,
+    parks: ['Kilimanjaro'],
+    bestMonths: 'January – March, June – October',
+    summary: 'The only route where you sleep in huts, not tents. A steady path and an extra day at Horombo to get used to the altitude.',
+    highlights: ['Beds in mountain huts every night', 'Extra acclimatisation day at Horombo', 'Same path up and down, easy to follow'],
+    itinerary: [
+      { title: 'Marangu Gate to Mandara Hut', body: 'A gentle path through the rainforest.', stay: 'Mandara Hut', meals: 'L D' },
+      { title: 'Horombo Hut', body: 'Out onto the moorland with views of Mawenzi.', stay: 'Horombo Hut', meals: 'B L D' },
+      { title: 'Acclimatisation day', body: 'A walk up to Zebra Rocks and back to rest.', stay: 'Horombo Hut', meals: 'B L D' },
+      { title: 'Kibo Hut', body: 'Across the alpine desert to the foot of the summit cone.', stay: 'Kibo Hut', meals: 'B L D' },
+      { title: 'Summit day', body: 'Gilman’s Point at dawn, Uhuru Peak, then down to Horombo.', stay: 'Horombo Hut', meals: 'B L D' },
+      { title: 'Down to Moshi', body: 'Down through the forest, certificates at the gate.', meals: 'B' },
+    ],
+    included: ['Licensed mountain guide, assistant guides, cook & porters', 'All park, hut & rescue fees', 'Meals on the mountain & purified water', 'Airport and hotel transfers'],
+    excluded: ['Sleeping bag & personal gear (can be rented)', ...standardExcluded],
+    image: 'Wooden A-frame huts at Horombo above the clouds',
+  },
+  // ---------- Trekking ----------
+  {
+    slug: 'mount-meru-4-days',
+    title: 'Mount Meru Climb',
+    kicker: '4 days · Trekking',
+    days: 4,
+    priceFrom: 980,
+    priceTo: 1250,
+    style: 'Trekking',
+    level: 'Camping',
+    tourType: 'Private or group',
+    accommodation: 'Mountain huts & camps',
+    route: ['Arusha', 'Momella Gate', 'Miriakamba Hut', 'Saddle Hut', 'Socialist Peak', 'Momella Gate'],
+    rating: 4.9,
+    reviewCount: 9,
+    parks: ['Arusha National Park', 'Mount Meru'],
+    bestMonths: 'June – October, December – February',
+    summary: 'Tanzania’s second-highest mountain, 4,566 m, with giraffes and buffalo on the first day. Great practice before Kilimanjaro.',
+    highlights: ['Walk past wildlife with an armed ranger', 'Sunrise view of Kilimanjaro from the top', 'Huts every night, quieter than Kilimanjaro'],
+    itinerary: [
+      { title: 'Momella Gate to Miriakamba Hut', body: 'Through open grassland and forest, often past giraffes and buffalo.', stay: 'Miriakamba Hut', meals: 'L D' },
+      { title: 'Saddle Hut', body: 'A steep climb through the forest, then a short walk up Little Meru.', stay: 'Saddle Hut', meals: 'B L D' },
+      { title: 'Summit day', body: 'Start at 1:00 along the crater rim to Socialist Peak at sunrise, then down to Miriakamba.', stay: 'Miriakamba Hut', meals: 'B L D' },
+      { title: 'Down to Arusha', body: 'Easy walk down to the gate and back to your hotel.', meals: 'B' },
+    ],
+    included: ['Mountain guide, armed ranger, cook & porters', 'All park, hut & rescue fees', 'Meals on the mountain & purified water', 'Hotel transfers in Arusha'],
+    excluded: ['Sleeping bag & personal gear (can be rented)', ...standardExcluded],
+    image: 'Climber on the crater rim of Mount Meru, Kilimanjaro on the horizon',
+  },
   // ---------- Day trips from Arusha ----------
   {
     slug: 'arusha-national-park-day-trip',
@@ -470,7 +561,7 @@ export const tours: Tour[] = [
   },
 ];
 
-export const styles: Style[] = ['Migration', 'Classic', 'Family', 'Honeymoon', 'Photography', 'Kilimanjaro', 'Day trip'];
+export const styles: Style[] = ['Migration', 'Classic', 'Family', 'Honeymoon', 'Photography', 'Kilimanjaro', 'Trekking', 'Day trip'];
 
 // Viwango vya safari (kama Suricata): kila kimoja na maelezo yake
 export const levels: { key: Level; title: string; tag: string; text: string }[] = [
