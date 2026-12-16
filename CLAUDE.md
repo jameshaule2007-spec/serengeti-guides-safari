@@ -14,6 +14,7 @@ This file is the memory of the whole project. Read it first in every new session
 - Hosting: Vercel, connected by the client to the repo. Every push to main updates the site by itself.
 - Push with: `git -c push.negotiate=true push origin main`. A "push negotiation failed" warning is harmless.
 - Cloud environment: "serengeti-guides-safari" (personal). Allowed hosts include serengetismile.com, suricatasafaris.com and www.safaribookings.com, so the reference sites can be fetched with curl.
+- After every push, check that Vercel really deployed it: `gh api repos/jameshaule2007-spec/serengeti-guides-safari/commits/<sha>/status` must say "Deployment has completed". Once a push was skipped by Vercel and the client still saw old lines; an empty commit fixed it. Only tell the client it is live after this check.
 - Verify every change: `npm run build`, then `npx astro preview --port 4321` plus a Playwright script (screenshots, page errors, mobile 390px overflow), then `pkill -f "astro preview"`.
 - If a Bash heredoc contains `${...}` and gets blocked, write a Python script in the scratchpad and run it.
 - Do not run `npx astro check`: it tries to install a package and hangs.
@@ -106,7 +107,15 @@ src/pages/            index, safaris/index + [slug], great-migration, destinatio
 4. Safari listing in the style of Suricata/SafariBookings, plus the mega menu.
 5. **Stage 2:** experience tiles, day trips, Kilimanjaro + 3 day-trip tours, "Why travel with us", platform ratings, USD/EUR/GBP currency switcher (`<Price usd={n} />` + `[data-currency]` select, choice saved in localStorage), new footer (contact blocks, hours, link lists, newsletter, currency).
 
-6. **Guides section (latest, pushed 205c793):** `/guides/` (stats, filter by speciality + language, sharp guide cards linking to `/guides/[slug]/`, "How a guide is made" path, vehicle features (from Serengeti Smile "Our Vehicles"), office team (from Serengeti Smile "Our Team"), reviews naming the guide, request-a-guide CTA). Each guide page: bio, licences, parks, best sighting, tours they lead, their reviews, other guides, `Travel with X` goes to `/contact/?guide=slug` (contact form has a "Preferred guide" select). Data: `guides`, `officeTeam`, `vehicle`, `guidePath`, `specialities` in content.ts; reviews have a `guide` slug. `.head-row` now lives in global.css.
+6. **Guides section (pushed 205c793):** `/guides/` (stats, filter by speciality + language, sharp guide cards linking to `/guides/[slug]/`, "How a guide is made" path, vehicle features (from Serengeti Smile "Our Vehicles"), office team (from Serengeti Smile "Our Team"), reviews naming the guide, request-a-guide CTA). Each guide page: bio, licences, parks, best sighting, tours they lead, their reviews, other guides, `Travel with X` goes to `/contact/?guide=slug` (contact form has a "Preferred guide" select). Data: `guides`, `officeTeam`, `vehicle`, `guidePath`, `specialities` in content.ts; reviews have a `guide` slug. `.head-row` now lives in global.css.
+
+7. **Languages, pages and redesigns (Dec 2026):** EN/FR/IT with flag dropdown; full destination pages; panels on /safaris/ and /destinations/; Blog at /blog/ (Journal removed); centred page headings; Plus Jakarta Sans; Day trips (/day-trips/); Trekking (/trekking/); Gallery (/gallery/); Contact us (/contact-us/); destination cards in the client's example style. Last pushed main commit: 54619af.
+
+## Open questions / next steps (resume here)
+- **Waiting on the client:** where the photos for the destination cards (and the whole site) come from: the client's own photos (preferred) or free stock (Unsplash/Pexels). The cloud environment does not allow those stock hosts yet; ask before adding them. Never take photos from competitor sites.
+- Not yet answered: should headings everywhere be normal case like the Freeca Pay example (they are UPPERCASE now, except the destination cards)? Should Great Migration go back on the desktop top menu? Should the destination cards have round corners?
+- **Laravel branch is far behind main.** Everything from stage 7 (languages, new pages, blog rename, centred headings, font, menu, cards) still has to be ported before moving to PHP hosting. Only the removal of the lines above the steps was done on `laravel` (f78526d).
+- Prices of the new tours (Tarangire and Lake Manyara day trips, Lemosho, Marangu, Mount Meru) are samples.
 
 ## Next steps suggested to the client
 - Stage 3: working forms (Formspree), domain on Vercel, SEO (Search Console, Google Business, share images), image compression.
