@@ -56,6 +56,10 @@ const fromPrice = (name: string) => Math.min(...toursFor(name).map((t) => t.pric
           <article class="dc reveal" id={d.slug}>
             <a href={`/destinations/${d.slug}/`} class="dc__link">
               <Photo alt={tr(d.image)} tone={tones[i]} ratio="4/5" class="dc__bg" />
+              <span class="dc__tag">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-11 4 6 3-4 5 9z" /></svg>
+                {tr(d.slug === 'zanzibar' ? 'Beach & islands' : 'National park')}
+              </span>
               <div class="dc__body">
                 <p class="dc__kicker">{tr("Best time")}{lang === 'fr' ? '\u00a0: ' : ': '}{tr(d.best)}</p>
                 <h2>{tr(d.name)}</h2>
@@ -69,8 +73,9 @@ const fromPrice = (name: string) => Math.min(...toursFor(name).map((t) => t.pric
                     {fill(tr(countFor(d.name) === 1 ? '{n} safari' : '{n} safaris'), { n: countFor(d.name) })}
                   </span>
                 </p>
-                <p class="dc__price">{tr("From")} <strong><Price usd={fromPrice(d.name)} /></strong> {tr("per person (USD)")}</p>
-                <span class="dc__cta">{fill(tr('Explore {place}'), { place: tr(d.name) })}</span>
+                <p class="dc__price">{tr("From")} <strong><Price usd={fromPrice(d.name)} /></strong> {tr("per adult")}</p>
+                <p class="dc__sub">{tr(d.size)} · {tr("Private safari with your own guide")}</p>
+                <span class="dc__cta">{tr("View more")}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
               </div>
             </a>
           </article>
@@ -115,17 +120,22 @@ const fromPrice = (name: string) => Math.min(...toursFor(name).map((t) => t.pric
   .dc :global(.dc__bg) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto !important; transition: transform 1.2s var(--ease); }
   .dc :global(.dc__bg .photo__label) { display: none; }
   .dc__link:hover :global(.dc__bg) { transform: scale(1.05); }
-  .dc__link::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(20, 17, 13, 0.15) 0%, rgba(20, 17, 13, 0.55) 45%, rgba(20, 17, 13, 0.85) 100%); }
+  .dc__link::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(20, 17, 13, 0.25) 0%, rgba(20, 17, 13, 0.45) 40%, rgba(20, 17, 13, 0.8) 100%); }
   .dc__body { position: relative; z-index: 2; width: 100%; padding: 2rem 1.5rem 2rem; text-align: center; display: flex; flex-direction: column; align-items: center; }
-  .dc__kicker { margin: 0 0 0.6rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; color: var(--ochre); }
-  .dc h2 { margin: 0 0 1rem; font-size: clamp(1.6rem, 2.4vw, 2rem); line-height: 1.1; color: var(--bone); }
-  .dc__meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.2rem; margin: 0 0 1.1rem; font-size: 0.85rem; color: rgba(243, 237, 226, 0.88); }
-  .dc__meta span { display: inline-flex; align-items: center; gap: 0.35rem; }
-  .dc__meta svg { width: 1rem; height: 1rem; flex: none; fill: none; stroke: var(--ochre); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .dc__price { margin: 0 0 1.4rem; font-size: 0.88rem; color: rgba(243, 237, 226, 0.88); }
-  .dc__price strong { font-size: 1.35rem; color: var(--bone); margin: 0 0.15rem; }
-  .dc__cta { display: inline-block; padding: 0.85rem 1.6rem; background: var(--laterite); color: var(--bone); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.3s, color 0.3s; }
-  .dc__link:hover .dc__cta { background: var(--bone); color: var(--ink); }
+  .dc__tag { position: absolute; z-index: 2; top: 1rem; left: 1rem; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.85rem; border-radius: 999px; background: rgba(20, 17, 13, 0.6); color: var(--bone); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .dc__tag svg { width: 0.95rem; height: 0.95rem; fill: currentColor; }
+  .dc__kicker { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 700; color: #e6dc9b; }
+  .dc h2 { margin: 0 0 0.9rem; font-size: clamp(1.7rem, 2.4vw, 2.1rem); font-weight: 500; line-height: 1.2; text-transform: none; letter-spacing: 0; color: #fff; }
+  .dc__meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.2rem; margin: 0 0 1.1rem; font-size: 0.9rem; color: rgba(255, 255, 255, 0.9); }
+  .dc__meta span { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .dc__meta svg { width: 1rem; height: 1rem; flex: none; fill: none; stroke: #e6dc9b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .dc__price { margin: 0 0 0.35rem; font-size: 0.95rem; color: #fff; }
+  .dc__price strong { font-size: 1.45rem; margin: 0 0.15rem; }
+  .dc__sub { margin: 0 0 1.4rem; font-size: 0.82rem; color: rgba(255, 255, 255, 0.75); }
+  .dc__cta { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.6rem; border-radius: 6px; background: #2f5a2a; color: #fff; font-size: 0.95rem; font-weight: 700; transition: background 0.3s; }
+  .dc__cta svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease); }
+  .dc__link:hover .dc__cta { background: #3d7336; }
+  .dc__link:hover .dc__cta svg { transform: translateX(3px); }
 
   .dcta { display: grid; gap: 2rem; align-items: end; }
   .dcta h2 { margin-top: 0; }
