@@ -51,7 +51,7 @@
 :where(main) .guide__n { font-weight: 600; font-size: 0.95rem; }
 :where(main) .guide__n span { display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; }
 :where(main) .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); counter-reset: s; }
-:where(main) .steps li { border-top: 1px solid var(--ink); padding-top: 1.25rem; }
+:where(main) .steps li { padding-top: 0.5rem; }
 :where(main) .steps span { font: 300 3rem/1 var(--serif); color: var(--laterite); display: block; margin-bottom: 1rem; }
 :where(main) .steps p { color: var(--ink-2); font-size: 0.98rem; }
 :where(main) .reviews { display: grid; gap: 3rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-bottom: 3rem; }
