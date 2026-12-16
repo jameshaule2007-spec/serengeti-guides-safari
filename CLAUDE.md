@@ -74,7 +74,7 @@ src/pages/            index, safaris/index + [slug], great-migration, destinatio
   **Mega menu stays** (the client asked for it back): "Safaris" and "Destinations" open their panels on hover
   and go to their pages on click (on touch: first tap panel, second tap page).
   The same panel content is ALSO shown at the top of each page: `.spanel` on /safaris/ and `.dpanel` on /destinations/.
-  /destinations/ lists the five places as cards (`.dc`, same look as TourCard: number badge, drive time, blurb, chips, facts, dark button), not alternating rows (client request).
+  /destinations/ lists the five places as full-photo cards (`.dc`, client example): photo fills the card, dark gradient, centred text (best time, name, drive time + safari count with icons, "From $X" cheapest tour, laterite button). Sharp corners, no arrow.
 - **Trekking** page at **/trekking/**: route comparison table, all tours with style 'Kilimanjaro' or 'Trekking' (Lemosho 8d, Machame 7d, Marangu 6d, Mount Meru 4d), crew steps, FAQ, CTA. "Kilimanjaro & trekking" links point here.
 - **Gallery** at **/gallery/**: photos in `src/data/gallery.ts` (placeholders until the client sends real photos: put files in /public/images/gallery/ and fill `src`), category chips (`?cat=`), lightbox with arrows/keys.
 - **Contact us** at **/contact-us/**: phone/WhatsApp/email/office cards, short message form (same TODO Formspree endpoint), hours, social links, Google map. /contact/ stays the multi-step "Plan my safari" form.
