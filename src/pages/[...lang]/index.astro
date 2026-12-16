@@ -20,7 +20,7 @@ const experiences = [
   { title: 'Wildlife safaris', text: 'Serengeti, Ngorongoro, Tarangire. Camping to fly-in luxury.', href: '/safaris/', count: fill(tr('{n} safaris'), { n: n((t) => t.days > 1 && t.style !== 'Kilimanjaro') }), tone: 'sand', img: 'Land Cruiser parked beside a herd of elephants' },
   { title: 'Beach & Zanzibar', text: 'Finish in the Indian Ocean: spice farms, Stone Town, white sand.', href: '/destinations/zanzibar/', count: 'Add to any safari', tone: 'dusk', img: 'Dhow sailing off a white Zanzibar beach' },
   { title: 'Kilimanjaro climbs', text: 'Machame and Lemosho routes with a crew that gets you to the top.', href: '/safaris/?style=Kilimanjaro', count: fill(tr('{n} route'), { n: n((t) => t.style === 'Kilimanjaro') }), tone: 'night', img: 'Climbers above the clouds on Kilimanjaro' },
-  { title: 'Culture & day trips', text: 'Coffee farms, waterfalls, the crater in a day. Easy from Arusha.', href: '/safaris/?style=Day+trip', count: fill(tr('{n} day trips'), { n: n((t) => t.days === 1) }), tone: 'grass', img: 'Chagga family roasting coffee over a fire' },
+  { title: 'Culture & day trips', text: 'Coffee farms, waterfalls, the crater in a day. Easy from Arusha.', href: '/day-trips/', count: fill(tr('{n} day trips'), { n: n((t) => t.days === 1) }), tone: 'grass', img: 'Chagga family roasting coffee over a fire' },
 ] as const;
 const reasons = [
   { t: 'Guides, not resellers', d: 'We own our cars and employ our guides. Nobody in the middle taking a cut.' },
@@ -181,7 +181,7 @@ const now = migration[monthNow];
     <div class="wrap">
       <div class="head-row reveal">
         <div><p class="kicker">{tr("Short on time?")}</p><h2>{tr("Day trips")} <em>{tr("from Arusha.")}</em></h2></div>
-        <a href="/safaris/?style=Day+trip" class="link-arrow">{tr("All day trips")}</a>
+        <a href="/day-trips/" class="link-arrow">{tr("All day trips")}</a>
       </div>
       <div class="grid-3">
         {dayTrips.map((t, i) => <TourCard tour={t} index={i + 1} />)}

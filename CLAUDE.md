@@ -74,6 +74,7 @@ src/pages/            index, safaris/index + [slug], great-migration, destinatio
   **Mega menu stays** (the client asked for it back): "Safaris" and "Destinations" open their panels on hover
   and go to their pages on click (on touch: first tap panel, second tap page).
   The same panel content is ALSO shown at the top of each page: `.spanel` on /safaris/ and `.dpanel` on /destinations/.
+- **Day trips** page at **/day-trips/** (client request): all tours with style 'Day trip' (5: Arusha NP, Ngorongoro, Tarangire, Lake Manyara, Materuni), facts strip, how-it-works steps, day-trip FAQ, CTA. All "Day trips" links point here. Header is 1440px wide for all languages; EN burger below 1300px.
 - **Blog** at **/blog/** (the client asked to remove "Journal" completely; old /journal/ URLs redirect to /blog/ in `vercel.json`).
   Ported from the laravel branch (where it is still called Journal):
   `src/data/blog.ts` (categories, guideTopics, 12 sample posts, read time computed), `PostCard.astro` (card CSS `.jgrid .jc` in global.css).
@@ -84,7 +85,7 @@ src/pages/            index, safaris/index + [slug], great-migration, destinatio
 - Destination pages (/destinations/<slug>/): facts, why go, wildlife, seasons, where to stay, getting there, guide tip,
   related safaris, other places. The text lives in `src/data/content.ts` (destinations) and is translated in `src/i18n/*.json`.
 - `[hidden]` is always `display:none` (global.css), so the safari filter really hides cards.
-  Menu: Home, Safaris, Great Migration, Destinations, Blog, About. **"Our Guides" was removed from the menu at the client's request**
+  Menu: Home, Safaris, Great Migration, Day trips, Destinations, Blog, About. **"Our Guides" was removed from the menu at the client's request**
   (the /guides/ pages still exist, linked from the footer). Do not put it back unless asked. Same change is on branch `laravel`.
 - Safari listing: comfort level tiles (Camping / Mid-range / Luxury) plus a sticky filter bar (level, days, park, style, sort) synced to the URL (`?level=`, `?days=1-3`, `?style=`, `?park=`).
 
