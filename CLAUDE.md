@@ -15,7 +15,7 @@ This file is the memory of the whole project. Read it first in every new session
   Vercel cannot run Laravel, so merging would break the live site.
 - Hosting: Vercel (Astro, main). Laravel needs PHP 8.3 hosting (cPanel, Forge + VPS, Laravel Cloud, Railway/Render), document root `public/`.
 - Push with: `git -c push.negotiate=true push origin main`. A "push negotiation failed" warning is harmless.
-- Cloud environment: "serengeti-guides-safari" (personal). Allowed hosts include serengetismile.com, suricatasafaris.com and www.safaribookings.com, so the reference sites can be fetched with curl.
+- Cloud environment: "serengeti-guides-safari" (personal). Allowed hosts include serengetismile.com, suricatasafaris.com, www.safaribookings.com and www.brunoafricansafari.com, so the reference sites can be fetched with curl.
 - Verify every change (Laravel): `php artisan test`, then `php artisan serve --port=8000` plus a Playwright script (screenshots, page errors, mobile 390px overflow), then stop the server.
 - `composer install` in the cloud: GitHub zip downloads are blocked, Composer falls back to git source (slow but works). Use `COMPOSER_ALLOW_SUPERUSER=1`.
 - If a Bash heredoc contains `${...}` and gets blocked, write a Python script in the scratchpad and run it.
@@ -65,6 +65,7 @@ tests/Feature/ExampleTest.php  every page loads, every journal post loads, 404, 
 - suricatasafaris.com: comfort levels, day trips from Arusha, newsletter, office hours, migration packages by level.
 - safaribookings.com: filters, safari cards with rating and price range, links by park and type.
 - exploretravelafrica.com/contact-us: reference for the contact page.
+- brunoafricansafari.com (Bruno African Safari, Arusha, Wix): the client's choice for **colours** and **tour cards** (Dec 2026). Style reference only, never copy its text or photos.
 - Journal (stage 8): Suricata (topic categories, "Tanzania travel guide" hub of topic links), SafariBookings (author byline + bio,
   "Most read", headings as questions, "N Ngorongoro safaris" link to the listing), Serengeti Smile (date + title + excerpt, topics: packing, Big Five, family, costs).
 
@@ -84,6 +85,8 @@ tests/Feature/ExampleTest.php  every page loads, every journal post loads, 404, 
    category, date, read time, byline with the guide, table of contents (sticky), share (WhatsApp/Facebook/email/copy), body sections, guide's tip box,
    "N … safaris" link to the filtered listing, author box (Travel with X), related safaris (TourCard), more posts, BlogPosting JSON-LD.
    12 sample posts written in English; home shows the 3 newest. Read time is computed in `Content::posts()`.
+
+9. **Bruno African Safari look (17 Dec 2026):** palette (see Design decisions) and the Bruno-style TourCard, done on both `laravel` (3adfce9, e244595, 5b5e87c) and `main` (live). Open question to the client: keep the "From $X per person" row on the cards (Bruno has none)? "View more" is white on khaki like Bruno (weak contrast); dark text if the client agrees.
 
 ## Next steps suggested to the client
 - Stage 3: working forms (Formspree), domain on Vercel, SEO (Search Console, Google Business, share images), image compression.
