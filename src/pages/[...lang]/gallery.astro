@@ -97,14 +97,14 @@ export const getStaticPaths = langPaths;
   .chip small { font-weight: 500; color: var(--muted); margin-left: 0.25rem; }
   .chip:hover { border-color: var(--ink); }
   .chip.is-on { background: var(--ink); border-color: var(--ink); color: var(--bone); }
-  .chip.is-on small { color: rgba(243, 237, 226, 0.7); }
+  .chip.is-on small { color: rgba(251, 248, 246, 0.7); }
 
   .grid { list-style: none; margin: 0; padding: 0; columns: 3 300px; column-gap: 1rem; }
   .grid li { break-inside: avoid; margin-bottom: 1rem; }
   .tile { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; position: relative; text-align: left; color: inherit; }
   .tile :global(.photo) { transition: filter 0.4s var(--ease); }
   .tile:hover :global(.photo), .tile:focus-visible :global(.photo) { filter: brightness(0.85); }
-  .tile__cap { position: absolute; inset: auto 0 0 0; padding: 2.5rem 1rem 0.9rem; display: flex; flex-direction: column; gap: 0.15rem; color: var(--bone); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; background: linear-gradient(0deg, rgba(31, 27, 22, 0.7), transparent); opacity: 0; transition: opacity 0.3s var(--ease); }
+  .tile__cap { position: absolute; inset: auto 0 0 0; padding: 2.5rem 1rem 0.9rem; display: flex; flex-direction: column; gap: 0.15rem; color: var(--bone); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; background: linear-gradient(0deg, rgba(40, 38, 38, 0.7), transparent); opacity: 0; transition: opacity 0.3s var(--ease); }
   .tile__cap strong { font-size: 0.95rem; letter-spacing: 0; text-transform: none; }
   .tile:hover .tile__cap, .tile:focus-visible .tile__cap { opacity: 1; }
   @media (hover: none) { .tile__cap { opacity: 1; } }
@@ -115,8 +115,8 @@ export const getStaticPaths = langPaths;
   .lb__stage :global(.photo__label) { font-size: 0.85rem; max-width: 40ch; }
   .lb__cap { max-width: none; display: flex; gap: 0.75rem; align-items: baseline; justify-content: center; color: var(--bone); margin: 1rem 0 0; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
   .lb__cap strong { font-size: 1rem; letter-spacing: 0; text-transform: none; }
-  .lb__btn { position: fixed; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: rgba(243, 237, 226, 0.12); color: var(--bone); font: 300 2rem/1 var(--sans); cursor: pointer; }
-  .lb__btn:hover { background: rgba(243, 237, 226, 0.25); }
+  .lb__btn { position: fixed; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: rgba(251, 248, 246, 0.12); color: var(--bone); font: 300 2rem/1 var(--sans); cursor: pointer; }
+  .lb__btn:hover { background: rgba(251, 248, 246, 0.25); }
   .lb__close { top: 1rem; right: 1rem; }
   .lb__prev { left: 1rem; top: 50%; transform: translateY(-50%); }
   .lb__next { right: 1rem; top: 50%; transform: translateY(-50%); }

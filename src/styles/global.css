@@ -5,16 +5,19 @@
 
 :root {
   /* Rangi */
-  --bone: #f3ede2;        /* background kuu: karatasi ya zamani */
-  --bone-2: #e9e0d0;
-  --ink: #1f1b16;         /* maandishi, usiku wa savanna */
-  --ink-2: #4a4238;
-  --muted: #7a6f60;
-  --laterite: #b4502a;    /* udongo mwekundu, CTA */
-  --laterite-dark: #8e3d1f;
-  --ochre: #d9a441;       /* nyasi kavu, accents */
-  --acacia: #4f5a32;      /* kijani cha mti wa acacia */
-  --line: rgba(31, 27, 22, 0.14);
+  /* Palette ya mtindo wa brunoafricansafari.com: krimu, khaki, terracotta, kahawia */
+  --bone: #fbf8f6;        /* background kuu: krimu */
+  --bone-2: #f6ebe4;      /* krimu ya waridi */
+  --ink: #282626;         /* maandishi */
+  --ink-2: #424242;       /* mkaa: sehemu za giza */
+  --muted: #757068;
+  --laterite: #ae633f;    /* terracotta: vichwa vya habari, em */
+  --laterite-dark: #8c4e31;
+  --ochre: #a59e82;       /* khaki: vitufe */
+  --ochre-dark: #8a8366;
+  --acacia: #695e49;      /* kahawia ya mzeituni: footer */
+  --sand: #e8d6c1;        /* mchanga mwepesi: accents juu ya giza */
+  --line: rgba(40, 38, 38, 0.14);
 
   /* Fonts */
   --serif: 'Plus Jakarta Sans', system-ui, sans-serif; /* vichwa (font ya mteja, kama Freeca Pay) */
@@ -76,9 +79,10 @@ p { margin: 0 0 1em; max-width: 62ch; }
 /* ---------- Layout ---------- */
 .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-block: clamp(4rem, 10vw, 8rem); }
-.section--dark { background: var(--ink); color: var(--bone); }
+.section--dark { background: var(--ink-2); color: var(--bone); }
+.section--dark h1 em, .section--dark h2 em, .ftr h2 em { color: var(--sand); }
 .section--dark .kicker { color: var(--ochre); }
-.section--dark .lede, .section--dark p { color: rgba(243, 237, 226, 0.78); }
+.section--dark .lede, .section--dark p { color: rgba(251, 248, 246, 0.78); }
 .section--sand { background: var(--bone-2); }
 .rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
 
@@ -94,7 +98,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
    hakuna transition wala transform; hover inabadilisha rangi tu. */
 .btn {
   --trk: color-mix(in srgb, var(--ink) 8%, transparent);
-  --pill: var(--laterite); --pill-h: var(--laterite-dark); --pill-t: #fff;
+  --pill: var(--ochre); --pill-h: var(--ochre-dark); --pill-t: var(--ink);
   --circle: #fff; --arw: 3.25rem;
   position: relative;
   display: inline-flex; align-items: stretch;
@@ -115,7 +119,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
   text-align: center; text-wrap: balance; line-height: 1.2;
   border-radius: 999px;
   background: var(--pill); color: var(--pill-t);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 8px 16px -8px rgba(31,27,22,.55);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 8px 16px -8px rgba(40,38,38,.55);
 }
 .btn .ar {
   position: absolute; right: 5px; top: 5px; bottom: 5px; width: var(--arw);
@@ -125,7 +129,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
   content: ""; position: absolute; left: 50%; top: 50%;
   width: 2.15rem; height: 2.15rem; margin: -1.075rem 0 0 -1.075rem;
   border-radius: 50%; background: var(--circle);
-  box-shadow: 0 1px 3px rgba(31,27,22,.18), inset 0 0 0 1px rgba(31,27,22,.05);
+  box-shadow: 0 1px 3px rgba(40,38,38,.18), inset 0 0 0 1px rgba(40,38,38,.05);
 }
 .btn .ar svg { position: relative; width: 1rem; height: 1rem; }
 .btn:hover .bl { background: var(--pill-h); }
@@ -133,7 +137,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 
 /* nyeupe: kwa kawaida iko juu ya sehemu nyeusi */
 .btn--light { --trk: rgba(255,255,255,.22); --pill: #fff; --pill-h: var(--bone); --pill-t: var(--ink); color: #fff; }
-.btn--light .bl { box-shadow: inset 0 1px 0 #fff, 0 8px 16px -8px rgba(31,27,22,.4); }
+.btn--light .bl { box-shadow: inset 0 1px 0 #fff, 0 8px 16px -8px rgba(40,38,38,.4); }
 /* ya pili (ghost): kidonge cheupe chenye mstari, inafuata rangi ya sehemu iliyopo */
 .btn--ghost { --trk: color-mix(in srgb, currentColor 10%, transparent); --pill: transparent; --pill-h: color-mix(in srgb, currentColor 10%, transparent); --pill-t: currentColor; color: inherit; }
 .btn--ghost .bl { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent); }

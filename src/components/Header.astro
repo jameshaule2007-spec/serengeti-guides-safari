@@ -324,8 +324,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     padding: 0.7rem 0.7rem; border-radius: 999px; border: 0; background: transparent; cursor: pointer;
     transition: background 0.25s var(--ease), color 0.25s var(--ease);
   }
-  .pill:hover { background: rgba(31, 27, 22, 0.07); }
-  .hdr--overlay:not(.is-scrolled):not(.is-mega):not(.is-open) .pill:hover { background: rgba(243, 237, 226, 0.14); }
+  .pill:hover { background: rgba(40, 38, 38, 0.07); }
+  .hdr--overlay:not(.is-scrolled):not(.is-mega):not(.is-open) .pill:hover { background: rgba(251, 248, 246, 0.14); }
   .pill.is-current { box-shadow: inset 0 0 0 1px currentColor; }
   .nav__item.is-open .pill, .pill[aria-expanded='true'] { background: var(--ink); color: var(--bone); box-shadow: none; }
   .pill__chev { width: 0.75rem; min-width: 0.75rem; flex: none; height: 0.75rem; transition: transform 0.3s var(--ease); }
@@ -338,11 +338,11 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   /* ---------- Lugha (menu yenye bendera) ---------- */
   .lang { position: relative; }
   .lang__btn { display: inline-flex; align-items: center; gap: 0.45rem; font: 700 0.75rem/1 var(--sans); letter-spacing: 0.06em; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 999px; padding: 0.35rem 0.55rem 0.35rem 0.35rem; cursor: pointer; transition: background 0.2s; }
-  .lang__btn:hover, .lang__btn[aria-expanded='true'] { background: rgba(31, 27, 22, 0.07); }
-  .hdr--overlay:not(.is-scrolled):not(.is-mega):not(.is-open) .lang__btn:hover { background: rgba(243, 237, 226, 0.14); }
+  .lang__btn:hover, .lang__btn[aria-expanded='true'] { background: rgba(40, 38, 38, 0.07); }
+  .hdr--overlay:not(.is-scrolled):not(.is-mega):not(.is-open) .lang__btn:hover { background: rgba(251, 248, 246, 0.14); }
   .lang__chev { width: 0.75rem; min-width: 0.75rem; flex: none; height: 0.75rem; transition: transform 0.3s var(--ease); }
   .lang__btn[aria-expanded='true'] .lang__chev { transform: rotate(180deg); }
-  .lang__menu { position: absolute; right: 0; top: calc(100% + 0.6rem); z-index: 60; min-width: 13rem; margin: 0; padding: 0.4rem; list-style: none; background: #fff; color: var(--ink); border-radius: 14px; box-shadow: 0 12px 32px rgba(31, 27, 22, 0.18), 0 0 0 1px rgba(31, 27, 22, 0.06); }
+  .lang__menu { position: absolute; right: 0; top: calc(100% + 0.6rem); z-index: 60; min-width: 13rem; margin: 0; padding: 0.4rem; list-style: none; background: #fff; color: var(--ink); border-radius: 14px; box-shadow: 0 12px 32px rgba(40, 38, 38, 0.18), 0 0 0 1px rgba(40, 38, 38, 0.06); }
   .lang__menu a { display: flex; align-items: center; gap: 0.8rem; padding: 0.7rem 0.8rem; border: 2px solid transparent; border-radius: 10px; font: 500 0.95rem/1 var(--sans); color: var(--ink); text-decoration: none; transition: background 0.2s; }
   .lang__menu a:hover { background: var(--bone); }
   .lang__menu a[aria-current] { border-color: var(--ink); font-weight: 700; }
@@ -362,7 +362,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     position: absolute; left: 0; right: 0; top: 100%;
     background: var(--bone); color: var(--ink);
     border-top: 1px solid var(--line);
-    box-shadow: 0 30px 60px -30px rgba(31, 27, 22, 0.45);
+    box-shadow: 0 30px 60px -30px rgba(40, 38, 38, 0.45);
     opacity: 0; transform: translateY(-8px);
     transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
   }
@@ -375,7 +375,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .mega__media { position: relative; }
   .mega__media :global(.photo) { height: 100%; }
   .mega__media :global(.photo__label) { display: none; }
-  .mega__cap { position: absolute; inset: auto 0 0 0; padding: 1.25rem; color: var(--bone); background: linear-gradient(0deg, rgba(31, 27, 22, 0.85), transparent); }
+  .mega__cap { position: absolute; inset: auto 0 0 0; padding: 1.25rem; color: var(--bone); background: linear-gradient(0deg, rgba(40, 38, 38, 0.85), transparent); }
   .mega__cap p { font: 400 1.1rem/1.3 var(--serif); margin-bottom: 0.75rem; }
   .mega__cta { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--ochre); padding-bottom: 2px; }
   .mega__cta:hover { color: var(--ochre); }
@@ -396,7 +396,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .mega__link:hover span { color: var(--laterite); }
   .mega__link small + * { margin: 0; }
 
-  .scrim { position: fixed; inset: 5rem 0 0; background: rgba(31, 27, 22, 0.35); z-index: -1; }
+  .scrim { position: fixed; inset: 5rem 0 0; background: rgba(40, 38, 38, 0.35); z-index: -1; }
 
   /* ---------- Burger + simu ---------- */
   .burger { display: none; background: none; border: 0; width: 2.5rem; height: 2.5rem; padding: 0; color: inherit; cursor: pointer; }
