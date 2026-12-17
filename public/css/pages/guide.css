@@ -31,7 +31,7 @@
 :where(main) .parks li { font-size: 0.8rem; font-weight: 600; padding: 0.4rem 0.8rem; border: 1px solid var(--ink-2); border-radius: 999px; }
 :where(main) .sight { max-width: 52rem; }
 :where(main) .sight h2 { color: var(--bone); }
-:where(main) .sight .lede { color: rgba(243, 237, 226, 0.82); }
+:where(main) .sight .lede { color: rgba(251, 248, 246, 0.82); }
 :where(main) .said { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
 :where(main) .said blockquote { margin: 0; background: #fff; padding: 2rem; }
 :where(main) .said p { font-size: 1.1rem; line-height: 1.55; }

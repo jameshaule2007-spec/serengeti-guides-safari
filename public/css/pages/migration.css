@@ -3,7 +3,7 @@
 @media (min-width: 900px) {
   :where(main) .mig__grid { grid-template-columns: 1fr 1fr; }
 }
-:where(main) .map { background: #e6d7b6; padding: 1rem; }
+:where(main) .map { background: #ede5dd; padding: 1rem; }
 :where(main) .map svg { width: 100%; height: auto; }
 :where(main) .park { fill: #d9c391; stroke: var(--ink-2); stroke-width: 0.3; stroke-dasharray: 1 0.8; }
 :where(main) .river { fill: none; stroke: #6f8a96; stroke-width: 0.6; }

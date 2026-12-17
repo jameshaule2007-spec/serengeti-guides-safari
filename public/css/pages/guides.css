@@ -27,13 +27,13 @@
 :where(main) .gc__tags li { font-size: 0.75rem; font-weight: 600; padding: 0.35rem 0.7rem; background: var(--bone-2); border-radius: 999px; }
 :where(main) .gc__lang { font-size: 0.88rem; margin-bottom: 1.3rem; }
 :where(main) .gc__lang span { display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
-:where(main) .gc__cta { margin-top: auto; align-self: flex-start; background: var(--ink); color: var(--bone); padding: 0.85rem 1.4rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.2s; }
-:where(main) .gc:hover .gc__cta { background: var(--laterite); }
+:where(main) .gc__cta { margin-top: auto; align-self: flex-start; background: var(--ochre); color: var(--ink); padding: 0.85rem 1.4rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.2s; }
+:where(main) .gc:hover .gc__cta { background: var(--acacia); color: var(--bone); }
 :where(main) .gempty { margin-top: 1rem; padding: 2rem; background: var(--bone-2); max-width: none; }
 :where(main) .path { list-style: none; padding: 0; margin: clamp(3rem, 6vw, 4.5rem) 0 0; display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 :where(main) .path span { display: block; font-size: 2.6rem; font-weight: 700; color: var(--ochre); line-height: 1; margin-bottom: 1rem; }
 :where(main) .path h3 { color: var(--bone); }
-:where(main) .path p { color: rgba(243, 237, 226, 0.72); font-size: 0.98rem; }
+:where(main) .path p { color: rgba(251, 248, 246, 0.72); font-size: 0.98rem; }
 :where(main) .veh { display: grid; gap: 3rem; align-items: center; }
 @media (min-width: 900px) {
   :where(main) .veh { grid-template-columns: 6fr 5fr; gap: 5rem; }
@@ -61,7 +61,7 @@
   :where(main) .gcta__in { grid-template-columns: 7fr 5fr; }
 }
 :where(main) .gcta h2 em { color: var(--ink) !important; }
-:where(main) .gcta p { color: rgba(243, 237, 226, 0.85); }
+:where(main) .gcta p { color: rgba(251, 248, 246, 0.85); }
 :where(main) .gcta__btns { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: flex-start; }
 @media (min-width: 900px) {
   :where(main) .gcta__btns { justify-content: flex-end; }

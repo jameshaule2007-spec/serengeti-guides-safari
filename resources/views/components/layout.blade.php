@@ -33,7 +33,7 @@
     <meta name="description" content="{{ $description }}" />
     <link rel="canonical" href="{{ $canonical }}" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#1f1b16" />
+    <meta name="theme-color" content="#282626" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="{{ $fullTitle }}" />

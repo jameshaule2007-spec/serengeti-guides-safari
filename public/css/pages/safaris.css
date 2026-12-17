@@ -20,16 +20,16 @@
 }
 :where(main) .results { padding-top: 3rem; }
 :where(main) .fbar { position: sticky; top: 5rem; z-index: 6; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) auto; gap: 0; background: var(--ink); color: var(--bone); margin-bottom: 1.5rem; scroll-margin-top: 6rem; }
-:where(main) .fbar__f { padding: 0.8rem 1rem; border-right: 1px solid rgba(243, 237, 226, 0.12); display: grid; gap: 0.15rem; }
+:where(main) .fbar__f { padding: 0.8rem 1rem; border-right: 1px solid rgba(251, 248, 246, 0.12); display: grid; gap: 0.15rem; }
 :where(main) .fbar label { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ochre); }
 :where(main) .fbar select { font: 600 0.95rem var(--sans); color: var(--bone); background: transparent; border: 0; padding: 0.2rem 0; cursor: pointer; appearance: none; }
 :where(main) .fbar select option { color: var(--ink); }
 :where(main) .fbar select:focus-visible { outline: 1px solid var(--ochre); }
-:where(main) .fbar__reset { font: 700 0.75rem var(--sans); letter-spacing: 0.1em; text-transform: uppercase; background: transparent; color: rgba(243, 237, 226, 0.7); border: 0; padding: 0 1.4rem; cursor: pointer; }
+:where(main) .fbar__reset { font: 700 0.75rem var(--sans); letter-spacing: 0.1em; text-transform: uppercase; background: transparent; color: rgba(251, 248, 246, 0.7); border: 0; padding: 0 1.4rem; cursor: pointer; }
 :where(main) .fbar__reset:hover { color: var(--ochre); }
 @media (max-width: 960px) {
   :where(main) .fbar { position: static; grid-template-columns: 1fr 1fr; }
-  :where(main) .fbar__f { border-bottom: 1px solid rgba(243, 237, 226, 0.12); }
+  :where(main) .fbar__f { border-bottom: 1px solid rgba(251, 248, 246, 0.12); }
   :where(main) .fbar__reset { padding: 1rem; }
 }
 :where(main) .count { font-size: 0.9rem; color: var(--muted); margin-bottom: 2rem; }

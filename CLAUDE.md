@@ -50,7 +50,7 @@ tests/Feature/ExampleTest.php  every page loads, every journal post loads, 404, 
 
 ## Design decisions the client has approved (do not change without being asked)
 - **Font: Montserrat only** (like suricatasafaris.com). Headings are UPPERCASE, weight 400, and `em` inside h1/h2 is **bold laterite** (not italic). History: Fraunces, then Instrument Serif, then Yeseva One + Nunito, then Montserrat (the final choice).
-- Colours: bone `#f3ede2`, bone-2 `#e9e0d0`, ink `#1f1b16`, laterite `#b4502a`, ochre `#d9a441`, acacia `#4f5a32`.
+- Colours (Dec 2026, taken from brunoafricansafari.com at the client's request): bone `#fbf8f6` (cream), bone-2 `#f6ebe4`, ink `#282626`, ink-2 `#424242` (dark sections), laterite `#ae633f` (terracotta heading accents), ochre `#a59e82` (khaki: buttons, card CTAs), acacia `#695e49` (footer), sand `#e8d6c1` (accents on footer/dark). Buttons are khaki with dark text, hover olive-brown. Old palette: bone `#f3ede2`, ink `#1f1b16`, laterite `#b4502a`, ochre `#d9a441`, acacia `#4f5a32`.
 - **No → arrows** on buttons or lists (the client removed them).
 - **No decorative line** before kicker labels (removed).
 - **No faint lines on dark backgrounds** (footer and trust bar lines removed). A few remain in the migration months grid and the filter bar; remove them only if asked.
