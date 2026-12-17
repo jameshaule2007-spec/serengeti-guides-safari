@@ -1,4 +1,6 @@
 ---
+/* Kadi ya safari: mtindo wa brunoafricansafari.com (mteja aliomba, Des 2026).
+   Picha juu, kichwa kikubwa, mistari yenye aikoni (muda, njia, bei), kitufe cha khaki katikati. */
 import Photo from './Photo.astro';
 import Price from './Price.astro';
 import { type Tour } from '../data/tours';
@@ -8,7 +10,10 @@ const tr = useT(lang);
 interface Props { tour: Tour; index?: number }
 const { tour, index = 0 } = Astro.props;
 const tones = ['sand', 'dusk', 'grass'] as const;
-const stars = tour.rating ? Math.round(tour.rating) : 0;
+const nights = tour.days - 1;
+const duration = tour.days === 1
+  ? tr('1 Day')
+  : fill(tr(nights === 1 ? '{n} Night / {d} Days' : '{n} Nights / {d} Days'), { n: nights, d: tour.days });
 ---
 <article
   class="tc reveal"
@@ -21,81 +26,50 @@ const stars = tour.rating ? Math.round(tour.rating) : 0;
 >
   <a href={`/safaris/${tour.slug}/`} class="tc__link">
     <div class="tc__img">
-      <Photo alt={tr(tour.image)} tone={tones[index % 3]} ratio="4/3" />
-      <div class="tc__days"><strong>{tr(tour.days)}</strong><span>{tr(tour.days === 1 ? 'day' : 'days')}</span></div>
-      <span class="tc__level">{tr(tour.level)}</span>
+      <Photo alt={tr(tour.image)} tone={tones[index % 3]} ratio="7/4" />
     </div>
 
     <div class="tc__body">
       <h3>{tr(tour.title)}</h3>
-      <p class="tc__tags">
-        <span>{tr(tour.tourType)} {tr("tour")}</span>
-        <span>{tr(tour.accommodation)}</span>
-        <span>{tr(tour.style)}</span>
-      </p>
-      <p class="tc__route">
-        <span class="tc__label">{tr("You visit")}</span>
-        {tour.route.map((r, i) => (
-          <>{i > 0 && <i aria-hidden="true">·</i>}<span>{tr(r)}</span></>
-        ))}
-      </p>
-
-      <div class="tc__foot">
-        <p class="tc__price">
-          <strong><Price usd={tour.priceFrom} />{tour.priceTo && <> – <Price usd={tour.priceTo} /></>}</strong>
-          <small>{tr("per person (USD)")}</small>
-        </p>
-        {tour.rating && (
-          <p class="tc__rating" aria-label={fill(tr('Rated {r} out of 5 from {n} reviews'), { r: tour.rating, n: tour.reviewCount })}>
-            <span class="stars" aria-hidden="true">{'★'.repeat(stars)}{'☆'.repeat(5 - stars)}</span>
-            <span>{tour.rating.toFixed(1)} · {fill(tr('{n} reviews'), { n: tour.reviewCount })}</span>
-          </p>
-        )}
-      </div>
-      <span class="btn has-ar tc__cta"><span class="bl">{tr("View safari")}</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      <ul class="tc__facts">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>
+          <span>{duration}</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10.5a6 6 0 0 1 12 0C18 15.7 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/><path d="M7.5 18.5c-2.2.4-3.5 1.1-3.5 1.8C4 21.3 7.6 22 12 22s8-.7 8-1.7c0-.7-1.3-1.4-3.5-1.8"/></svg>
+          <span>{tour.route.map(tr).join(' | ')}</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>
+          <span>{tr('From')} <strong><Price usd={tour.priceFrom} /></strong> {tr('per person (USD)')}</span>
+        </li>
+      </ul>
+      <span class="tc__cta">{tr('View more')}</span>
     </div>
   </a>
 </article>
 
 <style>
-  .tc { background: var(--bone); border: 1px solid var(--line); display: flex; transition: box-shadow 0.4s var(--ease), transform 0.4s var(--ease); }
-  .tc:hover { box-shadow: 0 18px 40px -20px rgba(40, 38, 38, 0.35); transform: translateY(-3px); }
-  .tc__link { display: flex; flex-direction: column; width: 100%; text-decoration: none; }
-  .tc__img { position: relative; overflow: hidden; }
+  .tc { background: color-mix(in srgb, var(--bone-2) 55%, #fff); display: flex; }
+  .tc__link { display: flex; flex-direction: column; width: 100%; text-decoration: none; color: var(--ink); }
+  .tc__img { overflow: hidden; }
   .tc__img :global(.photo) { transition: transform 1.2s var(--ease); }
-  .tc__link:hover .tc__img :global(.photo) { transform: scale(1.04); }
+  .tc__link:hover .tc__img :global(.photo) { transform: scale(1.03); }
 
-  /* Namba kubwa ya siku */
-  .tc__days {
-    position: absolute; top: 0; left: 0;
-    background: var(--ink); color: var(--bone);
-    padding: 0.7rem 0.9rem 0.6rem; text-align: center; min-width: 4.4rem;
+  .tc__body { padding: 1.6rem 1.5rem 1.8rem; display: flex; flex-direction: column; flex: 1; }
+  .tc h3 { margin: 0 0 1.1rem; font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.35; font-weight: 400; text-transform: none; letter-spacing: 0; }
+  .tc__facts { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; gap: 0.8rem; }
+  .tc__facts li { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.75rem; align-items: start; font-size: 1rem; line-height: 1.45; color: var(--ink-2); }
+  .tc__facts svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tc__facts strong { font-weight: 700; color: var(--ink); }
+
+  .tc__cta {
+    margin: auto auto 0; display: block; width: min(100%, 15rem);
+    padding: 0.85rem 1rem; text-align: center;
+    background: var(--ochre); color: #fff; border-radius: 3px;
+    font-size: 1.1rem; font-weight: 500; letter-spacing: 0.04em;
+    transition: background 0.3s;
   }
-  .tc__days strong { display: block; font: 700 2.4rem/0.9 var(--serif); color: var(--ochre); }
-  .tc__days span { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
-  .tc__level {
-    position: absolute; top: 0.9rem; right: 0.9rem;
-    background: rgba(251, 248, 246, 0.92); color: var(--ink);
-    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 0.4rem 0.7rem; border-radius: 999px;
-  }
-
-  .tc__body { padding: 1.4rem 1.4rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
-  .tc h3 { margin-bottom: 0.6rem; font-size: 1.1rem; font-weight: 700; transition: color 0.3s; }
-  .tc__link:hover h3 { color: var(--laterite); }
-  .tc__tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.9rem; }
-  .tc__tags span { font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.6rem; background: var(--bone-2); color: var(--ink-2); border-radius: 999px; }
-  .tc__route { font-size: 0.88rem; color: var(--ink-2); line-height: 1.5; margin-bottom: 1.2rem; }
-  .tc__route > span:not(.tc__label), .tc__route i { display: inline-block; }
-  .tc__route i { font-style: normal; color: var(--ochre); margin: 0 0.35rem; font-weight: 700; }
-  .tc__label { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
-
-  .tc__foot { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.75rem; border-top: 1px solid var(--line); padding-top: 1rem; }
-  .tc__price { margin: 0; }
-  .tc__price strong { display: block; font: 700 1.2rem/1.1 var(--serif); color: var(--laterite); }
-  .tc__price small { font-size: 0.75rem; color: var(--muted); }
-  .tc__rating { margin: 0; text-align: right; font-size: 0.78rem; color: var(--muted); }
-  .tc__rating .stars { display: block; color: var(--ochre); letter-spacing: 0.1em; font-size: 0.95rem; }
-  .tc__cta { margin-top: 1.1rem; display: flex; width: 100%; }
-  .tc__link:hover .tc__cta .bl { background: var(--pill-h); }
+  .tc__link:hover .tc__cta { background: var(--acacia); }
 </style>

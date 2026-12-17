@@ -1426,5 +1426,8 @@
  "National park": "Parc national",
  "View more": "Voir plus",
  "per adult": "par adulte",
- "Private safari with your own guide": "Safari privé avec votre propre guide"
+ "Private safari with your own guide": "Safari privé avec votre propre guide",
+ "1 Day": "1 jour",
+ "{n} Night / {d} Days": "{n} nuit / {d} jours",
+ "{n} Nights / {d} Days": "{n} nuits / {d} jours"
 }
