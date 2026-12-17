@@ -124,7 +124,7 @@ src/pages/            index, safaris/index + [slug], great-migration, destinatio
 - The client still has to send real content (see TODO below) before launch.
 
 ## Still TODO (waiting on the client)
-- Real photos, videos and logo. Every `<Photo>` without `src` is a placeholder: put files in `public/images/` and pass `src`.
+- Real photos, videos and logo. **Test photos (Dec 2026):** the client sent 8 animal photos in the chat (leopard, 2 giraffe, 2 zebra, rhino, impala, meerkat) in `public/images/test/`. Every `<Photo>` without `src` now shows one of them, picked by keywords in its English alt (`src/data/testPhotos.ts`; FR/IT alts are mapped back to English). Kitten, raccoon, white tiger and deer photos were left out (not Tanzanian), and a watermarked impala too. When real photos come: pass `src` (it wins) and delete `public/images/test/`. The home hero overlay was darkened so text reads over a photo.
 - WhatsApp number, phone, email and TALA licence (`site.ts`).
 - Real tours and prices, guides (name, photo, start year, languages, specialities, best sighting per guide; office team too), reviews, and real ratings/links for the platforms. **All current content is sample data.**
 - Formspree/Web3Forms endpoint for `contact.astro` (`FORM_ENDPOINT`) and the newsletter (`NEWSLETTER_ENDPOINT` in Footer.astro).

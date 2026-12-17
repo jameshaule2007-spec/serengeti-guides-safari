@@ -5,6 +5,7 @@
  * /public/images/ na upitishe `src`.
  */
 import { getLang, useT } from '../i18n';
+import { testPhoto } from '../data/testPhotos';
 const lang = getLang(Astro.params.lang);
 const tr = useT(lang);
 interface Props {
@@ -15,7 +16,9 @@ interface Props {
   class?: string;
   eager?: boolean;
 }
-const { src, alt, ratio = '4/5', tone = 'sand', class: cls = '', eager = false } = Astro.props;
+const { src: given, alt, ratio = '4/5', tone = 'sand', class: cls = '', eager = false } = Astro.props;
+// picha ya majaribio mpaka picha halisi zifike (tazama src/data/testPhotos.ts)
+const src = given ?? testPhoto(alt);
 ---
 <figure class:list={['photo', `photo--${tone}`, cls]} style={`aspect-ratio:${ratio}`}>
   {src ? (
