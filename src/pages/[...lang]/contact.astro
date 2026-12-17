@@ -77,9 +77,9 @@ const FORM_ENDPOINT = 'https://formspree.io/f/your-form-id';
         </fieldset>
 
         <div class="nav">
-          <button type="button" class="btn btn--ghost" data-prev hidden>{tr("← Back")}</button>
-          <button type="button" class="btn" data-next>{tr("Next")}</button>
-          <button type="submit" class="btn" data-submit hidden>{tr("Send my request")}</button>
+          <button type="button" class="btn btn--ghost" data-prev hidden><span class="bl">{tr("← Back")}</span></button>
+          <button type="button" class="btn has-ar" data-next><span class="bl">{tr("Next")}</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+          <button type="submit" class="btn has-ar" data-submit hidden><span class="bl">{tr("Send my request")}</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
         </div>
       </form>
     </div>

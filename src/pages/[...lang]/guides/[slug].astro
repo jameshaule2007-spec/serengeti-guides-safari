@@ -50,8 +50,8 @@ const schema = {
         </dl>
         <ul class="gh__tags">{g.specialities.map((s) => <li>{tr(s)}</li>)}</ul>
         <div class="gh__btns">
-          <a href={`/contact/?guide=${g.slug}`} class="btn">{tr("Travel with")} {first}</a>
-          <a href={whatsappLink(`Hello! I would like to travel with ${g.name}. Is ${first} free on my dates?`)} class="btn btn--ghost">{fill(tr("Check {name}'s dates"), { name: first })}</a>
+          <a href={`/contact/?guide=${g.slug}`} class="btn has-ar"><span class="bl">{tr("Travel with")} {first}</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a href={whatsappLink(`Hello! I would like to travel with ${g.name}. Is ${first} free on my dates?`)} class="btn btn--ghost"><span class="bl">{fill(tr("Check {name}'s dates"), { name: first })}</span></a>
         </div>
       </div>
     </div>

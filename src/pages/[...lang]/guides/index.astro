@@ -150,8 +150,8 @@ const guideReviews = reviews.filter((r) => r.guide).slice(0, 3);
         <p>{tr("We will do our best to match your dates with your guide. Returning guests always get their guide first.")}</p>
       </div>
       <div class="gcta__btns">
-        <a href="/contact/" class="btn btn--light">{tr("Request a guide")}</a>
-        <a href={whatsappLink('Hello! I would like to know which guide is available for my dates.')} class="btn btn--ghost">{tr("WhatsApp us")}</a>
+        <a href="/contact/" class="btn btn--light has-ar"><span class="bl">{tr("Request a guide")}</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a href={whatsappLink('Hello! I would like to know which guide is available for my dates.')} class="btn btn--ghost"><span class="bl">{tr("WhatsApp us")}</span></a>
       </div>
     </div>
   </section>
@@ -263,7 +263,7 @@ const guideReviews = reviews.filter((r) => r.guide).slice(0, 3);
   .gcta p { color: rgba(243, 237, 226, 0.85); }
   .gcta__btns { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: flex-start; }
   @media (min-width: 900px) { .gcta__btns { justify-content: flex-end; } }
-  .gcta .btn--ghost:hover { background: var(--ink); border-color: var(--ink); }
+  .gcta .btn--ghost:hover .bl { background: var(--ink); color: var(--bone); }
 
   /* simu: picha fupi zaidi, timu safu 2 */
   @media (max-width: 600px) {

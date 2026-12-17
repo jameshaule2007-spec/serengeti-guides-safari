@@ -25,7 +25,7 @@ const title = tr(p.title), excerpt = tr(p.excerpt), cat = tr(p.category);
       {feat ? <h2>{title}</h2> : <h3>{title}</h3>}
       <p class="jc__ex">{excerpt}</p>
       {author && <p class="jc__by">{fill(tr('By {name}'), { name: author.name })}<span>{tr(author.role)}</span></p>}
-      {feat && <span class="btn">{tr("Read the story")}</span>}
+      {feat && <span class="btn has-ar"><span class="bl">{tr("Read the story")}</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>}
     </div>
   </a>
 </article>

@@ -92,8 +92,8 @@ const schema = {
           <p class="kicker">{tr("Enquire")}</p>
           <p class="book__price">{tr("From")} <strong><Price usd={tour.priceFrom} /></strong><br /><small>{tour.priceTo && <>{tr("up to")} <Price usd={tour.priceTo} /> · </>}{tr('per person, sharing, 2+ guests')}</small></p>
           {tour.rating && <p class="book__rating"><span>{'★'.repeat(Math.round(tour.rating))}</span> {tour.rating.toFixed(1)} · {fill(tr('{n} reviews'), { n: tour.reviewCount })}</p>}
-          <a href={`/contact/?tour=${tour.slug}`} class="btn">{tr("Request this safari")}</a>
-          <a href={whatsappLink(`Hello! I'm interested in "${tour.title}".`)} class="btn btn--ghost" target="_blank" rel="noopener">{tr("Ask on WhatsApp")}</a>
+          <a href={`/contact/?tour=${tour.slug}`} class="btn has-ar"><span class="bl">{tr("Request this safari")}</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a href={whatsappLink(`Hello! I'm interested in "${tour.title}".`)} class="btn btn--ghost" target="_blank" rel="noopener"><span class="bl">{tr("Ask on WhatsApp")}</span></a>
           <CurrencySelect />
           <p class="book__note">{tr("Reply from a guide within 24 hours. No payment needed to enquire.")}</p>
         </div>

@@ -47,8 +47,8 @@ const schema = {
         <p class="kicker">{tr("Why go")}</p>
         {d.intro.map((p, i) => <p class:list={[{ lede: i === 0 }]}>{tr(p)}</p>)}
         <div class="dbtns">
-          <a href="/contact/" class="btn">{tr("Plan a trip here")}</a>
-          {matching.length > 0 && <a href={`/safaris/?park=${encodeURIComponent(key)}`} class="btn btn--ghost">{fill(tr('See {n} safaris'), { n: matching.length })}</a>}
+          <a href="/contact/" class="btn has-ar"><span class="bl">{tr("Plan a trip here")}</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          {matching.length > 0 && <a href={`/safaris/?park=${encodeURIComponent(key)}`} class="btn btn--ghost"><span class="bl">{fill(tr('See {n} safaris'), { n: matching.length })}</span></a>}
         </div>
       </div>
     </div>

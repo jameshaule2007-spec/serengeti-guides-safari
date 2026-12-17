@@ -115,8 +115,8 @@ const schema = {
               <p>{tr(author.bio[0])}</p>
               <p class="author__lang">{tr("Speaks")} {author.languages.map((l) => tr(l)).join(' · ')}</p>
               <div class="author__btns">
-                <a href={`/contact/?guide=${author.slug}`} class="btn">{fill(tr('Travel with {name}'), { name: first })}</a>
-                <a href={`/guides/${author.slug}/`} class="btn btn--ghost">{fill(tr('Meet {name}'), { name: first })}</a>
+                <a href={`/contact/?guide=${author.slug}`} class="btn has-ar"><span class="bl">{fill(tr('Travel with {name}'), { name: first })}</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <a href={`/guides/${author.slug}/`} class="btn btn--ghost"><span class="bl">{fill(tr('Meet {name}'), { name: first })}</span></a>
               </div>
             </div>
           </div>

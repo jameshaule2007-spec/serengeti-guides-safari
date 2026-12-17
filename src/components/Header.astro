@@ -193,7 +193,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       </ul>
     </div>
 
-    <a href="/contact/" class="btn hdr__cta">{tr("Plan my safari")}</a>
+    <a href="/contact/" class="btn hdr__cta"><span class="bl">{tr("Plan my safari")}</span></a>
 
     <button class="burger" aria-expanded="false" aria-controls="mobile-nav" data-burger>
       <span class="visually-hidden">{tr("Menu")}</span><i></i><i></i>
@@ -224,7 +224,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         </li>
       ))}
     </ul>
-    <a href="/contact/" class="btn mnav__btn">{tr("Plan my safari")}</a>
+    <a href="/contact/" class="btn mnav__btn has-ar"><span class="bl">{tr("Plan my safari")}</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
 </header>
 
@@ -331,8 +331,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .pill__chev { width: 0.75rem; min-width: 0.75rem; flex: none; height: 0.75rem; transition: transform 0.3s var(--ease); }
   .pill[aria-expanded='true'] .pill__chev { transform: rotate(180deg); }
 
-  .hdr--overlay:not(.is-scrolled):not(.is-open):not(.is-mega) .hdr__cta { background: transparent; border-color: var(--bone); }
-  .hdr__cta { padding: 0.8rem 1.2rem; white-space: nowrap; }
+  .hdr--overlay:not(.is-scrolled):not(.is-open):not(.is-mega) .hdr__cta { --trk: rgba(255,255,255,.22); }
+  .hdr__cta { padding: 4px; }
+  .hdr__cta .bl { padding: 0.75rem 1.2rem; white-space: nowrap; line-height: 1; }
 
   /* ---------- Lugha (menu yenye bendera) ---------- */
   .lang { position: relative; }
