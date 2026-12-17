@@ -1,9 +1,10 @@
-{{-- Kadi ya safari (ncha kali, kisanduku cheusi cha siku). Usiibadilishe bila mteja kuomba. --}}
+{{-- Kadi ya safari: mtindo wa brunoafricansafari.com (mteja aliomba, Des 2026). Usiibadilishe bila mteja kuomba. --}}
 @props(['tour', 'index' => 0])
 @php
     $tones = ['sand', 'dusk', 'grass'];
-    $rating = $tour['rating'] ?? null;
-    $stars = $rating ? (int) round($rating) : 0;
+    $days = (int) $tour['days'];
+    $nights = $days - 1;
+    $duration = $days === 1 ? '1 Day' : $nights.' '.($nights === 1 ? 'Night' : 'Nights').' / '.$days.' Days';
 @endphp
 <article
   class="tc reveal"
@@ -16,36 +17,26 @@
 >
   <a href="/safaris/{{ $tour['slug'] }}" class="tc__link">
     <div class="tc__img">
-      <x-photo :alt="$tour['image']" :tone="$tones[$index % 3]" ratio="4/3" />
-      <div class="tc__days"><strong>{{ $tour['days'] }}</strong><span>{{ $tour['days'] === 1 ? 'day' : 'days' }}</span></div>
-      <span class="tc__level">{{ $tour['level'] }}</span>
+      <x-photo :alt="$tour['image']" :tone="$tones[$index % 3]" ratio="7/4" />
     </div>
 
     <div class="tc__body">
       <h3>{{ $tour['title'] }}</h3>
-      <p class="tc__tags">
-        <span>{{ $tour['tourType'] }} tour</span>
-        <span>{{ $tour['accommodation'] }}</span>
-        <span>{{ $tour['style'] }}</span>
-      </p>
-      <p class="tc__route">
-        <span class="tc__label">You visit</span>
-        @foreach ($tour['route'] as $r)@if (! $loop->first)<i aria-hidden="true">·</i>@endif<span>{{ $r }}</span>@endforeach
-      </p>
-
-      <div class="tc__foot">
-        <p class="tc__price">
-          <strong><x-price :usd="$tour['priceFrom']" />@if (! empty($tour['priceTo'])) – <x-price :usd="$tour['priceTo']" />@endif</strong>
-          <small>per person (USD)</small>
-        </p>
-        @if ($rating)
-          <p class="tc__rating" aria-label="Rated {{ $rating }} out of 5 from {{ $tour['reviewCount'] }} reviews">
-            <span class="stars" aria-hidden="true">{{ str_repeat('★', $stars) }}{{ str_repeat('☆', 5 - $stars) }}</span>
-            <span>{{ number_format($rating, 1) }} · {{ $tour['reviewCount'] }} reviews</span>
-          </p>
-        @endif
-      </div>
-      <span class="tc__cta">View safari</span>
+      <ul class="tc__facts">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>
+          <span>{{ $duration }}</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10.5a6 6 0 0 1 12 0C18 15.7 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/><path d="M7.5 18.5c-2.2.4-3.5 1.1-3.5 1.8C4 21.3 7.6 22 12 22s8-.7 8-1.7c0-.7-1.3-1.4-3.5-1.8"/></svg>
+          <span>{{ implode(' | ', $tour['route']) }}</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>
+          <span>From <strong><x-price :usd="$tour['priceFrom']" /></strong> per person (USD)</span>
+        </li>
+      </ul>
+      <span class="tc__cta">View more</span>
     </div>
   </a>
 </article>

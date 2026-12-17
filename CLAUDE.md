@@ -54,8 +54,7 @@ tests/Feature/ExampleTest.php  every page loads, every journal post loads, 404, 
 - **No → arrows** on buttons or lists (the client removed them).
 - **No decorative line** before kicker labels (removed).
 - **No faint lines on dark backgrounds** (footer and trust bar lines removed). A few remain in the migration months grid and the filter bar; remove them only if asked.
-- **TourCard: the original card with sharp corners** (no border-radius, black days box, level pill, tags, route, price, stars, "View safari" button).
-  The client tried rounded cards (with a heart, then an overlay animation) and **rejected them**. Do not bring them back.
+- **TourCard (Dec 2026): Bruno African Safari style** at the client's request: photo on top (ratio 7/4), large regular-weight title (not uppercase), icon rows (clock: "N Nights / N Days", pin: route joined with " | ", tag: "From $X per person"), centred khaki "View more" button with white text. No days box, level pill, tags or stars any more. Earlier the client rejected rounded cards with a heart/overlay; do not bring those back.
 - Navigation: **mega menu** (Safaris and Destinations panels, pill items, burger below 1260px).
   Menu order (Laravel): Home, Safaris, Great Migration, Destinations, Journal, About. **"Our Guides" was removed from the menu at the client's request**
   (the /guides pages still exist and are linked from the footer and journal authors). Do not put it back unless asked.
