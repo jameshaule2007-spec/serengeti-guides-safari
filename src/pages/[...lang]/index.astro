@@ -74,7 +74,7 @@ const now = migration[monthNow];
             {levels.map((l) => <option value={l.key}>{tr(l.title)}</option>)}
           </select>
         </div>
-        <button type="submit" class="search__go">{tr("Show")} {tr(tours.length)} {tr("safaris")}</button>
+        <button type="submit" class="btn has-ar search__go"><span class="bl">{tr("Show")} {tr(tours.length)} {tr("safaris")}</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
       </form>
     </div>
     <div class="hero__now" aria-live="polite">
@@ -327,9 +327,8 @@ const now = migration[monthNow];
   .search__f { padding: 0.9rem 1.2rem; border-right: 1px solid var(--line); display: grid; gap: 0.15rem; }
   .search label { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
   .search select { font: 600 1rem var(--sans); color: var(--ink); background: transparent; border: 0; padding: 0.15rem 0; cursor: pointer; }
-  .search__go { font: 700 0.85rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase; background: var(--laterite); color: var(--bone); border: 0; padding: 0 2rem; cursor: pointer; transition: background 0.3s; }
-  .search__go:hover { background: var(--laterite-dark); }
-  @media (max-width: 800px) { .search { grid-template-columns: 1fr; } .search__f { border-right: 0; border-bottom: 1px solid var(--line); } .search__go { padding: 1.1rem; } }
+  .search__go { align-self: center; margin: 0.6rem 0.8rem; }
+  @media (max-width: 800px) { .search { grid-template-columns: 1fr; } .search__f { border-right: 0; border-bottom: 1px solid var(--line); } .search__go { margin: 0.8rem; } }
   /* Trust bar */
   .trust { background: var(--ink); color: rgba(243,237,226,.75); }
   .trust__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.1rem; font-size: 0.88rem; }

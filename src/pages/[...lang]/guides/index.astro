@@ -56,7 +56,7 @@ const guideReviews = reviews.filter((r) => r.guide).slice(0, 3);
               <p class="gc__q">“{tr(g.quote)}”</p>
               <ul class="gc__tags">{g.specialities.map((s) => <li>{tr(s)}</li>)}</ul>
               <p class="gc__lang"><span>{tr("Speaks")}</span>{g.languages.map(tr).join(' · ')}</p>
-              <span class="gc__cta">{fill(tr('Meet {name}'), { name: g.name.split(' ')[0] })}</span>
+              <span class="btn has-ar gc__cta"><span class="bl">{fill(tr('Meet {name}'), { name: g.name.split(' ')[0] })}</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
             </div>
           </a>
         ))}
@@ -220,8 +220,8 @@ const guideReviews = reviews.filter((r) => r.guide).slice(0, 3);
   .gc__tags li { font-size: 0.75rem; font-weight: 600; padding: 0.35rem 0.7rem; background: var(--bone-2); border-radius: 999px; }
   .gc__lang { font-size: 0.88rem; margin-bottom: 1.3rem; }
   .gc__lang span { display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
-  .gc__cta { margin-top: auto; align-self: flex-start; background: var(--ink); color: var(--bone); padding: 0.85rem 1.4rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.2s; }
-  .gc:hover .gc__cta { background: var(--laterite); }
+  .gc__cta { margin-top: auto; align-self: flex-start; }
+  .gc:hover .gc__cta .bl { background: var(--pill-h); }
   .gempty { margin-top: 1rem; padding: 2rem; background: var(--bone-2); max-width: none; }
 
   /* njia ya mwongozaji: hakuna mistari kwenye dark */

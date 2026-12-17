@@ -89,7 +89,7 @@ const company = [
         <form action={NEWSLETTER_ENDPOINT} method="POST" class="news">
           <label class="visually-hidden" for="news-email">{tr("Email address")}</label>
           <input id="news-email" type="email" name="email" placeholder={tr("Your email")} required autocomplete="email" />
-          <button type="submit">{tr("Sign up")}</button>
+          <button type="submit" class="btn btn--news"><span class="bl">{tr("Sign up")}</span></button>
         </form>
         <p class="ftr__h ftr__h--gap">{tr("Follow")}</p>
         <p class="social">
@@ -140,8 +140,10 @@ const company = [
   .news input { flex: 1; min-width: 0; font: 500 0.92rem var(--sans); color: var(--bone); background: rgba(243, 237, 226, 0.08); border: 0; padding: 0.85rem 1rem; }
   .news input::placeholder { color: rgba(243, 237, 226, 0.5); }
   .news input:focus { outline: 2px solid var(--ochre); outline-offset: -2px; }
-  .news button { font: 700 0.75rem var(--sans); letter-spacing: 0.1em; text-transform: uppercase; background: var(--ochre); color: var(--ink); border: 0; padding: 0 1.1rem; cursor: pointer; transition: background 0.3s; }
-  .news button:hover { background: var(--bone); }
+  .news { gap: 0.5rem; align-items: center; }
+  .news input { border-radius: 999px; }
+  .btn--news { --trk: rgba(255,255,255,.14); --pill: var(--ochre); --pill-h: var(--bone); --pill-t: var(--ink); flex: none; }
+  .btn--news .bl { padding: 0.75rem 1.2rem; }
   .social { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
 
   .ftr__base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.5rem 2rem; font-size: 0.8rem; color: rgba(243, 237, 226, 0.5); }
