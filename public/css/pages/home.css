@@ -7,7 +7,7 @@
 :where(main) .hero__content { position: relative; z-index: 1; width: 100%; padding-top: 8rem; padding-bottom: clamp(3rem, 6vw, 4.5rem); }
 :where(main) .hero .kicker { color: var(--ochre); }
 :where(main) .hero h1 { font-size: clamp(2rem, 5vw, 4.6rem); max-width: 17ch; font-weight: 400; margin-bottom: 2rem; }
-:where(main) .hero h1 em { color: var(--ochre); font-weight: 700; }
+:where(main) .hero h1 em { color: var(--sand); font-weight: 700; }
 :where(main) .hero__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 2rem; }
 :where(main) .hero .lede { color: rgba(251,248,246,.85); max-width: 40ch; margin: 0; }
 :where(main) .hero__ctas { display: flex; align-items: center; gap: 1.75rem; }
