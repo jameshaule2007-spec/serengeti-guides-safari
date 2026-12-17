@@ -29,8 +29,8 @@ type Item = {
 const popular = tours.filter((t) => t.featured).slice(0, 3);
 
 const items: Item[] = [
-  // 'Home' na 'Great Migration' zimetolewa juu ili Trekking, Gallery na Contact zitoshe:
-  // nembo inarudisha Home; Great Migration iko ndani ya Safaris na Destinations.
+  // Home imerudishwa juu kwa ombi la mteja. Great Migration iko ndani ya Safaris na Destinations.
+  { label: 'Home', href: '/' },
   {
     label: 'Safaris',
     href: '/safaris/',
@@ -108,7 +108,7 @@ const items: Item[] = [
   { label: 'Contact', href: '/contact-us/' },
 ];
 // Menu ya simu ina nafasi: Home na Great Migration zinabaki humo
-const mobileItems: Item[] = [{ label: 'Home', href: '/' }, items[0], { label: 'Great Migration', href: '/great-migration/' }, ...items.slice(1)];
+const mobileItems: Item[] = [items[0], items[1], { label: 'Great Migration', href: '/great-migration/' }, ...items.slice(2)];
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 <header class:list={['hdr', { 'hdr--overlay': overlay }]} data-header>
@@ -419,13 +419,13 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .mnav__btn { margin-top: 2rem; width: 100%; justify-content: center; }
 
   /* header pana kuliko .wrap ili menyu (pamoja na Day trips) itoshe */
-  .hdr__in { max-width: 1440px; }
-  @media (max-width: 1300px) {
+  .hdr__in { max-width: 1500px; }
+  @media (max-width: 1370px) {
     .nav, .hdr__cta { display: none; }
     .burger { display: block; }
   }
   /* Kifaransa na Kiitaliano: maneno ni marefu zaidi: header pana kidogo, na burger mapema kidogo */
-  @media (max-width: 1400px) {
+  @media (max-width: 1480px) {
     :global(html:not([lang='en'])) .nav, :global(html:not([lang='en'])) .hdr__cta { display: none; }
     :global(html:not([lang='en'])) .burger { display: block; }
   }

@@ -90,7 +90,7 @@ src/pages/            index, safaris/index + [slug], great-migration, destinatio
 - Destination pages (/destinations/<slug>/): facts, why go, wildlife, seasons, where to stay, getting there, guide tip,
   related safaris, other places. The text lives in `src/data/content.ts` (destinations) and is translated in `src/i18n/*.json`.
 - `[hidden]` is always `display:none` (global.css), so the safari filter really hides cards.
-  Desktop menu: Safaris, Trekking, Day trips, Destinations, Gallery, Blog, About, Contact (Home and Great Migration were taken off the top row so the new pages fit; logo = Home, Great Migration is inside the Safaris/Destinations panels; the mobile menu still lists Home and Great Migration). **"Our Guides" was removed from the menu at the client's request**
+  Desktop menu: Home, Safaris, Trekking, Day trips, Destinations, Gallery, Blog, About, Contact (Home was put back at the client's request; Great Migration is off the top row, inside the Safaris/Destinations panels and in the mobile menu). Header max-width 1500px; burger below 1370px (EN) / 1480px (FR/IT). **"Our Guides" was removed from the menu at the client's request**
   (the /guides/ pages still exist, linked from the footer). Do not put it back unless asked. Same change is on branch `laravel`.
 - Safari listing: comfort level tiles (Camping / Mid-range / Luxury) plus a sticky filter bar (level, days, park, style, sort) synced to the URL (`?level=`, `?days=1-3`, `?style=`, `?park=`).
 
