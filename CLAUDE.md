@@ -88,6 +88,16 @@ tests/Feature/ExampleTest.php  every page loads, every journal post loads, 404, 
 
 9. **Bruno African Safari look (17 Dec 2026):** palette (see Design decisions) and the Bruno-style TourCard, done on both `laravel` (3adfce9, e244595, 5b5e87c) and `main` (live). Open question to the client: keep the "From $X per person" row on the cards (Bruno has none)? "View more" is white on khaki like Bruno (weak contrast); dark text if the client agrees.
 
+## Working on the client's own computer (19 Dec 2026)
+- The client wants to edit the project locally in **VS Code**, inside **XAMPP `htdocs`** (usually `C:\\xampp\\htdocs`, Windows).
+- No computer was attached to the cloud session (list_computer_folders was empty), so I could not copy files there. I gave the client the steps:
+  `git clone https://github.com/jameshaule2007-spec/serengeti-guides-safari.git` inside htdocs, then
+  Laravel: `git checkout laravel`, `composer install`, `cp .env.example .env`, `php artisan key:generate`, `php artisan serve` (http://localhost:8000);
+  Astro (main): `npm install`, `npm run dev` (http://localhost:4321); open with `code .`.
+- Warned the client: pushing to `main` from their computer goes live on Vercel automatically.
+- To let Claude work on their computer directly: Claude desktop app, Settings, Claude Code, Remote Control, add the htdocs folder.
+- **Because the client may now push from their own computer, always `git fetch` and `git pull` before editing in a new session**, and never force-push.
+
 ## Next steps suggested to the client
 - Stage 3: working forms (Formspree), domain on Vercel, SEO (Search Console, Google Business, share images), image compression.
 - Then: CMS, online payments (deposit via card/Pesapal), German/French versions.
