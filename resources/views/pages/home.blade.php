@@ -127,14 +127,10 @@
   {{-- ============ MIGRATION TEASER ============ --}}
   <section class="section section--dark">
     <div class="wrap">
-      <div class="split">
-        <div class="reveal">
-          <p class="kicker">{{ t('The Great Migration') }}</p>
-          <h2>{{ t('Two million animals.') }} <em>{{ t('One loop.') }}</em> {{ t('Every year.') }}</h2>
-        </div>
-        <p class="lede reveal">
-          {{ t("The herds never stop moving. Pick a month and we'll tell you exactly where they should be, and where we'd park the car.") }}
-        </p>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('The Great Migration') }}</p>
+        <h2>{{ t('Two million animals.') }} <em>{{ t('One loop.') }}</em> {{ t('Every year.') }}</h2>
+        <p class="sechead__text">{{ t("The herds never stop moving. Pick a month and we'll tell you exactly where they should be, and where we'd park the car.") }}</p>
       </div>
       <ol class="months reveal">
         @foreach ($migration as $i => $m)
@@ -144,32 +140,32 @@
           </li>
         @endforeach
       </ol>
-      <a href="/great-migration" class="btn btn--light has-ar"><span class="bl">{{ t('Month-by-month map') }}</span><x-arrow /></a>
+      <p class="exp__mix reveal"><a href="/great-migration" class="btn btn--light has-ar"><span class="bl">{{ t('Month-by-month map') }}</span><x-arrow /></a></p>
     </div>
   </section>
 
   {{-- ============ DAY TRIPS (wazo kutoka Suricata) ============ --}}
   <section class="section">
     <div class="wrap">
-      <div class="head-row reveal">
-        <div><p class="kicker">{{ t('Short on time?') }}</p><h2>{{ t('Day trips') }} <em>{{ t('from Arusha.') }}</em></h2></div>
-        <a href="/day-trips" class="link-arrow">{{ t('All day trips') }}</a>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Short on time?') }}</p>
+        <h2>{{ t('Day trips') }} <em>{{ t('from Arusha.') }}</em></h2>
+        <p class="sechead__text">{{ t('One free day before your flight or after the climb is enough for a waterfall, a coffee farm or a walk with the Maasai. We pick you up at your hotel in the morning and bring you back before dinner.') }}</p>
       </div>
       <div class="grid-3">
         @foreach ($dayTrips as $i => $t)<x-tour-card :tour="$t" :index="$i + 1" />@endforeach
       </div>
+      <p class="exp__mix reveal"><a href="/day-trips" class="link-arrow">{{ t('All day trips') }}</a></p>
     </div>
   </section>
 
   {{-- ============ GUIDES ============ --}}
   <section class="section">
     <div class="wrap">
-      <div class="head-row reveal">
-        <div>
-          <p class="kicker">{{ t('Your guide') }}</p>
-          <h2>{{ t('The person next to you') }} <em>{{ t('matters most.') }}</em></h2>
-        </div>
-        <a href="/guides" class="link-arrow">{{ t('Meet all guides') }}</a>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Your guide') }}</p>
+        <h2>{{ t('The person next to you') }} <em>{{ t('matters most.') }}</em></h2>
+        <p class="sechead__text">{{ t('You spend every day of the safari with one guide. Ours grew up here, trained for years and know the parks by heart: where the cats rest, when the herds cross and which road to skip after rain.') }}</p>
       </div>
       <div class="grid-3">
         @foreach ($guides as $g)
@@ -182,15 +178,17 @@
           </a>
         @endforeach
       </div>
+      <p class="exp__mix reveal"><a href="/guides" class="link-arrow">{{ t('Meet all guides') }}</a></p>
     </div>
   </section>
 
   {{-- ============ WHY US ============ --}}
   <section class="section section--dark">
     <div class="wrap">
-      <div class="split reveal">
-        <div><p class="kicker">{{ t('Why travel with us') }}</p><h2>{{ t('Small company.') }} <em>{{ t('Big difference.') }}</em></h2></div>
-        <p class="lede">{{ t('Most safaris in Tanzania are sold by one company and run by another. Ours are planned, driven and answered by the same people.') }}</p>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Why travel with us') }}</p>
+        <h2>{{ t('Small company.') }} <em>{{ t('Big difference.') }}</em></h2>
+        <p class="sechead__text">{{ t('Most safaris in Tanzania are sold by one company and run by another. Ours are planned, driven and answered by the same people.') }}</p>
       </div>
       <ul class="why">
         @foreach ($reasons as $i => $r)
@@ -203,7 +201,11 @@
   {{-- ============ HOW IT WORKS ============ --}}
   <section class="section section--sand">
     <div class="wrap">
-      <p class="kicker reveal">{{ t('How it works') }}</p>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('How it works') }}</p>
+        <h2>{{ t('From first message') }} <em>{{ t('to first game drive.') }}</em></h2>
+        <p class="sechead__text">{{ t('Planning a safari should not feel like work. Four simple steps, and a real person on the other side of every one of them.') }}</p>
+      </div>
       <ol class="steps">
         <li class="reveal"><span>01</span><h3>{{ t('Tell us your dream') }}</h3><p>{{ t("Dates, who's travelling, what you hope to see. Two minutes.") }}</p></li>
         <li class="reveal"><span>02</span><h3>{{ t('A guide writes back') }}</h3><p>{{ t('Within 24 hours, a real itinerary with real prices — not an auto-reply.') }}</p></li>
@@ -216,8 +218,10 @@
   {{-- ============ REVIEWS ============ --}}
   <section class="section">
     <div class="wrap">
-      <div class="head-row reveal">
-        <div><p class="kicker">{{ t('From our guests') }}</p><h2>{{ t("Don't take") }} <em>{{ t('our word for it.') }}</em></h2></div>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('From our guests') }}</p>
+        <h2>{{ t("Don't take") }} <em>{{ t('our word for it.') }}</em></h2>
+        <p class="sechead__text">{{ t('Guests rate us on SafariBookings, TripAdvisor and Google after they travel. Here is what a few of them wrote.') }}</p>
       </div>
       {{-- Ratings kwenye platforms (wazo kutoka Serengeti Smile / SafariBookings). TODO: alama halisi --}}
       <ul class="plat reveal">
@@ -240,16 +244,17 @@
           </blockquote>
         @endforeach
       </div>
-      <a href="/reviews" class="link-arrow">{{ t('Read all reviews') }}</a>
+      <p class="exp__mix reveal"><a href="/reviews" class="link-arrow">{{ t('Read all reviews') }}</a></p>
     </div>
   </section>
 
   {{-- ============ DESTINATIONS ============ --}}
   <section class="section section--sand">
     <div class="wrap">
-      <div class="head-row reveal">
-        <div><p class="kicker">{{ t('Where we go') }}</p><h2>{{ t('Northern Tanzania,') }} <em>{{ t('and the coast.') }}</em></h2></div>
-        <a href="/destinations" class="link-arrow">{{ t('All destinations') }}</a>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Where we go') }}</p>
+        <h2>{{ t('Northern Tanzania,') }} <em>{{ t('and the coast.') }}</em></h2>
+        <p class="sechead__text">{{ t('The famous northern parks are a few hours apart by road, and Zanzibar is a short flight away. Each place below has its own season, animals and best way to see it.') }}</p>
       </div>
       <ul class="dest">
         @foreach ($destinations as $i => $d)
@@ -262,19 +267,22 @@
           </li>
         @endforeach
       </ul>
+      <p class="exp__mix reveal"><a href="/destinations" class="link-arrow">{{ t('All destinations') }}</a></p>
     </div>
   </section>
 
   {{-- ============ BLOG ============ --}}
   <section class="section">
     <div class="wrap">
-      <div class="head-row reveal">
-        <div><p class="kicker">{{ t('Blog') }}</p><h2>{{ t('Notes from the field.') }}</h2></div>
-        <a href="/blog" class="link-arrow">{{ t('All stories') }}</a>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Blog') }}</p>
+        <h2>{{ t('Notes from the field.') }}</h2>
+        <p class="sechead__text">{{ t('Our guides write about what they see out there: the best months to travel, what to pack, and stories from the parks.') }}</p>
       </div>
       <div class="jgrid">
         @foreach ($posts as $p)<x-post-card :p="$p" />@endforeach
       </div>
+      <p class="exp__mix reveal"><a href="/blog" class="link-arrow">{{ t('All stories') }}</a></p>
     </div>
   </section>
 </x-layout>

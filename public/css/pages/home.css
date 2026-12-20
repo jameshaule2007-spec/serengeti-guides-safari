@@ -165,3 +165,8 @@
   :where(main) .sechead__text { color: var(--ink-2); font-size: 1rem; line-height: 1.65; margin: 0; }
   :where(main) .exp__mix { text-align: center; max-width: none; margin: 2.25rem 0 0; color: var(--ink-2); }
   :where(main) .exp__mix .link-arrow { margin-left: 0.5rem; }
+
+  /* Vichwa vya katikati kwenye sehemu zote (mtindo wa Fondness) */
+  :where(main) .sechead__text { margin-inline: auto; }
+  :where(main) .section--dark .sechead__sub { color: var(--sand); }
+  :where(main) .section--dark .sechead__text { color: rgba(251, 248, 246, 0.78); }
