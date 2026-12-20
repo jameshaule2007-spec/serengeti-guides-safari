@@ -17,7 +17,6 @@ class PageController extends Controller
     {
         $tours = Content::tours();
         $n = fn (callable $f) => $tours->filter($f)->count();
-        $month = (int) now()->format('n') - 1;
 
         // Aina za safari (wazo kutoka Serengeti Smile)
         $experiences = [
@@ -45,9 +44,6 @@ class PageController extends Controller
             'guides' => Content::guides()->take(3),
             'reviews' => Content::reviews()->take(3),
             'destinations' => Content::destinations(),
-            'migration' => Content::migration(),
-            'monthNow' => $month,
-            'now' => Content::migration()[$month],
             'posts' => Content::posts()->take(3),
         ]);
     }

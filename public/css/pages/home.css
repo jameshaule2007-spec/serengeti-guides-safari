@@ -45,13 +45,6 @@
 
 
   /* Months */
-  :where(main) .months { list-style: none; padding: 0; margin: clamp(3rem, 6vw, 4.5rem) 0 3rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border-top: 1px solid rgba(251,248,246,.2); }
-  :where(main) .months li { padding: 1rem 0.5rem 0 0; border-left: 1px solid rgba(251,248,246,.08); padding-left: 0.5rem; }
-  :where(main) .months__m { display: block; font: 400 1.3rem/1 var(--serif); margin-bottom: 0.5rem; }
-  :where(main) .months__a { font-size: 0.72rem; line-height: 1.3; color: rgba(251,248,246,.55); overflow-wrap: anywhere; hyphens: auto; }
-  :where(main) .months .is-now { border-top: 3px solid var(--ochre); margin-top: -2px; }
-  :where(main) .months .is-now .months__m { color: var(--ochre); }
-  @media (max-width: 800px) { :where(main) .months { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 1.5rem; } }
 
   /* Guides */
   :where(main) .guide { margin: 0; display: block; text-decoration: none; color: inherit; }

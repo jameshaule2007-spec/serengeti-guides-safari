@@ -124,26 +124,6 @@
     </div>
   </section>
 
-  {{-- ============ MIGRATION TEASER ============ --}}
-  <section class="section section--dark">
-    <div class="wrap">
-      <div class="sechead reveal">
-        <p class="sechead__sub">{{ t('The Great Migration') }}</p>
-        <h2>{{ t('Two million animals.') }} <em>{{ t('One loop.') }}</em> {{ t('Every year.') }}</h2>
-        <p class="sechead__text">{{ t("The herds never stop moving. Pick a month and we'll tell you exactly where they should be, and where we'd park the car.") }}</p>
-      </div>
-      <ol class="months reveal">
-        @foreach ($migration as $i => $m)
-          <li @class(['is-now' => $i === $monthNow])>
-            <span class="months__m">{{ t($m['m']) }}</span>
-            <span class="months__a">{{ t($m['area']) }}</span>
-          </li>
-        @endforeach
-      </ol>
-      <p class="exp__mix reveal"><a href="/great-migration" class="btn btn--light has-ar"><span class="bl">{{ t('Month-by-month map') }}</span><x-arrow /></a></p>
-    </div>
-  </section>
-
   {{-- ============ DAY TRIPS (wazo kutoka Suricata) ============ --}}
   <section class="section">
     <div class="wrap">

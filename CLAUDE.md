@@ -111,7 +111,8 @@ tests/Feature/ExampleTest.php  every page in EN/FR/IT, every blog post, /journal
    "Ways to travel" heading changed to the Fondness style: centred subtitle "Made around you", title "TANZANIA EXPERIENCES", description (`.sechead`);
    cards unchanged; "Mix them together" line moved below the cards (`.exp__mix`). Same style for the next section (Popular safaris,
    "All safaris" link below the cards). Then (client: "sehemu zote") every home section got the same centred `.sechead`
-   (subtitle, title, description) with its "All ..." link or button centred below (`.exp__mix`). Photos are test images (TODO real photos).
+   (subtitle, title, description) with its "All ..." link or button centred below (`.exp__mix`).
+   Great Migration teaser (months row) removed from home at the client's request (/great-migration page still exists). Photos are test images (TODO real photos).
 
 ## Working on the client's own computer (19 Dec 2026)
 - The client wants to edit the project locally in **VS Code**, inside **XAMPP `htdocs`** (usually `C:\xampp\htdocs`, Windows).
