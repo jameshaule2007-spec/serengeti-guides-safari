@@ -42,7 +42,7 @@ class PageController extends Controller
             'levels' => Content::levels(),
             'platforms' => Content::platforms(),
             'guides' => Content::guides()->take(3),
-            'reviews' => Content::reviews()->take(3),
+            'reviews' => Content::reviews(),
             'destinations' => Content::destinations(),
             'stats' => $this->destStats(),
             'posts' => Content::posts()->take(3),

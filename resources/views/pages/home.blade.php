@@ -223,22 +223,40 @@
         @foreach ($platforms as $p)
           <li>
             <a href="{{ $p['url'] }}" target="_blank" rel="noopener">
-              <span class="plat__n">{{ t($p['name']) }}</span>
               <strong>{{ number_format($p['score'], 1) }}</strong>
-              <span class="plat__s" aria-hidden="true">★★★★★</span>
-              <span class="plat__c">{{ $p['count'] }} {{ t('reviews') }}</span>
+              <span class="plat__txt">
+                <span class="plat__s" aria-hidden="true">★★★★★</span>
+                <span class="plat__n">{{ t($p['name']) }} · {{ $p['count'] }} {{ t('reviews') }}</span>
+              </span>
             </a>
           </li>
         @endforeach
       </ul>
-      <div class="reviews">
-        @foreach ($reviews as $r)
-          <blockquote class="reveal">
-            <p>“{{ t($r['text']) }}”</p>
-            <footer>{{ t($r['name']) }}, {{ t($r['from']) }}<span>{{ t($r['trip']) }} {{ t('· via') }} {{ t($r['source']) }}</span></footer>
-          </blockquote>
-        @endforeach
-      </div>
+    </div>
+
+    {{-- Maoni yanayopita taratibu (mistari 2, pande tofauti); yanasimama mtu akipeleka mshale juu --}}
+    <div class="rvx reveal" aria-label="{{ t('Guest reviews') }}">
+      @foreach ([$reviews, $reviews->reverse()->values()] as $row => $list)
+        <div @class(['rvx__row', 'rvx__row--rev' => $row === 1])>
+          <div class="rvx__track">
+            @foreach ([0, 1] as $copy)
+              @foreach ($list as $r)
+                <figure class="rv" @if ($copy) aria-hidden="true" @endif>
+                  <span class="rv__s" aria-hidden="true">★★★★★</span>
+                  <blockquote>“{{ t($r['text']) }}”</blockquote>
+                  <figcaption>
+                    <span class="rv__av" aria-hidden="true">{{ mb_substr(preg_replace('/^The /', '', $r['name']), 0, 1) }}</span>
+                    <span><strong>{{ t($r['name']) }}</strong>, {{ t($r['from']) }}<small>{{ t($r['trip']) }} {{ t('· via') }} {{ t($r['source']) }}</small></span>
+                  </figcaption>
+                </figure>
+              @endforeach
+            @endforeach
+          </div>
+        </div>
+      @endforeach
+    </div>
+
+    <div class="wrap">
       <p class="exp__mix reveal"><a href="/reviews" class="link-arrow">{{ t('Read all reviews') }}</a></p>
     </div>
   </section>

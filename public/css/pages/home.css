@@ -63,11 +63,6 @@
   :where(main) .steps p { color: var(--ink-2); font-size: 0.98rem; }
 
   /* Reviews */
-  :where(main) .reviews { display: grid; gap: 3rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-bottom: 3rem; }
-  :where(main) .reviews blockquote { margin: 0; }
-  :where(main) .reviews p { font: 400 clamp(1.3rem, 2vw, 1.6rem)/1.35 var(--serif); }
-  :where(main) .reviews footer { font-weight: 600; font-size: 0.9rem; }
-  :where(main) .reviews footer span { display: block; font-weight: 400; color: var(--muted); }
 
   /* Destinations list */
   :where(main) .dest__i { font-size: 0.8rem; color: var(--muted); }
@@ -101,14 +96,9 @@
   :where(main) .why p { font-size: 0.95rem; }
 
   /* Platform ratings */
-  :where(main) .plat { list-style: none; padding: 0; margin: 0 0 clamp(3rem, 6vw, 4.5rem); display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  :where(main) .plat a { display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'n n' 's c' 'st st'; align-items: baseline; gap: 0.2rem 0.75rem; padding: 1.4rem 1.5rem; background: var(--bone-2); text-decoration: none; transition: background 0.3s; }
-  :where(main) .plat a:hover { background: var(--ink); color: var(--bone); }
   :where(main) .plat__n { grid-area: n; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-  :where(main) .plat strong { grid-area: s; font: 700 2.6rem/1 var(--sans); color: var(--laterite); }
   :where(main) .plat__c { grid-area: c; font-size: 0.85rem; color: var(--muted); }
   :where(main) .plat__s { grid-area: st; color: var(--ochre); letter-spacing: 0.15em; }
-  :where(main) .plat a:hover .plat__c { color: rgba(251,248,246,.7); }
 
 /* About us (mpangilio wa fondnessvacations.com): picha, kisanduku kinachoifunika kidogo, picha zinazopanda + orodha */
   :where(main) .about3 { max-width: 1680px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.15fr) minmax(0, 0.9fr); align-items: center; }
@@ -180,3 +170,34 @@
   /* How it works: mwito wa kuchukua hatua */
   :where(main) .howcta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.75rem; margin-top: clamp(2.5rem, 4vw, 3.5rem); }
   :where(main) .howcta .about3__btn { margin: 0; }
+
+  /* Reviews: alama za platforms + maoni yanayopita taratibu (marquee) */
+  :where(main) .plat { list-style: none; padding: 0; margin: 0 0 clamp(2.5rem, 5vw, 3.5rem); display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+  :where(main) .plat a { display: flex; align-items: center; gap: 0.8rem; padding: 0.75rem 1.2rem 0.75rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; text-decoration: none; transition: transform 0.3s var(--ease), box-shadow 0.3s, border-color 0.3s; }
+  :where(main) .plat a:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -16px rgba(40,38,38,.45); border-color: var(--ochre); }
+  :where(main) .plat strong { font: 700 1.6rem/1 var(--sans); color: var(--laterite); }
+  :where(main) .plat__txt { display: flex; flex-direction: column; gap: 0.15rem; }
+  :where(main) .plat__s { color: var(--laterite); font-size: 0.72rem; letter-spacing: 0.12em; line-height: 1; }
+  :where(main) .plat__n { font-size: 0.78rem; color: var(--ink-2); line-height: 1.2; }
+
+  :where(main) .rvx { display: grid; gap: 1.25rem; overflow: hidden; padding: 0.5rem 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  :where(main) .rvx__track { display: flex; gap: 1.25rem; width: max-content; animation: rvx 70s linear infinite; }
+  :where(main) .rvx__row--rev .rvx__track { animation-direction: reverse; animation-duration: 80s; }
+  :where(main) .rvx:hover .rvx__track { animation-play-state: paused; }
+  @keyframes rvx { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 0.625rem)); } }
+  :where(main) .rv { margin: 0; width: clamp(290px, 30vw, 420px); flex: none; display: flex; flex-direction: column; gap: 1rem; padding: 1.6rem 1.7rem; background: var(--bone-2); transition: transform 0.4s var(--ease), box-shadow 0.4s, background 0.4s; }
+  :where(main) .rv:hover { transform: translateY(-4px); background: #fff; box-shadow: 0 18px 32px -22px rgba(40,38,38,.5); }
+  :where(main) .rv__s { color: var(--laterite); letter-spacing: 0.15em; font-size: 0.85rem; }
+  :where(main) .rv blockquote { margin: 0; flex: 1; font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.55; color: var(--ink); }
+  :where(main) .rv figcaption { display: flex; align-items: center; gap: 0.8rem; font-size: 0.88rem; }
+  :where(main) .rv figcaption small { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 0.15rem; }
+  :where(main) .rv__av { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; background: var(--ochre); color: #fff; font-weight: 700; }
+  :where(main) .rvx + .wrap .exp__mix { margin-top: 2.5rem; }
+  @media (prefers-reduced-motion: reduce) {
+    :where(main) .rvx { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    :where(main) .rvx__track { animation: none; }
+    :where(main) .rvx__track > [aria-hidden="true"] { display: none; }
+  }
+  :where(main) .plat .plat__n { text-transform: none; letter-spacing: 0; font-weight: 500; }
+  @media (max-width: 640px) { :where(main) .rvx__row--rev { display: none; } :where(main) .plat a { padding: 0.6rem 1rem 0.6rem 0.8rem; } }
