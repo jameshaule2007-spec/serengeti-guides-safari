@@ -195,14 +195,25 @@
         <h2>{{ t('The person next to you') }} <em>{{ t('matters most.') }}</em></h2>
         <p class="sechead__text">{{ t('You spend every day of the safari with one guide. Ours grew up here, trained for years and know the parks by heart: where the cats rest, when the herds cross and which road to skip after rain.') }}</p>
       </div>
-      <div class="grid-3">
+      {{-- Kadi za guides (ukubwa sawa): picha + miaka, jina juu ya picha; chini nukuu, lugha na ujuzi --}}
+      <div class="gcards">
         @foreach ($guides as $g)
-          <a href="/guides/{{ $g['slug'] }}" class="guide reveal">
-            <x-photo :alt="t($g['image'])" :tone="$g['tone']" ratio="3/4" />
-            <div class="guide__cap">
-              <p class="guide__q">“{{ t($g['quote']) }}”</p>
-              <p class="guide__n">{{ t($g['name']) }}<span>{{ t($g['role']) }} · {{ fill(t('{n} yrs'), ['n' => date('Y') - $g['since']]) }}</span></p>
-            </div>
+          <a href="/guides/{{ $g['slug'] }}" class="gcard reveal">
+            <span class="gcard__img">
+              <x-photo :alt="t($g['image'])" :tone="$g['tone']" ratio="4/5" />
+              <span class="gcard__yrs">{{ fill(t('{n} years guiding'), ['n' => date('Y') - $g['since']]) }}</span>
+              <span class="gcard__who">
+                <span class="gcard__n">{{ t($g['name']) }}</span>
+                <span class="gcard__r">{{ t($g['role']) }}</span>
+              </span>
+            </span>
+            <span class="gcard__body">
+              <span class="gcard__q">“{{ t($g['quote']) }}”</span>
+              <span class="gcard__tags">
+                @foreach ($g['specialities'] as $sp)<span>{{ t($sp) }}</span>@endforeach
+              </span>
+              <span class="gcard__lang">{{ t('Speaks') }} {{ collect($g['languages'])->map(fn ($l) => t($l))->join(', ') }}</span>
+            </span>
           </a>
         @endforeach
       </div>

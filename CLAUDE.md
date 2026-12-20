@@ -119,7 +119,8 @@ tests/Feature/ExampleTest.php  every page in EN/FR/IT, every blog post, /journal
    Reviews (client: "scroll ... motion nzuri"): platform scores as round badges, then all reviews as cards that scroll slowly
    sideways in 2 rows going opposite ways (`.rvx`, 70s/80s, pause on hover, faded edges; 1 row on mobile; no motion if reduced-motion). No avatar/initials on review cards (client: no guest photos).
    Blog on home: own equal cards `.bcard` (white, photo 4/3 with category tag, date · read time, title, 3-line excerpt, author + "Read more";
-   hover lifts card, zooms photo, underlines Read more; no arrows). /blog page still uses x-post-card. Photos are test images (TODO real photos).
+   hover lifts card, zooms photo, underlines Read more; no arrows). /blog page still uses x-post-card.
+   Guides on home: 4 equal cards `.gcard` (photo 4/5 with "N years guiding" tag, name + role on the photo; below quote, speciality tags, languages). Photos are test images (TODO real photos).
 
 ## Working on the client's own computer (19 Dec 2026)
 - The client wants to edit the project locally in **VS Code**, inside **XAMPP `htdocs`** (usually `C:\xampp\htdocs`, Windows).
