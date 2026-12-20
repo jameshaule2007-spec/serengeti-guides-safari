@@ -44,6 +44,7 @@ class PageController extends Controller
             'guides' => Content::guides()->take(3),
             'reviews' => Content::reviews()->take(3),
             'destinations' => Content::destinations(),
+            'stats' => $this->destStats(),
             'posts' => Content::posts()->take(3),
         ]);
     }
@@ -130,16 +131,20 @@ class PageController extends Controller
 
     public function destinations(): View
     {
+        return view('pages.destinations.index', ['destinations' => Content::destinations(), 'stats' => $this->destStats()]);
+    }
+
+    /** Idadi ya safari na bei ya chini kwa kila eneo (ukurasa wa destinations na home) */
+    private function destStats()
+    {
         $tours = Content::tours();
-        $destinations = Content::destinations();
-        $stats = $destinations->mapWithKeys(function ($d) use ($tours) {
+
+        return Content::destinations()->mapWithKeys(function ($d) use ($tours) {
             $key = park_key($d['name']);
             $m = $tours->filter(fn ($x) => collect($x['parks'])->contains(fn ($p) => str_contains($p, $key)));
 
             return [$d['slug'] => ['count' => $m->count(), 'from' => $m->min('priceFrom')]];
         });
-
-        return view('pages.destinations.index', ['destinations' => $destinations, 'stats' => $stats]);
     }
 
     public function destination(string $slug): View

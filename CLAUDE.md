@@ -112,7 +112,10 @@ tests/Feature/ExampleTest.php  every page in EN/FR/IT, every blog post, /journal
    cards unchanged; "Mix them together" line moved below the cards (`.exp__mix`). Same style for the next section (Popular safaris,
    "All safaris" link below the cards). Then (client: "sehemu zote") every home section got the same centred `.sechead`
    (subtitle, title, description) with its "All ..." link or button centred below (`.exp__mix`).
-   Great Migration teaser (months row) removed from home at the client's request (/great-migration page still exists). Photos are test images (TODO real photos).
+   Great Migration teaser (months row) removed from home at the client's request (/great-migration page still exists).
+   Then (client: "badili muonekano ... userflow"): Destinations became photo cards (mosaic, Serengeti large; best season, N safaris + from price),
+   and the order follows the visitor: hero, about, experiences, popular safaris, destinations, day trips, why us, guides, reviews,
+   how it works (ends with "Plan my safari" button + WhatsApp link), blog. Photos are test images (TODO real photos).
 
 ## Working on the client's own computer (19 Dec 2026)
 - The client wants to edit the project locally in **VS Code**, inside **XAMPP `htdocs`** (usually `C:\xampp\htdocs`, Windows).

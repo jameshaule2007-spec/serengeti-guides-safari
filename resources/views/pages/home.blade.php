@@ -124,8 +124,40 @@
     </div>
   </section>
 
-  {{-- ============ DAY TRIPS (wazo kutoka Suricata) ============ --}}
+  {{-- ============ DESTINATIONS ============ --}}
   <section class="section">
+    <div class="wrap">
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Where we go') }}</p>
+        <h2>{{ t('Northern Tanzania,') }} <em>{{ t('and the coast.') }}</em></h2>
+        <p class="sechead__text">{{ t('The famous northern parks are a few hours apart by road, and Zanzibar is a short flight away. Each place below has its own season, animals and best way to see it.') }}</p>
+      </div>
+      <div class="dgrid">
+        @foreach ($destinations as $i => $d)
+          <a href="/destinations/{{ $d['slug'] }}" @class(['dcard reveal', 'dcard--big' => $i === 0])>
+            <x-photo :alt="t($d['image'])" ratio="4/3" />
+            <span class="dcard__body">
+              <span class="dcard__best">{{ t('Best:') }} {{ t($d['best']) }}</span>
+              <span class="dcard__n">{{ t($d['name']) }}</span>
+              <span class="dcard__b">{{ t($d['blurb']) }}</span>
+              <span class="dcard__meta">
+                @if (($stats[$d['slug']]['count'] ?? 0) > 0)
+                  @php($c = $stats[$d['slug']]['count'])
+                  {{ fill(t($c === 1 ? '{n} safari' : '{n} safaris'), ['n' => $c]) }} · {{ t('From') }} <x-price :usd="$stats[$d['slug']]['from']" />
+                @else
+                  {{ t($d['drive']) }}
+                @endif
+              </span>
+            </span>
+          </a>
+        @endforeach
+      </div>
+      <p class="exp__mix reveal"><a href="/destinations" class="link-arrow">{{ t('All destinations') }}</a></p>
+    </div>
+  </section>
+
+  {{-- ============ DAY TRIPS (wazo kutoka Suricata) ============ --}}
+  <section class="section section--sand">
     <div class="wrap">
       <div class="sechead reveal">
         <p class="sechead__sub">{{ t('Short on time?') }}</p>
@@ -136,29 +168,6 @@
         @foreach ($dayTrips as $i => $t)<x-tour-card :tour="$t" :index="$i + 1" />@endforeach
       </div>
       <p class="exp__mix reveal"><a href="/day-trips" class="link-arrow">{{ t('All day trips') }}</a></p>
-    </div>
-  </section>
-
-  {{-- ============ GUIDES ============ --}}
-  <section class="section">
-    <div class="wrap">
-      <div class="sechead reveal">
-        <p class="sechead__sub">{{ t('Your guide') }}</p>
-        <h2>{{ t('The person next to you') }} <em>{{ t('matters most.') }}</em></h2>
-        <p class="sechead__text">{{ t('You spend every day of the safari with one guide. Ours grew up here, trained for years and know the parks by heart: where the cats rest, when the herds cross and which road to skip after rain.') }}</p>
-      </div>
-      <div class="grid-3">
-        @foreach ($guides as $g)
-          <a href="/guides/{{ $g['slug'] }}" class="guide reveal">
-            <x-photo :alt="t($g['image'])" :tone="$g['tone']" ratio="3/4" />
-            <div class="guide__cap">
-              <p class="guide__q">“{{ t($g['quote']) }}”</p>
-              <p class="guide__n">{{ t($g['name']) }}<span>{{ t($g['role']) }} · {{ fill(t('{n} yrs'), ['n' => date('Y') - $g['since']]) }}</span></p>
-            </div>
-          </a>
-        @endforeach
-      </div>
-      <p class="exp__mix reveal"><a href="/guides" class="link-arrow">{{ t('Meet all guides') }}</a></p>
     </div>
   </section>
 
@@ -178,20 +187,26 @@
     </div>
   </section>
 
-  {{-- ============ HOW IT WORKS ============ --}}
+  {{-- ============ GUIDES ============ --}}
   <section class="section section--sand">
     <div class="wrap">
       <div class="sechead reveal">
-        <p class="sechead__sub">{{ t('How it works') }}</p>
-        <h2>{{ t('From first message') }} <em>{{ t('to first game drive.') }}</em></h2>
-        <p class="sechead__text">{{ t('Planning a safari should not feel like work. Four simple steps, and a real person on the other side of every one of them.') }}</p>
+        <p class="sechead__sub">{{ t('Your guide') }}</p>
+        <h2>{{ t('The person next to you') }} <em>{{ t('matters most.') }}</em></h2>
+        <p class="sechead__text">{{ t('You spend every day of the safari with one guide. Ours grew up here, trained for years and know the parks by heart: where the cats rest, when the herds cross and which road to skip after rain.') }}</p>
       </div>
-      <ol class="steps">
-        <li class="reveal"><span>01</span><h3>{{ t('Tell us your dream') }}</h3><p>{{ t("Dates, who's travelling, what you hope to see. Two minutes.") }}</p></li>
-        <li class="reveal"><span>02</span><h3>{{ t('A guide writes back') }}</h3><p>{{ t('Within 24 hours, a real itinerary with real prices — not an auto-reply.') }}</p></li>
-        <li class="reveal"><span>03</span><h3>{{ t('Shape it together') }}</h3><p>{{ t("Change anything until it's right. A 30% deposit secures it.") }}</p></li>
-        <li class="reveal"><span>04</span><h3>{{ t('We meet you at the airport') }}</h3><p>{{ t('Same guide from the first hello to the last goodbye.') }}</p></li>
-      </ol>
+      <div class="grid-3">
+        @foreach ($guides as $g)
+          <a href="/guides/{{ $g['slug'] }}" class="guide reveal">
+            <x-photo :alt="t($g['image'])" :tone="$g['tone']" ratio="3/4" />
+            <div class="guide__cap">
+              <p class="guide__q">“{{ t($g['quote']) }}”</p>
+              <p class="guide__n">{{ t($g['name']) }}<span>{{ t($g['role']) }} · {{ fill(t('{n} yrs'), ['n' => date('Y') - $g['since']]) }}</span></p>
+            </div>
+          </a>
+        @endforeach
+      </div>
+      <p class="exp__mix reveal"><a href="/guides" class="link-arrow">{{ t('Meet all guides') }}</a></p>
     </div>
   </section>
 
@@ -228,26 +243,24 @@
     </div>
   </section>
 
-  {{-- ============ DESTINATIONS ============ --}}
+  {{-- ============ HOW IT WORKS ============ --}}
   <section class="section section--sand">
     <div class="wrap">
       <div class="sechead reveal">
-        <p class="sechead__sub">{{ t('Where we go') }}</p>
-        <h2>{{ t('Northern Tanzania,') }} <em>{{ t('and the coast.') }}</em></h2>
-        <p class="sechead__text">{{ t('The famous northern parks are a few hours apart by road, and Zanzibar is a short flight away. Each place below has its own season, animals and best way to see it.') }}</p>
+        <p class="sechead__sub">{{ t('How it works') }}</p>
+        <h2>{{ t('From first message') }} <em>{{ t('to first game drive.') }}</em></h2>
+        <p class="sechead__text">{{ t('Planning a safari should not feel like work. Four simple steps, and a real person on the other side of every one of them.') }}</p>
       </div>
-      <ul class="dest">
-        @foreach ($destinations as $i => $d)
-          <li class="reveal">
-            <a href="/destinations/{{ $d['slug'] }}">
-              <span class="dest__i">{{ pad2($i + 1) }}</span>
-              <span class="dest__n">{{ t($d['name']) }}</span>
-              <span class="dest__b">{{ t($d['blurb']) }}</span>
-            </a>
-          </li>
-        @endforeach
-      </ul>
-      <p class="exp__mix reveal"><a href="/destinations" class="link-arrow">{{ t('All destinations') }}</a></p>
+      <ol class="steps">
+        <li class="reveal"><span>01</span><h3>{{ t('Tell us your dream') }}</h3><p>{{ t("Dates, who's travelling, what you hope to see. Two minutes.") }}</p></li>
+        <li class="reveal"><span>02</span><h3>{{ t('A guide writes back') }}</h3><p>{{ t('Within 24 hours, a real itinerary with real prices — not an auto-reply.') }}</p></li>
+        <li class="reveal"><span>03</span><h3>{{ t('Shape it together') }}</h3><p>{{ t("Change anything until it's right. A 30% deposit secures it.") }}</p></li>
+        <li class="reveal"><span>04</span><h3>{{ t('We meet you at the airport') }}</h3><p>{{ t('Same guide from the first hello to the last goodbye.') }}</p></li>
+      </ol>
+      <div class="howcta reveal">
+        <a href="/contact" class="about3__btn">{{ t('Plan my safari') }}</a>
+        <a href="{{ whatsapp_link() }}" class="link-arrow" target="_blank" rel="noopener">{{ t('Or chat with a guide on WhatsApp') }}</a>
+      </div>
     </div>
   </section>
 
