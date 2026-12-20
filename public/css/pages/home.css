@@ -42,9 +42,6 @@
   :where(main) .trust strong { color: var(--ochre); font-weight: 700; margin-right: 0.3rem; }
 
   /* Stats */
-  :where(main) .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; margin-top: clamp(3rem, 7vw, 5rem); padding-top: 2rem; border-top: 1px solid var(--line); }
-  :where(main) .stats strong { display: block; font: 300 clamp(2.5rem, 5vw, 3.75rem)/1 var(--serif); margin-bottom: 0.5rem; }
-  :where(main) .stats span { font-size: 0.9rem; color: var(--muted); }
 
 
   /* Months */
@@ -125,7 +122,7 @@
   :where(main) .plat a:hover .plat__c { color: rgba(251,248,246,.7); }
 
 /* About us (mpangilio wa fondnessvacations.com): picha, kisanduku kinachoifunika kidogo, picha zinazopanda + orodha */
-  :where(main) .about3 { max-width: 1680px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.15fr) minmax(0, 0.9fr); align-items: center; margin-bottom: clamp(3rem, 6vw, 5rem); }
+  :where(main) .about3 { max-width: 1680px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.15fr) minmax(0, 0.9fr); align-items: center; }
   :where(main) .about3__ph { grid-column: 1; grid-row: 1; margin: 0; }
   :where(main) .about3__ph .photo__label { display: none; }
   :where(main) .about3__box { grid-column: 2; grid-row: 1; position: relative; z-index: 1; margin-left: -6rem; background: var(--bone-2); padding: clamp(2rem, 3.5vw, 3rem) clamp(1.5rem, 2.5vw, 2rem); }

@@ -82,12 +82,6 @@
         </ul>
       </div>
     </div>
-    <div class="wrap stats reveal">
-      <div><strong>18</strong><span>{{ t('years guiding in the Serengeti') }}</span></div>
-      <div><strong>100%</strong><span>{{ t('private, never shared vehicles') }}</span></div>
-      <div><strong>4.9</strong><span>{{ t('average rating on TripAdvisor') }}</span></div>
-      <div><strong>TALA</strong><span>{{ t('licensed operator, Arusha') }}</span></div>
-    </div>
   </section>
 
   {{-- ============ EXPERIENCES ============ --}}
