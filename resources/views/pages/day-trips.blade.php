@@ -26,8 +26,9 @@
 
   <section class="section">
     <div class="wrap">
-      <div class="head-row reveal">
-        <div><p class="kicker">{{ t('Choose your day') }}</p><h2>{{ t('One day,') }} <em>{{ t('a lot to see.') }}</em></h2></div>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Choose your day') }}</p>
+        <h2>{{ t('One day,') }} <em>{{ t('a lot to see.') }}</em></h2>
       </div>
       <div class="grid-3">@foreach ($trips as $i => $t)<x-tour-card :tour="$t" :index="$i" />@endforeach</div>
     </div>
@@ -35,7 +36,10 @@
 
   <section class="section section--sand">
     <div class="wrap">
-      <p class="kicker reveal">{{ t('How a day trip works') }}</p>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('How a day trip works') }}</p>
+        <h2>{{ t('Simple, from pickup') }} <em>{{ t('to drop-off.') }}</em></h2>
+      </div>
       <ol class="steps">
         @foreach ($steps as $i => $s)<li class="reveal"><span>{{ pad2($i + 1) }}</span><h3>{{ t($s['t']) }}</h3><p>{{ t($s['p']) }}</p></li>@endforeach
       </ol>

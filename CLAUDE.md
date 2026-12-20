@@ -124,6 +124,12 @@ tests/Feature/ExampleTest.php  every page in EN/FR/IT, every blog post, /journal
    Why travel with us: photo on the left with a "100% private safaris" badge, 4 reasons as 2x2 cards (big number, title, text; hover lifts
    and draws a sand line on top), "Who we are" button below. Photos are test images (TODO real photos).
 
+12. **Inner pages to match home (20 Dec 2026, client: "pitia page nyengine zote"):** every section heading on inner pages
+   (trekking, day trips, migration, guides, destination, guide, blog post, safari pages) is now the centred `.sechead`
+   (`.sechead`, `.exp__mix` moved to app.css); "All ..." links moved below the cards. Reviews page uses the home review cards
+   (`.plat` badges + `.rv` cards in a 3-column grid; `.plat`/`.rv` CSS now in app.css). Blog cards `.jc` are white, lift on hover,
+   category tag on cream. Destinations page "View more" buttons khaki (were green) and no arrow.
+
 ## Working on the client's own computer (19 Dec 2026)
 - The client wants to edit the project locally in **VS Code**, inside **XAMPP `htdocs`** (usually `C:\xampp\htdocs`, Windows).
 - No computer was attached to the cloud session (list_computer_folders was empty), so I could not copy files there. I gave the client the steps:

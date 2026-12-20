@@ -531,3 +531,42 @@ p { margin: 0 0 1em; max-width: 62ch; }
   :where(.hdr) .brand__name small { letter-spacing: 0.16em; }
   :where(.hdr) .hdr__search { width: 2.3rem; height: 2.3rem; }
 }
+
+/* Vichwa vya sehemu vya katikati (mtindo wa Fondness) — kurasa zote */
+.sechead { text-align: center; max-width: 820px; margin: 0 auto clamp(2.5rem, 5vw, 3.5rem); }
+.sechead__sub { color: var(--laterite); font-size: clamp(1.1rem, 1.6vw, 1.35rem); margin: 0 0 0.6rem; }
+.sechead h2 { margin: 0 0 1.1rem; }
+.sechead__text { color: var(--ink-2); font-size: 1rem; line-height: 1.65; margin: 0; }
+.exp__mix { text-align: center; max-width: none; margin: 2.25rem 0 0; color: var(--ink-2); }
+.exp__mix .link-arrow:not(:first-child) { margin-left: 0.5rem; }
+.sechead__text { margin-inline: auto; }
+.section--dark .sechead__sub { color: var(--sand); }
+.section--dark .sechead__text { color: rgba(251, 248, 246, 0.78); }
+.section--dark .exp__mix { margin-top: clamp(2.5rem, 4vw, 3.5rem); }
+
+/* Alama za platforms (vibonye) na kadi za maoni — home + reviews */
+.plat { list-style: none; padding: 0; margin: 0 0 clamp(2.5rem, 5vw, 3.5rem); display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+.plat a { display: flex; align-items: center; gap: 0.8rem; padding: 0.75rem 1.2rem 0.75rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; text-decoration: none; transition: transform 0.3s var(--ease), box-shadow 0.3s, border-color 0.3s; }
+.plat a:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -16px rgba(40,38,38,.45); border-color: var(--ochre); }
+.plat strong { font: 700 1.6rem/1 var(--sans); color: var(--laterite); }
+.plat__txt { display: flex; flex-direction: column; gap: 0.15rem; }
+.plat__s { color: var(--laterite); font-size: 0.72rem; letter-spacing: 0.12em; line-height: 1; }
+.plat__n { font-size: 0.78rem; color: var(--ink-2); line-height: 1.2; }
+.rv { margin: 0; width: clamp(290px, 30vw, 420px); flex: none; display: flex; flex-direction: column; gap: 1rem; padding: 1.6rem 1.7rem; background: var(--bone-2); transition: transform 0.4s var(--ease), box-shadow 0.4s, background 0.4s; }
+.rv:hover { transform: translateY(-4px); background: #fff; box-shadow: 0 18px 32px -22px rgba(40,38,38,.5); }
+.rv__s { color: var(--laterite); letter-spacing: 0.15em; font-size: 0.85rem; }
+.rv blockquote { margin: 0; flex: 1; font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.55; color: var(--ink); }
+.rv figcaption { font-size: 0.88rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.rv figcaption small { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 0.15rem; }
+.plat .plat__n { text-transform: none; letter-spacing: 0; font-weight: 500; }
+
+/* Kadi za blog (/blog, makala): nyeupe kama kadi za home, zinainuka mtu akipeleka mshale */
+.jgrid { gap: 1.5rem; }
+.jc { background: #fff; transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease); }
+.jc:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -26px rgba(40,38,38,.55); }
+.jc__body { padding: 1.4rem 1.5rem 1.5rem; }
+.jc__cat { left: 1rem; top: 1rem; background: var(--bone); color: var(--ink); font-weight: 700; padding: 0.5rem 0.65rem; }
+.jc__link:hover .jc__img .photo { transform: scale(1.06); }
+.jc h3 { text-transform: none; font-weight: 600; }
+.jc__ex { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (min-width: 900px) { .jgrid:not(.is-filtered) .jc--feat .jc__body { padding: 2rem 2.5rem 2rem 0; } .jgrid:not(.is-filtered) .jc--feat:hover { transform: none; } }

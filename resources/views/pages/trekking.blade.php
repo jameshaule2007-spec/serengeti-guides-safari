@@ -32,9 +32,9 @@
 
   <section class="section">
     <div class="wrap">
-      <div class="head-row reveal">
-        <div><p class="kicker">{{ t('Choose your route') }}</p><h2>{{ t('Four ways') }} <em>{{ t('to the top.') }}</em></h2></div>
-        <a href="/blog/kilimanjaro-best-time-and-routes" class="link-arrow">{{ t('Read our Kilimanjaro guide') }}</a>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Choose your route') }}</p>
+        <h2>{{ t('Four ways') }} <em>{{ t('to the top.') }}</em></h2>
       </div>
       <div class="tbl" role="region" aria-label="{{ t('Route comparison') }}" tabindex="0">
         <table>
@@ -51,13 +51,15 @@
           </tbody>
         </table>
       </div>
+      <p class="exp__mix reveal"><a href="/blog/kilimanjaro-best-time-and-routes" class="link-arrow">{{ t('Read our Kilimanjaro guide') }}</a></p>
     </div>
   </section>
 
   <section class="section section--sand">
     <div class="wrap">
-      <div class="head-row reveal">
-        <div><p class="kicker">{{ t('Climbs') }}</p><h2>{{ t('Our treks') }} <em>{{ t('and prices.') }}</em></h2></div>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Climbs') }}</p>
+        <h2>{{ t('Our treks') }} <em>{{ t('and prices.') }}</em></h2>
       </div>
       <div class="grid-3">@foreach ($treks as $i => $t)<x-tour-card :tour="$t" :index="$i" />@endforeach</div>
     </div>
@@ -65,7 +67,10 @@
 
   <section class="section">
     <div class="wrap">
-      <p class="kicker reveal">{{ t('Your mountain crew') }}</p>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Your mountain crew') }}</p>
+        <h2>{{ t('The people') }} <em>{{ t('who get you up.') }}</em></h2>
+      </div>
       <ol class="steps">
         @foreach ($crew as $i => $s)<li class="reveal"><span>{{ pad2($i + 1) }}</span><h3>{{ t($s['t']) }}</h3><p>{{ t($s['p']) }}</p></li>@endforeach
       </ol>

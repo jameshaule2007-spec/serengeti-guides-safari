@@ -56,11 +56,12 @@
   @if ($led->isNotEmpty())
     <section class="section">
       <div class="wrap">
-        <div class="head-row reveal">
-          <div><p class="kicker">{{ t('Ride with') }} {{ $first }}</p><h2>{!! fill(t('Safaris {name} <em>often leads.</em>'), ['name' => e($first)]) !!}</h2></div>
-          <a href="/safaris" class="link-arrow">{{ t('All safaris') }}</a>
+        <div class="sechead reveal">
+          <p class="sechead__sub">{{ t('Ride with') }} {{ $first }}</p>
+          <h2>{!! fill(t('Safaris {name} <em>often leads.</em>'), ['name' => e($first)]) !!}</h2>
         </div>
         <div class="grid-3">@foreach ($led as $i => $t)<x-tour-card :tour="$t" :index="$i" />@endforeach</div>
+        <p class="exp__mix reveal"><a href="/safaris" class="link-arrow">{{ t('All safaris') }}</a></p>
       </div>
     </section>
   @endif
@@ -85,9 +86,9 @@
   {{-- ============ OTHER GUIDES ============ --}}
   <section class="section">
     <div class="wrap">
-      <div class="head-row reveal">
-        <div><p class="kicker">{{ t('The rest of the team') }}</p><h2>{{ t('Meet') }} <em>{{ t('the others.') }}</em></h2></div>
-        <a href="/guides" class="link-arrow">{{ t('All guides') }}</a>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('The rest of the team') }}</p>
+        <h2>{{ t('Meet') }} <em>{{ t('the others.') }}</em></h2>
       </div>
       <div class="others">
         @foreach ($others as $o)
@@ -97,6 +98,7 @@
           </a>
         @endforeach
       </div>
+      <p class="exp__mix reveal"><a href="/guides" class="link-arrow">{{ t('All guides') }}</a></p>
     </div>
   </section>
 </x-layout>

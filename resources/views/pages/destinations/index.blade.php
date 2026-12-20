@@ -62,7 +62,7 @@
                 </p>
                 <p class="dc__price">{{ t('From') }} <strong><x-price :usd="$stats[$d['slug']]['from']" /></strong> {{ t('per adult') }}</p>
                 <p class="dc__sub">{{ t($d['size']) }} · {{ t('Private safari with your own guide') }}</p>
-                <span class="dc__cta">{{ t('View more') }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+                <span class="dc__cta">{{ t('View more') }}</span>
               </div>
             </a>
           </article>

@@ -79,7 +79,10 @@
 
   <section class="section section--sand">
     <div class="wrap">
-      <p class="kicker">{{ t('You might also like') }}</p>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('You might also like') }}</p>
+        <h2>{{ t('Other safaris') }} <em>{{ t('to consider.') }}</em></h2>
+      </div>
       <div class="grid-3">@foreach ($related as $i => $t)<x-tour-card :tour="$t" :index="$i" />@endforeach</div>
     </div>
   </section>

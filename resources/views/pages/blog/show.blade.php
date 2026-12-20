@@ -89,22 +89,24 @@
   @if ($related->isNotEmpty())
     <section class="section section--sand">
       <div class="wrap">
-        <div class="head-row reveal">
-          <div><p class="kicker">{{ t('Make it real') }}</p><h2>{!! t('Safaris that go <em>there.</em>') !!}</h2></div>
-          <a href="/safaris" class="link-arrow">{{ t('All safaris') }}</a>
+        <div class="sechead reveal">
+          <p class="sechead__sub">{{ t('Make it real') }}</p>
+          <h2>{!! t('Safaris that go <em>there.</em>') !!}</h2>
         </div>
         <div class="grid-3">@foreach ($related as $i => $t)<x-tour-card :tour="$t" :index="$i" />@endforeach</div>
+        <p class="exp__mix reveal"><a href="/safaris" class="link-arrow">{{ t('All safaris') }}</a></p>
       </div>
     </section>
   @endif
 
   <section class="section">
     <div class="wrap">
-      <div class="head-row reveal">
-        <div><p class="kicker">{{ t('Keep reading') }}</p><h2>{!! t('More from <em>the field.</em>') !!}</h2></div>
-        <a href="/blog" class="link-arrow">{{ t('All stories') }}</a>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Keep reading') }}</p>
+        <h2>{!! t('More from <em>the field.</em>') !!}</h2>
       </div>
       <div class="jgrid">@foreach ($more as $r)<x-post-card :p="$r" />@endforeach</div>
+      <p class="exp__mix reveal"><a href="/blog" class="link-arrow">{{ t('All stories') }}</a></p>
     </div>
   </section>
 

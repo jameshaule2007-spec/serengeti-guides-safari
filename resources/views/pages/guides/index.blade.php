@@ -53,9 +53,10 @@
   {{-- ============ HOW A GUIDE IS MADE ============ --}}
   <section class="section section--dark">
     <div class="wrap">
-      <div class="split reveal">
-        <div><p class="kicker">{{ t('How a guide is made') }}</p><h2>{{ t('Years before') }} <em>{{ t("the driver's seat.") }}</em></h2></div>
-        <p class="lede">{{ t('Anyone can drive a Land Cruiser. Reading a valley, finding the leopard and keeping you safe takes years. This is the path every one of our guides has walked.') }}</p>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('How a guide is made') }}</p>
+        <h2>{{ t('Years before') }} <em>{{ t("the driver's seat.") }}</em></h2>
+        <p class="sechead__text">{{ t('Anyone can drive a Land Cruiser. Reading a valley, finding the leopard and keeping you safe takes years. This is the path every one of our guides has walked.') }}</p>
       </div>
       <ol class="path">
         @foreach ($guidePath as $i => $p)
@@ -85,9 +86,10 @@
   {{-- ============ OFFICE TEAM ============ --}}
   <section class="section section--sand">
     <div class="wrap">
-      <div class="head-row reveal">
-        <div><p class="kicker">{{ t('Behind the scenes') }}</p><h2>{{ t('The team') }} <em>{{ t('in Arusha.') }}</em></h2></div>
-        <p class="lede team__lede">{{ t('The people who answer your emails, book your lodges and keep the cars running.') }}</p>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Behind the scenes') }}</p>
+        <h2>{{ t('The team') }} <em>{{ t('in Arusha.') }}</em></h2>
+        <p class="sechead__text">{{ t('The people who answer your emails, book your lodges and keep the cars running.') }}</p>
       </div>
       <div class="team">
         @foreach ($officeTeam as $m)
@@ -103,9 +105,9 @@
   {{-- ============ REVIEWS ABOUT GUIDES ============ --}}
   <section class="section">
     <div class="wrap">
-      <div class="head-row reveal">
-        <div><p class="kicker">{{ t("In guests' words") }}</p><h2>{{ t('What they say') }} <em>{{ t('about the guide.') }}</em></h2></div>
-        <a href="/reviews" class="link-arrow">{{ t('All reviews') }}</a>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t("In guests' words") }}</p>
+        <h2>{{ t('What they say') }} <em>{{ t('about the guide.') }}</em></h2>
       </div>
       <div class="grev">
         @foreach ($guideReviews as $r)
@@ -120,6 +122,7 @@
           </blockquote>
         @endforeach
       </div>
+      <p class="exp__mix reveal"><a href="/reviews" class="link-arrow">{{ t('All reviews') }}</a></p>
     </div>
   </section>
 

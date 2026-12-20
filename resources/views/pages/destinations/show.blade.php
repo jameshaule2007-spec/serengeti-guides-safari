@@ -35,8 +35,9 @@
   {{-- ============ WANYAMA ============ --}}
   <section class="section section--dark">
     <div class="wrap">
-      <div class="head-row reveal">
-        <div><p class="kicker">{{ t('Wildlife') }}</p><h2>{!! t('What you <em>will see.</em>') !!}</h2></div>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Wildlife') }}</p>
+        <h2>{!! t('What you <em>will see.</em>') !!}</h2>
       </div>
       <ol class="dwild">
         @foreach ($d['wildlife'] as $i => $w)
@@ -64,8 +65,9 @@
   {{-- ============ MALAZI ============ --}}
   <section class="section section--sand">
     <div class="wrap">
-      <div class="head-row reveal">
-        <div><p class="kicker">{{ t('Where to stay') }}</p><h2>{!! t('Choose your <em>comfort.</em>') !!}</h2></div>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Where to stay') }}</p>
+        <h2>{!! t('Choose your <em>comfort.</em>') !!}</h2>
       </div>
       <div class="dstays">
         @foreach ($d['stays'] as $i => $s)
@@ -106,11 +108,12 @@
   @if ($matching->isNotEmpty())
     <section class="section section--sand">
       <div class="wrap">
-        <div class="head-row reveal">
-          <div><p class="kicker">{{ t('Safaris visiting') }} {{ t($d['name']) }}</p><h2>{!! t('Ready-made, <em>easy to change.</em>') !!}</h2></div>
-          <a href="/safaris?park={{ rawurlencode($key) }}" class="link-arrow">{{ fill(t('See {n} safaris'), ['n' => $matching->count()]) }}</a>
+        <div class="sechead reveal">
+          <p class="sechead__sub">{{ t('Safaris visiting') }} {{ t($d['name']) }}</p>
+          <h2>{!! t('Ready-made, <em>easy to change.</em>') !!}</h2>
         </div>
         <div class="grid-3">@foreach ($matching->take(3) as $i => $t)<x-tour-card :tour="$t" :index="$i" />@endforeach</div>
+        <p class="exp__mix reveal"><a href="/safaris?park={{ rawurlencode($key) }}" class="link-arrow">{{ fill(t('See {n} safaris'), ['n' => $matching->count()]) }}</a></p>
       </div>
     </section>
   @endif
@@ -118,9 +121,9 @@
   {{-- ============ DESTINATIONS NYINGINE ============ --}}
   <section class="section">
     <div class="wrap">
-      <div class="head-row reveal">
-        <div><p class="kicker">{{ t('Combine it with') }}</p><h2>{!! t('Other places <em>we love.</em>') !!}</h2></div>
-        <a href="/destinations" class="link-arrow">{{ t('All destinations') }}</a>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Combine it with') }}</p>
+        <h2>{!! t('Other places <em>we love.</em>') !!}</h2>
       </div>
       <div class="dothers">
         @foreach ($others as $i => $o)
@@ -131,6 +134,7 @@
           </a>
         @endforeach
       </div>
+      <p class="exp__mix reveal"><a href="/destinations" class="link-arrow">{{ t('All destinations') }}</a></p>
     </div>
   </section>
 </x-layout>

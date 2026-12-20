@@ -39,7 +39,10 @@
 
   <section class="section section--sand">
     <div class="wrap">
-      <p class="kicker">{{ t('Migration safaris') }}</p>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Migration safaris') }}</p>
+        <h2>{{ t('Follow') }} <em>{{ t('the herds.') }}</em></h2>
+      </div>
       <div class="grid-3">@foreach ($tours as $i => $t)<x-tour-card :tour="$t" :index="$i" />@endforeach</div>
     </div>
   </section>

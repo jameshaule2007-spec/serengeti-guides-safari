@@ -1,13 +1,7 @@
-/* reviews: styles za ukurasa huu tu (ndani ya <main>) */
-:where(main) .plat { list-style: none; padding: 0; margin: 0 0 4rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  :where(main) .plat a { display: grid; gap: 0.25rem; padding: 1.4rem 1.5rem; background: var(--bone-2); text-decoration: none; transition: background 0.3s, color 0.3s; }
-  :where(main) .plat a:hover { background: var(--ink); color: var(--bone); }
-  :where(main) .plat span { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-  :where(main) .plat strong { font: 700 2.6rem/1 var(--sans); color: var(--laterite); }
-  :where(main) .plat small { color: var(--ochre); font-size: 0.85rem; }
-  :where(main) .list { display: grid; gap: 4rem; max-width: 900px; }
-  :where(main) blockquote { margin: 0; border-top: 1px solid var(--line); padding-top: 2rem; }
-  :where(main) blockquote p { font: 400 clamp(1.5rem, 3vw, 2.2rem)/1.3 var(--serif); max-width: none; }
-  :where(main) footer { font-weight: 600; }
-  :where(main) footer span { font-weight: 400; color: var(--muted); }
-  :where(main) .rguide { display: block; margin-top: 0.6rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--laterite); }
+/* reviews: kadi za maoni (mtindo sawa na home; .plat na .rv ziko app.css) */
+  :where(main) .rvgrid { display: grid; gap: 1.25rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :where(main) .rvgrid .rv { width: auto; }
+  :where(main) .rguide { display: block; margin-top: 0.7rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--laterite); text-decoration: none; }
+  :where(main) .rguide:hover { text-decoration: underline; }
+  @media (max-width: 1000px) { :where(main) .rvgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { :where(main) .rvgrid { grid-template-columns: 1fr; } }
