@@ -289,8 +289,26 @@
         <h2>{{ t('Notes from the field.') }}</h2>
         <p class="sechead__text">{{ t('Our guides write about what they see out there: the best months to travel, what to pack, and stories from the parks.') }}</p>
       </div>
-      <div class="jgrid">
-        @foreach ($posts as $p)<x-post-card :p="$p" />@endforeach
+      {{-- Kadi za blog za home (ukubwa sawa); ukurasa wa /blog unatumia x-post-card --}}
+      <div class="bgrid">
+        @foreach ($posts as $p)
+          @php($author = \App\Support\Content::guide($p['author']))
+          <a href="/blog/{{ $p['slug'] }}" class="bcard reveal">
+            <span class="bcard__img">
+              <x-photo :alt="t($p['image'])" :tone="$p['tone']" ratio="4/3" />
+              <span class="bcard__cat">{{ t($p['category']) }}</span>
+            </span>
+            <span class="bcard__body">
+              <span class="bcard__meta"><time datetime="{{ $p['date'] }}">{{ \App\Support\Lang::date($p['date'], 'd MMM y') }}</time> · {{ fill(t('{n} min read'), ['n' => $p['minutes']]) }}</span>
+              <span class="bcard__t">{{ t($p['title']) }}</span>
+              <span class="bcard__ex">{{ t($p['excerpt']) }}</span>
+              <span class="bcard__foot">
+                @if ($author)<span class="bcard__by">{{ fill(t('By {name}'), ['name' => $author['name']]) }}</span>@endif
+                <span class="bcard__more">{{ t('Read more') }}</span>
+              </span>
+            </span>
+          </a>
+        @endforeach
       </div>
       <p class="exp__mix reveal"><a href="/blog" class="link-arrow">{{ t('All stories') }}</a></p>
     </div>
