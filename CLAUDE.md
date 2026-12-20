@@ -54,6 +54,7 @@ tests/Feature/ExampleTest.php  every page in EN/FR/IT, every blog post, /journal
 
 ## Design decisions the client has approved (do not change without being asked)
 - **Font: Plus Jakarta Sans** (latest choice, on Astro and Laravel; earlier Montserrat). Headings are UPPERCASE, weight 400, and `em` inside h1/h2 is **bold laterite** (not italic). History: Fraunces, then Instrument Serif, then Yeseva One + Nunito, then Montserrat, then Plus Jakarta Sans (current).
+- Width (20 Dec 2026, client: "usiibane sana website"): `--wrap` is 1480px (was 1240px), header 1640px, home About us block 1680px.
 - Colours (Dec 2026, taken from brunoafricansafari.com at the client's request): bone `#fbf8f6` (cream), bone-2 `#f6ebe4`, ink `#282626`, ink-2 `#424242` (dark sections), laterite `#ae633f` (terracotta heading accents), ochre `#a59e82` (khaki: buttons, card CTAs), acacia `#695e49` (footer), sand `#e8d6c1` (accents on footer/dark). Buttons are khaki with dark text, hover olive-brown. Old palette: bone `#f3ede2`, ink `#1f1b16`, laterite `#b4502a`, ochre `#d9a441`, acacia `#4f5a32`.
 - **No → arrows** on buttons or lists (the client removed them).
 - **No decorative line** before kicker labels (removed).

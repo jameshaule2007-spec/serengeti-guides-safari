@@ -26,7 +26,7 @@
   --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Vipimo */
-  --wrap: 1240px;
+  --wrap: 1480px;         /* pana zaidi (ombi la mteja: kusiwe na nafasi kubwa pembeni) */
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --radius: 2px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -359,7 +359,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
   :where(.hdr) .mnav__btn { margin-top: 2rem; width: 100%; justify-content: center; }
 
   /* header pana kuliko .wrap ili menu itoshe */
-  :where(.hdr) .hdr__in { max-width: 1500px; }
+  :where(.hdr) .hdr__in { max-width: 1640px; }
   /* Simu na tablet: safu moja (logo, lugha, search, burger) */
   @media (max-width: 1200px) {
     :where(.hdr) .hdr__in { grid-template-columns: 1fr auto auto auto; grid-template-areas: "brand top search burger"; column-gap: 0.4rem; height: 5rem; padding-block: 0; }

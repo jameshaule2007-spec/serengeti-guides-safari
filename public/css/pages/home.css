@@ -125,7 +125,7 @@
   :where(main) .plat a:hover .plat__c { color: rgba(251,248,246,.7); }
 
 /* About us (mpangilio wa fondnessvacations.com): picha, kisanduku kinachoifunika kidogo, picha zinazopanda + orodha */
-  :where(main) .about3 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: center; margin-bottom: clamp(3rem, 6vw, 5rem); }
+  :where(main) .about3 { max-width: 1680px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.15fr) minmax(0, 0.9fr); align-items: center; margin-bottom: clamp(3rem, 6vw, 5rem); }
   :where(main) .about3__ph { grid-column: 1; grid-row: 1; margin: 0; }
   :where(main) .about3__ph .photo__label { display: none; }
   :where(main) .about3__box { grid-column: 2; grid-row: 1; position: relative; z-index: 1; margin-left: -6rem; background: var(--bone-2); padding: clamp(2rem, 3.5vw, 3rem) clamp(1.5rem, 2.5vw, 2rem); }
@@ -135,10 +135,10 @@
   :where(main) .about3__lead::first-letter { float: left; font: 400 3.6rem/0.85 var(--serif); color: var(--laterite); margin: 0.3rem 0.6rem 0 0; }
   :where(main) .about3__btn { display: inline-block; margin-top: 1rem; background: var(--ochre); color: var(--ink); font: 700 0.78rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; padding: 0.95rem 1.3rem; border-radius: var(--radius); transition: background 0.2s, color 0.2s; }
   :where(main) .about3__btn:hover { background: var(--ochre-dark); color: var(--bone); }
-  :where(main) .about3__side { grid-column: 3; grid-row: 1; padding-left: clamp(1.5rem, 2.5vw, 2rem); }
+  :where(main) .about3__side { grid-column: 3; grid-row: 1; padding-left: clamp(1.5rem, 3vw, 3rem); }
 
   /* Picha zinapanda polepole bila kusimama (track ina picha mara mbili; inasogea nusu yake kisha inaanza upya bila kuonekana) */
-  :where(main) .reel { position: relative; height: clamp(260px, 26vw, 340px); overflow: hidden; }
+  :where(main) .reel { position: relative; height: clamp(260px, 22vw, 380px); overflow: hidden; }
   :where(main) .reel::before, :where(main) .reel::after { content: ''; position: absolute; left: 0; right: 0; height: 2.5rem; z-index: 1; pointer-events: none; }
   :where(main) .reel::before { top: 0; background: linear-gradient(var(--bone), transparent); }
   :where(main) .reel::after { bottom: 0; background: linear-gradient(transparent, var(--bone)); }
