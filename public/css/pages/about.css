@@ -1,0 +1,5 @@
+/* about: styles za ukurasa huu tu (ndani ya <main>) */
+:where(main) .story ul { padding-left: 1.1rem; display: grid; gap: 0.6rem; color: var(--ink-2); }
+  :where(main) .story h3 { margin-top: 2.5rem; }
+  :where(main) .lic { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
+  :where(main) .split { align-items: start; }

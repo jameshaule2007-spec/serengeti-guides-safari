@@ -1,0 +1,43 @@
+/* destination: styles za ukurasa huu tu (ndani ya <main>) */
+:where(main) .dfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.2rem 2rem; margin: 2.5rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 860px; }
+  :where(main) .dfacts dt { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  :where(main) .dfacts dd { margin: 0.3rem 0 0; font-size: 1.05rem; font-weight: 600; }
+  :where(main) .dknown { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  :where(main) .dknown li { font-size: 0.78rem; font-weight: 600; padding: 0.45rem 0.85rem; background: var(--bone-2); border-radius: 999px; }
+  @media (min-width: 900px) { :where(main) .dintro { grid-template-columns: 5fr 6fr; align-items: center; } }
+  :where(main) .dintro p:not(.kicker):not(.lede) { color: var(--ink-2); }
+  :where(main) .dbtns { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+
+  :where(main) .dwild { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 2.5rem 2rem; }
+  :where(main) .dwild span { font-size: 0.8rem; color: var(--ochre); font-weight: 600; letter-spacing: 0.1em; }
+  :where(main) .dwild h3 { margin: 0.8rem 0 0.6rem; font-size: 1.3rem; }
+  :where(main) .dwild p { margin: 0; font-size: 0.98rem; }
+
+  @media (min-width: 900px) { :where(main) .split:has(.dseasons) { grid-template-columns: 2fr 3fr; } }
+  :where(main) .dseasons { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ink); }
+  :where(main) .dseasons li { display: grid; gap: 0.3rem 2rem; padding: 1.3rem 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 640px) { :where(main) .dseasons li { grid-template-columns: 13rem 1fr; } }
+  :where(main) .dseasons strong { font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  :where(main) .dseasons span { color: var(--ink-2); }
+
+  :where(main) .dstays { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 2rem; }
+  :where(main) .dstay { text-decoration: none; display: block; }
+  :where(main) .dstay h3 { margin: 1.1rem 0 0.5rem; font-size: 1.2rem; }
+  :where(main) a.dstay:hover h3 { color: var(--laterite); }
+  :where(main) .dstay p { margin: 0; color: var(--ink-2); font-size: 0.98rem; }
+
+  :where(main) .dtip { margin: 0; padding: clamp(1.8rem, 4vw, 2.8rem); background: var(--ink); color: var(--bone); align-self: start; }
+  :where(main) .dtip .kicker { color: var(--ochre); margin: 0 0 1rem; }
+  :where(main) .dtip__q { font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.45; margin: 0 0 1.8rem; color: var(--bone); }
+  :where(main) .dtip__by { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--bone); }
+  :where(main) .dtip__by .photo { width: 56px; border-radius: 50%; overflow: hidden; flex: none; }
+  :where(main) .dtip__by .photo__label { display: none; }
+  :where(main) .dtip__by span { font-size: 0.82rem; color: rgba(251, 248, 246, 0.7); }
+  :where(main) .dtip__by strong { display: block; color: var(--bone); font-size: 0.95rem; }
+  :where(main) .dtip__by:hover strong { color: var(--ochre); }
+
+  :where(main) .dothers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1.5rem; }
+  :where(main) .dother { text-decoration: none; }
+  :where(main) .dother h3 { margin: 1rem 0 0.3rem; font-size: 1.1rem; }
+  :where(main) .dother:hover h3 { color: var(--laterite); }
+  :where(main) .dother p { margin: 0; font-size: 0.85rem; color: var(--muted); }

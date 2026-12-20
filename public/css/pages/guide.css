@@ -1,0 +1,46 @@
+/* guide: styles za ukurasa huu tu (ndani ya <main>) */
+:where(main) .gh { padding-top: clamp(7rem, 12vw, 9rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+  :where(main) .gh__grid { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 900px) { :where(main) .gh__grid { grid-template-columns: 5fr 6fr; gap: 5rem; } }
+  :where(main) .gh__media { position: relative; }
+  :where(main) .gh__since { position: absolute; top: 0; left: 0; z-index: 2; background: var(--ink); color: var(--bone); padding: 0.8rem 1rem; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; line-height: 1.1; }
+  :where(main) .gh__since strong { display: block; font-size: 1.9rem; letter-spacing: 0; }
+  :where(main) .back { display: block; width: max-content; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--muted); margin-bottom: 1.5rem; }
+  :where(main) .back:hover { color: var(--laterite); }
+  :where(main) .gh__q { font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.45; color: var(--ink-2); }
+  :where(main) .gh__facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem 2rem; margin: 2rem 0 1.5rem; padding: 1.5rem 0 0; border-top: 1px solid var(--line); }
+  :where(main) .gh__facts dt { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  :where(main) .gh__facts dd { margin: 0.25rem 0 0; font-size: 1rem; font-weight: 500; }
+  :where(main) .gh__tags { list-style: none; padding: 0; margin: 0 0 2rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  :where(main) .gh__tags li { font-size: 0.78rem; font-weight: 600; padding: 0.4rem 0.8rem; background: var(--bone-2); border-radius: 999px; }
+  :where(main) .gh__btns { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+  :where(main) .story { display: grid; gap: 3rem; }
+  @media (min-width: 900px) { :where(main) .story { grid-template-columns: 7fr 4fr; gap: 6rem; } }
+  :where(main) .story__p { font-size: 1.08rem; color: var(--ink-2); }
+  :where(main) .story__side { background: #fff; padding: 2rem; align-self: start; }
+  :where(main) .story__side h3 { margin-bottom: 1rem; }
+  :where(main) .story__side ul { list-style: none; padding: 0; margin: 0 0 2rem; }
+  :where(main) .story__side ul:last-child { margin-bottom: 0; }
+  :where(main) .certs li { position: relative; padding-left: 1.2rem; margin-bottom: 0.7rem; font-size: 0.95rem; }
+  :where(main) .certs li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 0.5rem; height: 0.5rem; background: var(--laterite); }
+  :where(main) .parks { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  :where(main) .parks li { font-size: 0.8rem; font-weight: 600; padding: 0.4rem 0.8rem; border: 1px solid var(--ink-2); border-radius: 999px; }
+
+  :where(main) .sight { max-width: 52rem; }
+  :where(main) .sight h2 { color: var(--bone); }
+  :where(main) .sight .lede { color: rgba(251, 248, 246, 0.82); }
+
+  :where(main) .said { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  :where(main) .said blockquote { margin: 0; background: #fff; padding: 2rem; }
+  :where(main) .said p { font-size: 1.1rem; line-height: 1.55; }
+  :where(main) .said footer { font-weight: 600; font-size: 0.92rem; }
+  :where(main) .said footer span { display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+
+  :where(main) .others { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  :where(main) .oc { display: grid; grid-template-columns: 110px 1fr; gap: 1.2rem; align-items: center; background: #fff; text-decoration: none; color: inherit; transition: background 0.2s; }
+  :where(main) .oc:hover { background: var(--bone-2); }
+  :where(main) .oc div { padding-right: 1rem; }
+  :where(main) .oc p { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--laterite); margin: 0 0 0.3rem; }
+  :where(main) .oc h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+  :where(main) .oc span { font-size: 0.82rem; color: var(--muted); }

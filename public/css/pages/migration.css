@@ -1,0 +1,16 @@
+/* migration: styles za ukurasa huu tu (ndani ya <main>) */
+:where(main) .mig__grid { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 900px) { :where(main) .mig__grid { grid-template-columns: 1fr 1fr; } }
+  :where(main) .map { background: #ede5dd; padding: 1rem; }
+  :where(main) .map svg { width: 100%; height: auto; }
+  :where(main) .park { fill: #d9c391; stroke: var(--ink-2); stroke-width: 0.3; stroke-dasharray: 1 0.8; }
+  :where(main) .river { fill: none; stroke: #6f8a96; stroke-width: 0.6; }
+  :where(main) .lbl { font: italic 2.6px var(--serif); fill: var(--ink-2); }
+  :where(main) .route { fill: none; stroke: var(--laterite); stroke-width: 0.4; stroke-dasharray: 1.4 1; opacity: 0.7; }
+  :where(main) .pt { fill: var(--laterite); }
+  :where(main) .herd { fill: var(--laterite); fill-opacity: 0.25; stroke: var(--laterite); stroke-width: 0.5; transition: cx 0.9s var(--ease), cy 0.9s var(--ease); }
+  :where(main) .tabs { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--line); margin-bottom: 2.5rem; }
+  :where(main) .tabs button { font: 400 1.05rem/1 var(--serif); padding: 0.9rem 0; background: none; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; color: var(--ink); }
+  :where(main) .tabs button[aria-selected='true'] { background: var(--ink); color: var(--bone); }
+  :where(main) .panel h2 { font-size: clamp(2rem, 4vw, 3rem); }
+  :where(main) .panel { min-height: 12rem; }

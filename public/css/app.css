@@ -1,0 +1,478 @@
+/* Serengeti Guides Safari — design system (kutoka global.css ya Astro) na styles za components */
+
+/* =========================================================
+   Serengeti Guides Safari — design system
+   Rangi za ardhi ya Serengeti, typography ya kimagazeti.
+   ========================================================= */
+
+:root {
+  /* Rangi */
+  /* Palette ya mtindo wa brunoafricansafari.com: krimu, khaki, terracotta, kahawia */
+  --bone: #fbf8f6;        /* background kuu: krimu */
+  --bone-2: #f6ebe4;      /* krimu ya waridi */
+  --ink: #282626;         /* maandishi */
+  --ink-2: #424242;       /* mkaa: sehemu za giza */
+  --muted: #757068;
+  --laterite: #ae633f;    /* terracotta: vichwa vya habari, em */
+  --laterite-dark: #8c4e31;
+  --ochre: #a59e82;       /* khaki: vitufe */
+  --ochre-dark: #8a8366;
+  --acacia: #695e49;      /* kahawia ya mzeituni: footer */
+  --sand: #e8d6c1;        /* mchanga mwepesi: accents juu ya giza */
+  --line: rgba(40, 38, 38, 0.14);
+
+  /* Fonts */
+  --serif: 'Plus Jakarta Sans', system-ui, sans-serif; /* vichwa (font ya mteja, kama Freeca Pay) */
+  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Vipimo */
+  --wrap: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius: 2px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bone);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+::selection { background: var(--ochre); color: var(--ink); }
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin: 0 0 0.5em;
+}
+h1 { font-size: clamp(2.1rem, 5vw, 4.2rem); }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.7rem); }
+h3 { font-size: clamp(1.02rem, 1.4vw, 1.2rem); line-height: 1.3; font-weight: 600; }
+em { font-style: italic; }
+h1 em, h2 em, h3 em, .guide__q, .g__q, .hero__now strong, .lbl { font-style: normal !important; }
+h1 em, h2 em { color: var(--laterite); font-weight: 700; }
+p { margin: 0 0 1em; max-width: 62ch; }
+
+.kicker {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  margin-bottom: 1.25rem;
+}
+.lede { font-size: clamp(1.15rem, 1.6vw, 1.35rem); color: var(--ink-2); line-height: 1.5; }
+
+/* ---------- Layout ---------- */
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: clamp(4rem, 10vw, 8rem); }
+.section--dark { background: var(--ink-2); color: var(--bone); }
+.section--dark h1 em, .section--dark h2 em, .ftr h2 em { color: var(--sand); }
+.section--dark .kicker { color: var(--ochre); }
+.section--dark .lede, .section--dark p { color: rgba(251, 248, 246, 0.78); }
+.section--sand { background: var(--bone-2); }
+.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+.split { display: grid; gap: clamp(2rem, 5vw, 5rem); grid-template-columns: 1fr; }
+@media (min-width: 900px) {
+  .split { grid-template-columns: 5fr 7fr; align-items: end; }
+  .split--rev { grid-template-columns: 7fr 5fr; }
+}
+
+/* ---------- Buttons ----------
+   Mtindo wa "kidonge ndani ya track": track ya nje (rangi hafifu) + kidonge cha rangi (.bl)
+   + duara jeupe la mshale (.ar) upande wa kulia. Mteja aliomba BILA animation:
+   hakuna transition wala transform; hover inabadilisha rangi tu. */
+.btn {
+  --trk: color-mix(in srgb, var(--ink) 8%, transparent);
+  --pill: var(--ochre); --pill-h: var(--ochre-dark); --pill-t: var(--ink);
+  --circle: #fff; --arw: 3.25rem;
+  position: relative;
+  display: inline-flex; align-items: stretch;
+  padding: 5px;
+  font: 600 1rem/1 var(--sans);
+  letter-spacing: 0; text-transform: none;
+  text-decoration: none; max-width: 100%;
+  border: 0; border-radius: 999px;
+  background: var(--trk); color: var(--ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 5%, transparent);
+  cursor: pointer;
+}
+.btn.has-ar { padding-right: calc(5px + var(--arw)); }
+.btn .bl {
+  flex: 1 1 auto;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6em;
+  padding: 0.9rem 1.6rem;
+  text-align: center; text-wrap: balance; line-height: 1.2;
+  border-radius: 999px;
+  background: var(--pill); color: var(--pill-t);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 8px 16px -8px rgba(40,38,38,.55);
+}
+.btn .ar {
+  position: absolute; right: 5px; top: 5px; bottom: 5px; width: var(--arw);
+  display: grid; place-items: center; color: var(--ink);
+}
+.btn .ar::before {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 2.15rem; height: 2.15rem; margin: -1.075rem 0 0 -1.075rem;
+  border-radius: 50%; background: var(--circle);
+  box-shadow: 0 1px 3px rgba(40,38,38,.18), inset 0 0 0 1px rgba(40,38,38,.05);
+}
+.btn .ar svg { position: relative; width: 1rem; height: 1rem; }
+.btn:hover .bl { background: var(--pill-h); }
+.btn:focus-visible { outline: 2px solid var(--laterite); outline-offset: 3px; }
+
+/* nyeupe: kwa kawaida iko juu ya sehemu nyeusi */
+.btn--light { --trk: rgba(255,255,255,.22); --pill: #fff; --pill-h: var(--bone); --pill-t: var(--ink); color: #fff; }
+.btn--light .bl { box-shadow: inset 0 1px 0 #fff, 0 8px 16px -8px rgba(40,38,38,.4); }
+/* ya pili (ghost): kidonge cheupe chenye mstari, inafuata rangi ya sehemu iliyopo */
+.btn--ghost { --trk: color-mix(in srgb, currentColor 10%, transparent); --pill: transparent; --pill-h: color-mix(in srgb, currentColor 10%, transparent); --pill-t: currentColor; color: inherit; }
+.btn--ghost .bl { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent); }
+
+.link-arrow {
+  font-weight: 600; font-size: 0.9rem; letter-spacing: 0.04em;
+  text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px;
+}
+.link-arrow:hover { color: var(--laterite); }
+
+/* ---------- Grids ---------- */
+.grid-3 { display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+
+/* ---------- Page header (kurasa za ndani) ---------- */
+.page-head { padding-block: clamp(8rem, 16vw, 12rem) clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--line); }
+.page-head h1 { max-width: 18ch; }
+.page-head--center { text-align: center; }
+.page-head--center h1, .page-head--center .lede { margin-inline: auto; }
+.page-head--center .lede { max-width: 46rem; }
+/* vitu vya ziada ndani ya kichwa (facts, tags, takwimu) navyo katikati */
+.page-head--center .dknown { justify-content: center; }
+.page-head--center .gstats span { margin-inline: auto; }
+
+/* ---------- Reveal on scroll ---------- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Forms ---------- */
+.field { display: grid; gap: 0.4rem; }
+.field label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.field input, .field select, .field textarea {
+  font: inherit; color: var(--ink);
+  padding: 0.85rem 0; background: transparent;
+  border: 0; border-bottom: 1px solid var(--ink-2); border-radius: 0;
+}
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom-color: var(--laterite); box-shadow: 0 1px 0 var(--laterite); }
+.field textarea { min-height: 7rem; resize: vertical; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--laterite); outline-offset: 3px; }
+
+/* ---------- Kichwa cha section chenye link upande wa kulia ---------- */
+.head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.head-row h2 { margin: 0; max-width: 16ch; }
+
+/* kitu chenye hidden kisionekane hata kama CSS yake inaweka display */
+[hidden] { display: none !important; }
+
+/* ---------- Blog: kadi ya makala (PostCard) hutumika home, /blog/ na kila makala ---------- */
+.jgrid { display: grid; gap: 3rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.jc[hidden] { display: none; }
+.jc__link { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }
+.jc__img { position: relative; overflow: hidden; }
+.jc__img .photo { transition: transform 0.8s var(--ease); }
+.jc__link:hover .jc__img .photo { transform: scale(1.03); }
+.jc__cat { position: absolute; left: 0; top: 0; z-index: 2; background: var(--ink); color: var(--bone); padding: 0.55rem 0.9rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.jc__body { padding-top: 1.2rem; display: flex; flex-direction: column; flex: 1; }
+.jc__meta { display: flex; gap: 0.6rem; margin: 0 0 0.7rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.jc__meta span::before { content: '·'; margin-right: 0.6rem; }
+.jc h3 { margin: 0 0 0.7rem; font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.3; transition: color 0.2s; }
+.jc h2 { margin: 0 0 1rem; font-size: clamp(1.6rem, 3vw, 2.5rem); transition: color 0.2s; }
+.jc__link:hover h3, .jc__link:hover h2 { color: var(--laterite); }
+.jc__ex { color: var(--ink-2); font-size: 0.98rem; margin: 0 0 1rem; }
+.jc__by { margin: auto 0 0; padding-top: 0.9rem; border-top: 1px solid var(--line); font-size: 0.85rem; font-weight: 600; }
+.jc__by span { display: block; font-weight: 400; font-size: 0.78rem; color: var(--muted); }
+.jc--feat .btn { align-self: flex-start; margin-top: 1.5rem; }
+@media (min-width: 900px) {
+  .jgrid:not(.is-filtered) .jc--feat { grid-column: 1 / -1; }
+  .jgrid:not(.is-filtered) .jc--feat .jc__link { display: grid; grid-template-columns: 7fr 5fr; gap: 3rem; align-items: center; }
+  .jgrid:not(.is-filtered) .jc--feat .jc__body { padding-top: 0; }
+  .jgrid:not(.is-filtered) .jc--feat .jc__by { margin-top: 0.5rem; }
+}
+.jgrid.is-filtered .jc--feat h2 { font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.3; margin-bottom: 0.7rem; }
+.jgrid.is-filtered .jc--feat .btn { display: none; }
+
+
+/* ===================== Header (mega menu, lugha, menu ya simu) ===================== */
+
+  .hdr { position: fixed; inset: 0 0 auto; z-index: 50; color: var(--ink); transition: background 0.4s var(--ease), color 0.4s var(--ease), box-shadow 0.4s; }
+  .hdr--overlay { color: var(--bone); }
+  .hdr.is-scrolled, .hdr.is-open, .hdr.is-mega { background: var(--bone); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+  :where(.hdr) .hdr__in { display: flex; align-items: center; gap: 1rem; height: 5rem; }
+
+  :where(.hdr) .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; margin-right: auto; }
+  :where(.hdr) .brand__mark { width: 2.4rem; color: var(--ochre); }
+  :where(.hdr) .brand__name { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1; white-space: nowrap; }
+  :where(.hdr) .brand__name small { display: block; font: 600 0.6rem/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; margin-top: 0.35rem; opacity: 0.7; }
+
+  /* ---------- Pills ---------- */
+  :where(.hdr) .nav__list { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+  :where(.hdr) .pill {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    white-space: nowrap; font: 600 0.9rem/1 var(--sans); text-transform: none; letter-spacing: 0; color: inherit; text-decoration: none;
+    padding: 0.7rem 0.7rem; border-radius: 999px; border: 0; background: transparent; cursor: pointer;
+    transition: background 0.25s var(--ease), color 0.25s var(--ease);
+  }
+  :where(.hdr) .pill:hover { background: rgba(40, 38, 38, 0.07); }
+  .hdr--overlay:not(.is-scrolled):not(.is-mega):not(.is-open) .pill:hover { background: rgba(251, 248, 246, 0.14); }
+  :where(.hdr) .pill.is-current { box-shadow: inset 0 0 0 1px currentColor; }
+  :where(.hdr) .nav__item.is-open .pill, :where(.hdr) .pill[aria-expanded='true'] { background: var(--ink); color: var(--bone); box-shadow: none; }
+  :where(.hdr) .pill__chev { width: 0.75rem; min-width: 0.75rem; flex: none; height: 0.75rem; transition: transform 0.3s var(--ease); }
+  :where(.hdr) .pill[aria-expanded='true'] .pill__chev { transform: rotate(180deg); }
+
+  .hdr--overlay:not(.is-scrolled):not(.is-open):not(.is-mega) .hdr__cta { --trk: rgba(255,255,255,.22); }
+  :where(.hdr) .hdr__cta { padding: 4px; }
+  :where(.hdr) .hdr__cta .bl { padding: 0.75rem 1.2rem; white-space: nowrap; line-height: 1; }
+
+  /* ---------- Lugha (menu yenye bendera) ---------- */
+  :where(.hdr) .lang { position: relative; }
+  :where(.hdr) .lang__btn { display: inline-flex; align-items: center; gap: 0.45rem; font: 700 0.75rem/1 var(--sans); letter-spacing: 0.06em; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 999px; padding: 0.35rem 0.55rem 0.35rem 0.35rem; cursor: pointer; transition: background 0.2s; }
+  :where(.hdr) .lang__btn:hover, :where(.hdr) .lang__btn[aria-expanded='true'] { background: rgba(40, 38, 38, 0.07); }
+  .hdr--overlay:not(.is-scrolled):not(.is-mega):not(.is-open) .lang__btn:hover { background: rgba(251, 248, 246, 0.14); }
+  :where(.hdr) .lang__chev { width: 0.75rem; min-width: 0.75rem; flex: none; height: 0.75rem; transition: transform 0.3s var(--ease); }
+  :where(.hdr) .lang__btn[aria-expanded='true'] .lang__chev { transform: rotate(180deg); }
+  :where(.hdr) .lang__menu { position: absolute; right: 0; top: calc(100% + 0.6rem); z-index: 60; min-width: 13rem; margin: 0; padding: 0.4rem; list-style: none; background: #fff; color: var(--ink); border-radius: 14px; box-shadow: 0 12px 32px rgba(40, 38, 38, 0.18), 0 0 0 1px rgba(40, 38, 38, 0.06); }
+  :where(.hdr) .lang__menu a { display: flex; align-items: center; gap: 0.8rem; padding: 0.7rem 0.8rem; border: 2px solid transparent; border-radius: 10px; font: 500 0.95rem/1 var(--sans); color: var(--ink); text-decoration: none; transition: background 0.2s; }
+  :where(.hdr) .lang__menu a:hover { background: var(--bone); }
+  :where(.hdr) .lang__menu a[aria-current] { border-color: var(--ink); font-weight: 700; }
+  :where(.hdr) .lang, :where(.hdr) .burger { flex: none; }
+  /* simu ndogo: bendera + kishale tu, ili burger ipate nafasi */
+  @media (max-width: 480px) {
+    :where(.hdr) .hdr__in { gap: 0.6rem; }
+    :where(.hdr) .lang__code { display: none; }
+  }
+  @media (max-width: 380px) {
+    :where(.hdr) .brand__name { font-size: 0.9rem; }
+    :where(.hdr) .brand__mark { width: 2rem; }
+  }
+
+  /* ---------- Mega panel ---------- */
+  :where(.hdr) .mega {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--bone); color: var(--ink);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 30px 60px -30px rgba(40, 38, 38, 0.45);
+    opacity: 0; transform: translateY(-8px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  :where(.hdr) .mega::before { /* mstari wa rangi juu ya paneli, kama kwenye mfano */
+    content: ''; position: absolute; left: 0; top: -1px; height: 3px; width: 100%;
+    background: linear-gradient(90deg, var(--laterite), var(--ochre));
+  }
+  :where(.hdr) .nav__item.is-open .mega { opacity: 1; transform: none; }
+  :where(.hdr) .mega__in { display: grid; grid-template-columns: 280px 1fr; gap: 3rem; padding-block: 2.5rem 3rem; }
+  :where(.hdr) .mega__media { position: relative; }
+  :where(.hdr) .mega__media .photo { height: 100%; }
+  :where(.hdr) .mega__media .photo__label { display: none; }
+  :where(.hdr) .mega__cap { position: absolute; inset: auto 0 0 0; padding: 1.25rem; color: var(--bone); background: linear-gradient(0deg, rgba(40, 38, 38, 0.85), transparent); }
+  :where(.hdr) .mega__cap p { font: 400 1.1rem/1.3 var(--serif); margin-bottom: 0.75rem; }
+  :where(.hdr) .mega__cta { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--ochre); padding-bottom: 2px; }
+  :where(.hdr) .mega__cta:hover { color: var(--ochre); }
+
+  :where(.hdr) .mega__cols { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 2rem; }
+  :where(.hdr) .mega__h {
+    font-size: 0.72rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+    padding-bottom: 0.9rem; margin-bottom: 0.6rem; border-bottom: 1px solid var(--line); color: var(--ink);
+  }
+  :where(.hdr) .mega__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
+  :where(.hdr) .mega__link {
+    display: block; text-decoration: none; padding: 0.6rem 0.8rem; margin-inline: -0.8rem;
+    border-radius: 999px; transition: background 0.2s var(--ease), color 0.2s;
+  }
+  :where(.hdr) .mega__link span { display: block; font-size: 1rem; color: var(--ink-2); }
+  :where(.hdr) .mega__link small { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+  :where(.hdr) .mega__link:hover, :where(.hdr) .mega__link:focus-visible { background: var(--bone-2); }
+  :where(.hdr) .mega__link:hover span { color: var(--laterite); }
+  :where(.hdr) .mega__link small + * { margin: 0; }
+
+  :where(.hdr) .scrim { position: fixed; inset: 5rem 0 0; background: rgba(40, 38, 38, 0.35); z-index: -1; }
+
+  /* ---------- Burger + simu ---------- */
+  :where(.hdr) .burger { display: none; background: none; border: 0; width: 2.5rem; height: 2.5rem; padding: 0; color: inherit; cursor: pointer; }
+  :where(.hdr) .burger i { display: block; height: 1.5px; background: currentColor; margin: 7px 6px; transition: transform 0.3s var(--ease); }
+  :where(.hdr) .burger[aria-expanded='true'] i:first-of-type { transform: translateY(4px) rotate(45deg); }
+  :where(.hdr) .burger[aria-expanded='true'] i:last-of-type { transform: translateY(-4.5px) rotate(-45deg); }
+
+  :where(.hdr) .mnav { position: fixed; inset: 5rem 0 0; background: var(--bone); padding: 1rem var(--gutter) 2rem; overflow: auto; z-index: 3; }
+  :where(.hdr) .mnav > ul { list-style: none; margin: 0; padding: 0; }
+  :where(.hdr) .mnav > ul > li { border-bottom: 1px solid var(--line); }
+  :where(.hdr) .mnav__top, :where(.hdr) .mnav summary { display: block; font: 700 1.3rem/1.2 var(--serif); text-transform: none; text-decoration: none; padding: 0.9rem 0; cursor: pointer; list-style: none; }
+  :where(.hdr) .mnav summary::-webkit-details-marker { display: none; }
+  :where(.hdr) .mnav summary { display: flex; justify-content: space-between; align-items: center; }
+  :where(.hdr) .mnav summary::after { content: '+'; font-family: var(--sans); font-size: 1.5rem; color: var(--laterite); }
+  :where(.hdr) .mnav details[open] summary::after { content: '–'; }
+  :where(.hdr) .mnav__group { margin-bottom: 1.25rem; }
+  :where(.hdr) .mnav__group .mega__h { margin-bottom: 0.4rem; padding-bottom: 0.5rem; }
+  :where(.hdr) .mnav__group ul { list-style: none; margin: 0; padding: 0; }
+  :where(.hdr) .mnav__group a { display: block; padding: 0.5rem 0; text-decoration: none; color: var(--ink-2); }
+  :where(.hdr) .mnav__all { display: inline-block; margin: 0 0 1.25rem; font-weight: 700; color: var(--laterite); }
+  :where(.hdr) .mnav__btn { margin-top: 2rem; width: 100%; justify-content: center; }
+
+  /* header pana kuliko .wrap ili menyu (pamoja na Day trips) itoshe */
+  :where(.hdr) .hdr__in { max-width: 1500px; }
+  @media (max-width: 1370px) {
+    :where(.hdr) .nav, :where(.hdr) .hdr__cta { display: none; }
+    :where(.hdr) .burger { display: block; }
+  }
+  /* Kifaransa na Kiitaliano: maneno ni marefu zaidi: header pana kidogo, na burger mapema kidogo */
+  @media (max-width: 1480px) {
+    html:not([lang='en']) .nav, html:not([lang='en']) .hdr__cta { display: none; }
+    html:not([lang='en']) .burger { display: block; }
+  }
+  :where(.hdr) [hidden] { display: none !important; }
+
+
+/* ===================== Footer ===================== */
+
+  .ftr { background: var(--acacia); color: var(--bone); padding-top: clamp(4rem, 10vw, 7rem); }
+  .ftr .kicker { color: var(--sand); }
+  :where(.ftr) .ftr__big { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem 2rem; margin-bottom: 2.5rem; }
+  :where(.ftr) .ftr__big h2 { font-size: clamp(1.9rem, 4.6vw, 3.8rem); max-width: 16ch; margin: 0; }
+
+  .ftr .reach { list-style: none; margin: 0 0 clamp(3rem, 6vw, 4.5rem); padding: 0; gap: 1rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  :where(.ftr) .reach a { display: grid; gap: 0.3rem; padding: 1.4rem 1.5rem; background: rgba(251, 248, 246, 0.06); text-decoration: none; transition: background 0.3s; height: 100%; }
+  :where(.ftr) .reach a:hover { background: var(--laterite); }
+  :where(.ftr) .reach span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sand); }
+  :where(.ftr) .reach a:hover span { color: var(--bone); }
+  :where(.ftr) .reach strong { font-size: 1.05rem; overflow-wrap: anywhere; }
+  :where(.ftr) .reach small { font-size: 0.8rem; color: rgba(251, 248, 246, 0.6); }
+  :where(.ftr) .reach a:hover small { color: rgba(251, 248, 246, 0.85); }
+
+  :where(.ftr) .ftr__cols { display: grid; gap: 2.5rem 2rem; grid-template-columns: 1.2fr 1fr 1fr 1fr 1.5fr; padding-bottom: 3rem; font-size: 0.92rem; color: rgba(251, 248, 246, 0.72); }
+  @media (max-width: 1000px) { :where(.ftr) .ftr__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } :where(.ftr) .ftr__about, :where(.ftr) .ftr__news { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { :where(.ftr) .ftr__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  :where(.ftr) .ftr__name { font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 1rem; color: var(--bone); }
+  :where(.ftr) .ftr__h { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sand); }
+  :where(.ftr) .ftr__h--gap { margin-top: 1.75rem; }
+  .ftr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+  .ftr a { text-decoration: none; }
+  .ftr a:hover { color: var(--sand); }
+  :where(.ftr) .hours { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 1rem; margin: 0; }
+  :where(.ftr) .hours dt { color: var(--bone); font-weight: 600; }
+  :where(.ftr) .hours dd { margin: 0; }
+
+  :where(.ftr) .news { display: flex; margin-top: 0.75rem; }
+  :where(.ftr) .news input { flex: 1; min-width: 0; font: 500 0.92rem var(--sans); color: var(--bone); background: rgba(251, 248, 246, 0.08); border: 0; padding: 0.85rem 1rem; }
+  :where(.ftr) .news input::placeholder { color: rgba(251, 248, 246, 0.5); }
+  :where(.ftr) .news input:focus { outline: 2px solid var(--sand); outline-offset: -2px; }
+  :where(.ftr) .news { gap: 0.5rem; align-items: center; }
+  :where(.ftr) .news input { border-radius: 999px; }
+  :where(.ftr) .btn--news { --trk: rgba(255,255,255,.14); --pill: var(--sand); --pill-h: var(--bone); --pill-t: var(--ink); flex: none; }
+  :where(.ftr) .btn--news .bl { padding: 0.75rem 1.2rem; }
+  :where(.ftr) .social { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+
+  :where(.ftr) .ftr__base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.5rem 2rem; font-size: 0.8rem; color: rgba(251, 248, 246, 0.5); }
+
+
+/* ===================== Photo (picha au placeholder) ===================== */
+
+  .photo { margin: 0; position: relative; overflow: hidden; background: var(--bone-2); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .photo__ph { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 1rem; }
+  .photo__ph::after { /* grain kidogo ili isionekane flat */
+    content: ''; position: absolute; inset: 0; opacity: 0.18; mix-blend-mode: multiply; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .photo__horizon { position: absolute; left: 0; right: 0; bottom: 0; height: 45%; width: 100%; }
+  .photo__horizon path { fill: rgba(40, 38, 38, 0.22); }
+  .photo__horizon .acacia path { fill: rgba(40, 38, 38, 0.3); stroke: rgba(40, 38, 38, 0.3); stroke-width: 2; }
+  .photo__label {
+    position: relative; z-index: 1;
+    font: 500 0.7rem/1.3 var(--sans); letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(40, 38, 38, 0.65); max-width: 26ch;
+  }
+  .photo--sand { background: linear-gradient(180deg, #e8d8b8 0%, #d9b97f 100%); }
+  .photo--dusk { background: linear-gradient(180deg, #e9a66b 0%, #b4502a 70%, #5a2716 100%); }
+  .photo--grass { background: linear-gradient(180deg, #d7d3a8 0%, #8f9560 100%); }
+  .photo--night { background: linear-gradient(180deg, #3b342b 0%, #282626 100%); }
+  .photo--dusk .photo__label, .photo--night .photo__label { color: rgba(251, 248, 246, 0.75); }
+  .photo--night .photo__horizon path { fill: rgba(0, 0, 0, 0.35); }
+
+
+/* ===================== Bendera za lugha ===================== */
+
+  .flag { display: inline-block; width: 1.5rem; height: 1.5rem; border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 0 0 1px rgba(40, 38, 38, 0.12); }
+  .flag svg { display: block; width: 100%; height: 100%; }
+
+
+/* ===================== Kuchagua sarafu ===================== */
+
+  .cur { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .cur select {
+    font: 700 0.85rem var(--sans); letter-spacing: 0.04em; color: var(--ink);
+    background: transparent; border: 1px solid var(--line); border-radius: 999px;
+    padding: 0.45rem 1.8rem 0.45rem 0.8rem; cursor: pointer;
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 14px) 52%, calc(100% - 9px) 52%;
+    background-size: 5px 5px; background-repeat: no-repeat;
+  }
+  .cur--dark { color: rgba(251, 248, 246, 0.6); }
+  .cur--dark select { color: var(--bone); border-color: rgba(251, 248, 246, 0.3); }
+  .cur--dark select option { color: var(--ink); }
+
+
+/* ===================== Kitufe cha WhatsApp ===================== */
+
+  .wa { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 40; display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1.1rem 0.75rem 0.85rem; background: var(--acacia); color: var(--bone); text-decoration: none; border-radius: 999px; font: 600 0.85rem/1 var(--sans); box-shadow: 0 8px 24px rgba(40, 38, 38, 0.25); transition: transform 0.3s var(--ease), background 0.3s; }
+  .wa:hover { transform: translateY(-3px); background: var(--ink); }
+  .wa svg { width: 1.5rem; height: 1.5rem; }
+  @media (max-width: 600px) { .wa span { display: none; } .wa { padding: 0.9rem; } }
+
+
+/* ===================== TourCard ===================== */
+
+  .tc { background: color-mix(in srgb, var(--bone-2) 55%, #fff); display: flex; }
+  .tc__link { display: flex; flex-direction: column; width: 100%; text-decoration: none; color: var(--ink); }
+  .tc__img { overflow: hidden; }
+  .tc__img .photo { transition: transform 1.2s var(--ease); }
+  .tc__link:hover .tc__img .photo { transform: scale(1.03); }
+
+  .tc__body { padding: 1.6rem 1.5rem 1.8rem; display: flex; flex-direction: column; flex: 1; }
+  .tc h3 { margin: 0 0 1.1rem; font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.35; font-weight: 400; text-transform: none; letter-spacing: 0; }
+  .tc__facts { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; gap: 0.8rem; }
+  .tc__facts li { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.75rem; align-items: start; font-size: 1rem; line-height: 1.45; color: var(--ink-2); }
+  .tc__facts svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tc__facts strong { font-weight: 700; color: var(--ink); }
+
+  .tc__cta {
+    margin: auto auto 0; display: block; width: min(100%, 15rem);
+    padding: 0.85rem 1rem; text-align: center;
+    background: var(--ochre); color: #fff; border-radius: 3px;
+    font-size: 1.1rem; font-weight: 500; letter-spacing: 0.04em;
+    transition: background 0.3s;
+  }
+  .tc__link:hover .tc__cta { background: var(--acacia); }
+
+/* ===================== Ujumbe wa fomu (Laravel: fomu zinatumwa na server) ===================== */
+:where(.ftr) .news__ok { color: var(--sand); font-weight: 600; }
+.field__err { color: var(--laterite); font-size: 0.8rem; font-weight: 600; margin: 0; }
+.notice { padding: 1.25rem 1.5rem; margin-bottom: 2rem; background: var(--ink); color: var(--bone); max-width: none; }
+.notice--err { background: var(--laterite); }

@@ -1,0 +1,125 @@
+/* home: styles za ukurasa huu tu (ndani ya <main>) */
+/* Hero (mtindo wa beachsafari.com): picha zinapishana nyuma, maandishi kushoto, kadi ya kupanga safari kulia */
+  :where(main) .hero { position: relative; min-height: min(100svh, 860px); display: flex; align-items: center; color: var(--bone); overflow: hidden; background: var(--ink); }
+  :where(main) .hero__slides { position: absolute; inset: 0; }
+  :where(main) .hero__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
+  :where(main) .hero__slide.is-on { opacity: 1; }
+  :where(main) .hero__slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 7s linear; }
+  :where(main) .hero__slide.is-on img { transform: scale(1); }
+  :where(main) .hero__slides::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40,38,38,.82) 0%, rgba(40,38,38,.5) 45%, rgba(40,38,38,.15) 75%), linear-gradient(180deg, rgba(40,38,38,.55) 0%, rgba(40,38,38,0) 30%); }
+  :where(main) .hero__grid { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 380px); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-top: 8.5rem; padding-bottom: 4.5rem; }
+  :where(main) .hero__bar { display: block; width: 70px; height: 3px; background: var(--ochre); margin-bottom: 2rem; }
+  :where(main) .hero h1 { font-size: clamp(2.1rem, 4.6vw, 4.2rem); line-height: 1.08; font-weight: 400; max-width: 15ch; margin: 0 0 1.75rem; }
+  :where(main) .hero h1 em { color: var(--sand); font-weight: 700; }
+  :where(main) .hero .lede { color: rgba(251,248,246,.88); max-width: 46ch; margin: 0 0 1.75rem; }
+  :where(main) .hero__all { color: var(--bone); }
+  :where(main) .hero__card { background: rgba(40,38,38,.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 2rem 1.75rem 1.5rem; border-radius: 6px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); }
+  :where(main) .hero__card h2 { font-size: 1.45rem; line-height: 1.25; font-weight: 400; text-transform: none; color: var(--bone); margin: 0 0 1.5rem; }
+  :where(main) .hero__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem; }
+  :where(main) .hero__f { display: grid; gap: 0.45rem; }
+  :where(main) .hero__f label, :where(main) .hero__who legend { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sand); }
+  :where(main) .hero__f input { font: 500 1rem var(--sans); color: var(--ink); background: var(--bone); border: 0; border-radius: 3px; padding: 0.75rem 0.9rem; width: 100%; }
+  :where(main) .hero__who { border: 0; padding: 0; margin: 0 0 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  :where(main) .hero__who legend { padding: 0; margin-bottom: 0.6rem; }
+  :where(main) .hero__who label { position: relative; cursor: pointer; }
+  :where(main) .hero__who input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  :where(main) .hero__who span { display: block; text-align: center; padding: 0.7rem 0.5rem; border: 1px solid rgba(251,248,246,.28); border-radius: 3px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bone); transition: background .2s, border-color .2s, color .2s; }
+  :where(main) .hero__who label:hover span { border-color: var(--sand); }
+  :where(main) .hero__who input:checked + span { background: var(--sand); border-color: var(--sand); color: var(--ink); }
+  :where(main) .hero__who input:focus-visible + span { outline: 2px solid var(--sand); outline-offset: 2px; }
+  :where(main) .hero__go { width: 100%; justify-content: center; }
+  :where(main) .hero__note { font-size: 0.78rem; color: rgba(251,248,246,.7); text-align: center; margin: 0.9rem 0 0; }
+  @media (max-width: 900px) {
+    :where(main) .hero { min-height: 0; }
+    :where(main) .hero__grid { grid-template-columns: 1fr; padding-top: 7.5rem; padding-bottom: 3rem; }
+    :where(main) .hero__slides::after { background: linear-gradient(180deg, rgba(40,38,38,.7) 0%, rgba(40,38,38,.55) 50%, rgba(40,38,38,.85) 100%); }
+  }
+  @media (prefers-reduced-motion: reduce) { :where(main) .hero__slide, :where(main) .hero__slide img { transition: none; transform: none; } }
+  /* Search bar */
+  /* Trust bar */
+  :where(main) .trust { background: var(--ink); color: rgba(251,248,246,.75); }
+  :where(main) .trust__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.1rem; font-size: 0.88rem; }
+  :where(main) .trust strong { color: var(--ochre); font-weight: 700; margin-right: 0.3rem; }
+
+  /* Stats */
+  :where(main) .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; margin-top: clamp(3rem, 7vw, 5rem); padding-top: 2rem; border-top: 1px solid var(--line); }
+  :where(main) .stats strong { display: block; font: 300 clamp(2.5rem, 5vw, 3.75rem)/1 var(--serif); margin-bottom: 0.5rem; }
+  :where(main) .stats span { font-size: 0.9rem; color: var(--muted); }
+
+
+  /* Months */
+  :where(main) .months { list-style: none; padding: 0; margin: clamp(3rem, 6vw, 4.5rem) 0 3rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border-top: 1px solid rgba(251,248,246,.2); }
+  :where(main) .months li { padding: 1rem 0.5rem 0 0; border-left: 1px solid rgba(251,248,246,.08); padding-left: 0.5rem; }
+  :where(main) .months__m { display: block; font: 400 1.3rem/1 var(--serif); margin-bottom: 0.5rem; }
+  :where(main) .months__a { font-size: 0.72rem; line-height: 1.3; color: rgba(251,248,246,.55); overflow-wrap: anywhere; hyphens: auto; }
+  :where(main) .months .is-now { border-top: 3px solid var(--ochre); margin-top: -2px; }
+  :where(main) .months .is-now .months__m { color: var(--ochre); }
+  @media (max-width: 800px) { :where(main) .months { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 1.5rem; } }
+
+  /* Guides */
+  :where(main) .guide { margin: 0; display: block; text-decoration: none; color: inherit; }
+  :where(main) .guide .photo { transition: opacity 0.3s; }
+  :where(main) .guide:hover .photo { opacity: 0.9; }
+  :where(main) .guide:hover .guide__n { color: var(--laterite); }
+  :where(main) .guide__cap { padding-top: 1.1rem; }
+  :where(main) .guide__q { font: italic 400 1.2rem/1.4 var(--serif); margin-bottom: 0.9rem; }
+  :where(main) .guide__n { font-weight: 600; font-size: 0.95rem; }
+  :where(main) .guide__n span { display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+
+  /* Steps */
+  :where(main) .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); counter-reset: s; }
+  :where(main) .steps li { padding-top: 0.5rem; }
+  :where(main) .steps span { font: 300 3rem/1 var(--serif); color: var(--laterite); display: block; margin-bottom: 1rem; }
+  :where(main) .steps p { color: var(--ink-2); font-size: 0.98rem; }
+
+  /* Reviews */
+  :where(main) .reviews { display: grid; gap: 3rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-bottom: 3rem; }
+  :where(main) .reviews blockquote { margin: 0; }
+  :where(main) .reviews p { font: 400 clamp(1.3rem, 2vw, 1.6rem)/1.35 var(--serif); }
+  :where(main) .reviews footer { font-weight: 600; font-size: 0.9rem; }
+  :where(main) .reviews footer span { display: block; font-weight: 400; color: var(--muted); }
+
+  /* Destinations list */
+  :where(main) .dest { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ink); }
+  :where(main) .dest a { display: grid; grid-template-columns: 3rem 1fr 2fr; gap: 1.5rem; align-items: baseline; padding: 1.6rem 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding 0.4s var(--ease), color 0.3s; }
+  :where(main) .dest a:hover { padding-left: 1rem; color: var(--laterite); }
+  :where(main) .dest__i { font-size: 0.8rem; color: var(--muted); }
+  :where(main) .dest__n { font: 400 clamp(1.6rem, 3vw, 2.4rem)/1.1 var(--serif); }
+  :where(main) .dest__b { color: var(--ink-2); font-size: 0.95rem; }
+  @media (max-width: 760px) { :where(main) .dest a { grid-template-columns: 2.2rem 1fr; } :where(main) .dest__b { display: none; } }
+
+  /* Blog: kadi ziko global.css (.jgrid .jc) */
+
+  /* Experiences */
+  :where(main) .section--tight { padding-bottom: clamp(2rem, 4vw, 3rem); }
+  :where(main) .exp { display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  :where(main) .exp__i { position: relative; display: block; overflow: hidden; color: var(--bone); text-decoration: none; }
+  :where(main) .exp__i .photo { transition: transform 1.2s var(--ease); }
+  :where(main) .exp__i .photo__label { display: none; }
+  :where(main) .exp__i:hover .photo { transform: scale(1.05); }
+  :where(main) .exp__i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,38,38,0) 40%, rgba(40,38,38,.85) 100%); }
+  :where(main) .exp__c { position: absolute; z-index: 1; top: 1rem; left: 1rem; background: var(--bone); color: var(--ink); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.4rem 0.7rem; }
+  :where(main) .exp__t { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 1.25rem; }
+  :where(main) .exp__t h3 { font-size: 1.15rem; font-weight: 700; margin: 0 0 0.4rem; color: var(--bone); }
+  :where(main) .exp__t p { font-size: 0.88rem; line-height: 1.45; margin: 0; color: rgba(251,248,246,.8); max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.5s var(--ease), opacity 0.4s; }
+  :where(main) .exp__i:hover .exp__t p, :where(main) .exp__i:focus-visible .exp__t p { max-height: 6rem; opacity: 1; }
+  :where(main) .exp__i:hover h3 { color: var(--ochre); }
+  @media (hover: none) { :where(main) .exp__t p { max-height: none; opacity: 1; } }
+  @media (max-width: 1000px) { :where(main) .exp { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { :where(main) .exp { grid-template-columns: 1fr; } :where(main) .exp__i .photo { aspect-ratio: 4 / 3 !important; } }
+
+  /* Why us */
+  :where(main) .why { list-style: none; padding: 0; margin: clamp(2.5rem, 5vw, 4rem) 0 0; display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  :where(main) .why span { display: block; font: 700 0.8rem var(--sans); letter-spacing: 0.14em; color: var(--ochre); margin-bottom: 1rem; }
+  :where(main) .why h3 { color: var(--bone); margin-bottom: 0.6rem; }
+  :where(main) .why p { font-size: 0.95rem; }
+
+  /* Platform ratings */
+  :where(main) .plat { list-style: none; padding: 0; margin: 0 0 clamp(3rem, 6vw, 4.5rem); display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  :where(main) .plat a { display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'n n' 's c' 'st st'; align-items: baseline; gap: 0.2rem 0.75rem; padding: 1.4rem 1.5rem; background: var(--bone-2); text-decoration: none; transition: background 0.3s; }
+  :where(main) .plat a:hover { background: var(--ink); color: var(--bone); }
+  :where(main) .plat__n { grid-area: n; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  :where(main) .plat strong { grid-area: s; font: 700 2.6rem/1 var(--sans); color: var(--laterite); }
+  :where(main) .plat__c { grid-area: c; font-size: 0.85rem; color: var(--muted); }
+  :where(main) .plat__s { grid-area: st; color: var(--ochre); letter-spacing: 0.15em; }
+  :where(main) .plat a:hover .plat__c { color: rgba(251,248,246,.7); }

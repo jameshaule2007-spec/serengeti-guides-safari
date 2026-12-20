@@ -1,0 +1,33 @@
+/* gallery: styles za ukurasa huu tu (ndani ya <main>) */
+:where(main) .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  :where(main) .chip { font: 600 0.88rem/1 var(--sans); padding: 0.7rem 1.1rem; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; cursor: pointer; }
+  :where(main) .chip small { font-weight: 500; color: var(--muted); margin-left: 0.25rem; }
+  :where(main) .chip:hover { border-color: var(--ink); }
+  :where(main) .chip.is-on { background: var(--ink); border-color: var(--ink); color: var(--bone); }
+  :where(main) .chip.is-on small { color: rgba(251, 248, 246, 0.7); }
+
+  :where(main) .grid { list-style: none; margin: 0; padding: 0; columns: 3 300px; column-gap: 1rem; }
+  :where(main) .grid li { break-inside: avoid; margin-bottom: 1rem; }
+  :where(main) .tile { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; position: relative; text-align: left; color: inherit; }
+  :where(main) .tile .photo { transition: filter 0.4s var(--ease); }
+  :where(main) .tile:hover .photo, :where(main) .tile:focus-visible .photo { filter: brightness(0.85); }
+  :where(main) .tile__cap { position: absolute; inset: auto 0 0 0; padding: 2.5rem 1rem 0.9rem; display: flex; flex-direction: column; gap: 0.15rem; color: var(--bone); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; background: linear-gradient(0deg, rgba(40, 38, 38, 0.7), transparent); opacity: 0; transition: opacity 0.3s var(--ease); }
+  :where(main) .tile__cap strong { font-size: 0.95rem; letter-spacing: 0; text-transform: none; }
+  :where(main) .tile:hover .tile__cap, :where(main) .tile:focus-visible .tile__cap { opacity: 1; }
+  @media (hover: none) { :where(main) .tile__cap { opacity: 1; } }
+
+  :where(main) .lb { width: min(92vw, 1100px); max-height: 92vh; padding: 0; border: 0; background: transparent; overflow: visible; }
+  :where(main) .lb::backdrop { background: rgba(20, 17, 13, 0.92); }
+  :where(main) .lb__stage .photo { margin-inline: auto; }
+  :where(main) .lb__stage .photo__label { font-size: 0.85rem; max-width: 40ch; }
+  :where(main) .lb__cap { max-width: none; display: flex; gap: 0.75rem; align-items: baseline; justify-content: center; color: var(--bone); margin: 1rem 0 0; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  :where(main) .lb__cap strong { font-size: 1rem; letter-spacing: 0; text-transform: none; }
+  :where(main) .lb__btn { position: fixed; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: rgba(251, 248, 246, 0.12); color: var(--bone); font: 300 2rem/1 var(--sans); cursor: pointer; }
+  :where(main) .lb__btn:hover { background: rgba(251, 248, 246, 0.25); }
+  :where(main) .lb__close { top: 1rem; right: 1rem; }
+  :where(main) .lb__prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+  :where(main) .lb__next { right: 1rem; top: 50%; transform: translateY(-50%); }
+
+  :where(main) .cta { text-align: center; }
+  :where(main) .cta h2 { margin: 0 auto 1rem; }
+  :where(main) .cta .lede { max-width: 40rem; margin: 0 auto 2rem; }
