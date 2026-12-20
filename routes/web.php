@@ -27,6 +27,7 @@ $pages = function () {
         Route::get('/blog', 'blog')->name('blog');
         Route::get('/blog/{slug}', 'post')->name('post');
         Route::get('/faq', 'faq')->name('faq');
+        Route::get('/search', 'search')->name('search');
         Route::get('/terms', 'legal')->defaults('page', 'terms')->name('terms');
         Route::get('/privacy', 'legal')->defaults('page', 'privacy')->name('privacy');
     });

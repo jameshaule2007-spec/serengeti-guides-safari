@@ -1456,5 +1456,11 @@
  "Sorry, your request could not be sent. Please try again or message us on WhatsApp.": "Désolé, votre demande n’a pas pu être envoyée. Réessayez ou écrivez-nous sur WhatsApp.",
  "Sorry, your message could not be sent. Please try again or message us on WhatsApp.": "Désolé, votre message n’a pas pu être envoyé. Réessayez ou écrivez-nous sur WhatsApp.",
  "Thank you! You are on the list.": "Merci ! Vous êtes inscrit.",
- "{n} days": "{n} jours"
+ "{n} days": "{n} jours",
+ "Search": "Rechercher",
+ "Search safaris, parks and articles": "Rechercher safaris, parcs et articles",
+ "{n} results for “{q}”": "{n} résultats pour « {q} »",
+ "Nothing found. Try another word, or tell us what you are looking for and a guide will help.": "Aucun résultat. Essayez un autre mot, ou dites-nous ce que vous cherchez et un guide vous aidera.",
+ "Find your <em>safari.</em>": "Trouvez votre <em>safari.</em>",
+ "Search our safaris, parks and travel articles.": "Recherchez nos safaris, parcs et articles de voyage."
 }

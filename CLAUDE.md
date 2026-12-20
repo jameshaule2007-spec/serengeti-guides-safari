@@ -59,9 +59,12 @@ tests/Feature/ExampleTest.php  every page in EN/FR/IT, every blog post, /journal
 - **No decorative line** before kicker labels (removed).
 - **No faint lines on dark backgrounds** (footer and trust bar lines removed). A few remain in the migration months grid and the filter bar; remove them only if asked.
 - **TourCard (Dec 2026): Bruno African Safari style** at the client's request: photo on top (ratio 7/4), large regular-weight title (not uppercase), icon rows (clock: "N Nights / N Days", pin: route joined with " | ", tag: "From $X per person"), centred khaki "View more" button with white text. No days box, level pill, tags or stars any more. Earlier the client rejected rounded cards with a heart/overlay; do not bring those back.
-- Navigation: **mega menu** (Safaris and Destinations panels, pill items, burger below 1260px).
-  Menu order: Home, Safaris, Trekking, Day trips, Destinations, Gallery, Blog, About, Contact (/contact-us); the mobile menu also has Great Migration. Language menu EN/FR/IT. **"Our Guides" was removed from the menu at the client's request**
-  (the /guides pages still exist and are linked from the footer and journal authors). Do not put it back unless asked.
+- Navigation (20 Dec 2026, **beachsafari.com style** at the client's request): logo stacked (mark above name) on the left across two rows;
+  top row = small links About, Reviews, FAQ, Contact + language menu; main row = Safaris (mega), Trekking, Day trips, Destinations (mega),
+  Great Migration, Gallery, Blog as plain text links (ochre underline on hover/current, chevrons on dropdowns), a search icon
+  (opens a search bar under the header, goes to `/search?q=`, searches tours, destinations and posts) and a square uppercase khaki
+  "PLAN MY SAFARI" button. Below 1200px (FR/IT below 1360px) one row: logo, language, search, burger; the mobile menu keeps every item.
+  **"Our Guides" was removed from the menu at the client's request** (the /guides pages still exist and are linked from the footer and blog authors). Do not put it back unless asked.
 - Safari listing: comfort level tiles (Camping / Mid-range / Luxury) plus a sticky filter bar (level, days, park, style, sort) synced to the URL (`?level=`, `?days=1-3`, `?style=`, `?park=`).
 
 ## Ideas taken from the reference sites

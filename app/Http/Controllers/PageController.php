@@ -280,6 +280,25 @@ class PageController extends Controller
         ]);
     }
 
+    /** Kutafuta (kitufe cha search kwenye header): safari, destinations na makala */
+    public function search(\Illuminate\Http\Request $request): View
+    {
+        $q = trim(mb_substr((string) $request->query('q', ''), 0, 80));
+        $has = function (array $fields) use ($q) {
+            $hay = mb_strtolower(implode(' ', array_map(fn ($f) => is_array($f) ? implode(' ', $f) : (string) $f, $fields)));
+            $words = array_filter(preg_split('/\s+/', mb_strtolower($q)));
+
+            return $words && collect($words)->every(fn ($w) => str_contains($hay, $w));
+        };
+
+        return view('pages.search', [
+            'q' => $q,
+            'tours' => $q === '' ? collect() : Content::tours()->filter(fn ($x) => $has([$x['title'], t($x['title']), $x['summary'], $x['parks'], $x['style'], $x['level']]))->values(),
+            'destinations' => $q === '' ? collect() : Content::destinations()->filter(fn ($d) => $has([$d['name'], $d['blurb'], t($d['blurb'])]))->values(),
+            'posts' => $q === '' ? collect() : Content::posts()->filter(fn ($p) => $has([$p['title'], t($p['title']), $p['excerpt'], $p['category']]))->values(),
+        ]);
+    }
+
     public function faq(): View
     {
         $faqs = Content::faqs();

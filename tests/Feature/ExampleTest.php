@@ -43,6 +43,13 @@ class ExampleTest extends TestCase
         $this->get('/fr/journal/what-to-pack-for-safari')->assertRedirect('/fr/blog/what-to-pack-for-safari');
     }
 
+    public function test_search_finds_safaris_and_articles(): void
+    {
+        $this->get('/search?q=serengeti')->assertOk()->assertSee('results for')->assertSee('/safaris/', false)->assertSee('/blog/', false);
+        $this->get('/fr/search?q=zzzz')->assertOk()->assertSee('Aucun résultat');
+        $this->get('/search')->assertOk();
+    }
+
     public function test_unknown_pages_return_404(): void
     {
         $this->get('/safaris/no-such-safari')->assertNotFound()->assertSee('get lost sometimes');

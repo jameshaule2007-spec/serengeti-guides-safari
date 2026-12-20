@@ -224,32 +224,55 @@ p { margin: 0 0 1em; max-width: 62ch; }
 
   .hdr { position: fixed; inset: 0 0 auto; z-index: 50; color: var(--ink); transition: background 0.4s var(--ease), color 0.4s var(--ease), box-shadow 0.4s; }
   .hdr--overlay { color: var(--bone); }
-  .hdr.is-scrolled, .hdr.is-open, .hdr.is-mega { background: var(--bone); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
-  :where(.hdr) .hdr__in { display: flex; align-items: center; gap: 1rem; height: 5rem; }
+  .hdr--overlay:not(.is-scrolled):not(.is-open):not(.is-mega):not(.is-search) { background: linear-gradient(180deg, rgba(40,38,38,.55), rgba(40,38,38,0)); }
+  .hdr.is-scrolled, .hdr.is-open, .hdr.is-mega, .hdr.is-search { background: var(--bone); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
 
-  :where(.hdr) .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; margin-right: auto; }
-  :where(.hdr) .brand__mark { width: 2.4rem; color: var(--ochre); }
-  :where(.hdr) .brand__name { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1; white-space: nowrap; }
-  :where(.hdr) .brand__name small { display: block; font: 600 0.6rem/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; margin-top: 0.35rem; opacity: 0.7; }
-
-  /* ---------- Pills ---------- */
-  :where(.hdr) .nav__list { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
-  :where(.hdr) .pill {
-    display: inline-flex; align-items: center; gap: 0.35rem;
-    white-space: nowrap; font: 600 0.9rem/1 var(--sans); text-transform: none; letter-spacing: 0; color: inherit; text-decoration: none;
-    padding: 0.7rem 0.7rem; border-radius: 999px; border: 0; background: transparent; cursor: pointer;
-    transition: background 0.25s var(--ease), color 0.25s var(--ease);
+  /* Mpangilio wa beachsafari.com: logo inashika safu mbili; juu links ndogo, chini menu kuu */
+  :where(.hdr) .hdr__in {
+    display: grid; grid-template-columns: auto 1fr auto auto; align-items: center;
+    grid-template-areas: "brand top top top" "brand nav search cta";
+    column-gap: 1.25rem; padding-block: 0.6rem 0.8rem;
   }
-  :where(.hdr) .pill:hover { background: rgba(40, 38, 38, 0.07); }
-  .hdr--overlay:not(.is-scrolled):not(.is-mega):not(.is-open) .pill:hover { background: rgba(251, 248, 246, 0.14); }
-  :where(.hdr) .pill.is-current { box-shadow: inset 0 0 0 1px currentColor; }
-  :where(.hdr) .nav__item.is-open .pill, :where(.hdr) .pill[aria-expanded='true'] { background: var(--ink); color: var(--bone); box-shadow: none; }
-  :where(.hdr) .pill__chev { width: 0.75rem; min-width: 0.75rem; flex: none; height: 0.75rem; transition: transform 0.3s var(--ease); }
-  :where(.hdr) .pill[aria-expanded='true'] .pill__chev { transform: rotate(180deg); }
+  :where(.hdr) .brand { grid-area: brand; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; text-decoration: none; text-align: center; padding-right: 1.25rem; }
+  :where(.hdr) .brand__mark { width: 3.2rem; color: var(--ochre); transition: width 0.3s var(--ease); }
+  :where(.hdr) .brand__name { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1; white-space: nowrap; }
+  :where(.hdr) .brand__name small { display: block; font: 600 0.6rem/1 var(--sans); letter-spacing: 0.24em; text-transform: uppercase; margin-top: 0.35rem; opacity: 0.75; }
 
-  .hdr--overlay:not(.is-scrolled):not(.is-open):not(.is-mega) .hdr__cta { --trk: rgba(255,255,255,.22); }
-  :where(.hdr) .hdr__cta { padding: 4px; }
-  :where(.hdr) .hdr__cta .bl { padding: 0.75rem 1.2rem; white-space: nowrap; line-height: 1; }
+  /* ---------- Safu ya juu: links ndogo + lugha ---------- */
+  :where(.hdr) .hdr__top { grid-area: top; display: flex; justify-content: flex-end; align-items: center; gap: 1.75rem; min-height: 2.4rem; }
+  :where(.hdr) .hdr__util { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+  :where(.hdr) .hdr__util a { font-size: 0.85rem; font-weight: 500; text-decoration: none; opacity: 0.85; transition: opacity 0.2s, color 0.2s; }
+  :where(.hdr) .hdr__util a:hover, :where(.hdr) .hdr__util a[aria-current] { opacity: 1; color: var(--ochre); }
+
+  /* ---------- Menu kuu: maandishi tu, kishale kwa dropdown ---------- */
+  :where(.hdr) .nav { grid-area: nav; justify-self: end; }
+  :where(.hdr) .nav__list { display: flex; gap: 0.15rem; list-style: none; margin: 0; padding: 0; }
+  :where(.hdr) .nav__link {
+    position: relative; display: inline-flex; align-items: center; gap: 0.35rem;
+    white-space: nowrap; font: 500 0.95rem/1 var(--sans); color: inherit; text-decoration: none;
+    padding: 0.85rem 0.7rem; transition: color 0.2s var(--ease);
+  }
+  :where(.hdr) .nav__link::after { content: ''; position: absolute; left: 0.7rem; right: 0.7rem; bottom: 0.35rem; height: 2px; background: var(--ochre); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease); }
+  :where(.hdr) .nav__link:hover::after, :where(.hdr) .nav__link.is-current::after, :where(.hdr) .nav__link[aria-expanded='true']::after { transform: scaleX(1); }
+  :where(.hdr) .nav__chev { width: 0.75rem; min-width: 0.75rem; flex: none; height: 0.75rem; transition: transform 0.3s var(--ease); }
+  :where(.hdr) .nav__link[aria-expanded='true'] .nav__chev { transform: rotate(180deg); }
+
+  /* ---------- Search + kitufe cha mraba ---------- */
+  :where(.hdr) .hdr__search { grid-area: search; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 50%; transition: background 0.2s; }
+  :where(.hdr) .hdr__search svg { width: 1.25rem; height: 1.25rem; }
+  :where(.hdr) .hdr__search:hover, :where(.hdr) .hdr__search[aria-expanded='true'] { background: rgba(165, 158, 130, 0.22); }
+  :where(.hdr) .hdr__cta {
+    grid-area: cta; display: inline-flex; align-items: center; justify-content: center;
+    background: var(--ochre); color: var(--ink); border: 0; border-radius: var(--radius); cursor: pointer;
+    font: 700 0.74rem/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+    padding: 1.05rem 1.6rem; transition: background 0.2s, color 0.2s;
+  }
+  :where(.hdr) .hdr__cta:hover { background: var(--ochre-dark); color: var(--bone); }
+
+  :where(.hdr) .srch { position: absolute; left: 0; right: 0; top: 100%; background: var(--bone); color: var(--ink); border-top: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(40, 38, 38, 0.45); }
+  :where(.hdr) .srch__in { display: flex; gap: 0.75rem; padding-block: 1.5rem; }
+  :where(.hdr) .srch input { flex: 1; min-width: 0; font: 500 1.1rem var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1rem; }
+  :where(.hdr) .srch input:focus { outline: 2px solid var(--ochre); outline-offset: 0; }
 
   /* ---------- Lugha (menu yenye bendera) ---------- */
   :where(.hdr) .lang { position: relative; }
@@ -312,7 +335,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
   :where(.hdr) .mega__link:hover span { color: var(--laterite); }
   :where(.hdr) .mega__link small + * { margin: 0; }
 
-  :where(.hdr) .scrim { position: fixed; inset: 5rem 0 0; background: rgba(40, 38, 38, 0.35); z-index: -1; }
+  :where(.hdr) .scrim { position: fixed; inset: var(--hdr-h, 5rem) 0 0; z-index: -1; background: rgba(40, 38, 38, 0.35); }
 
   /* ---------- Burger + simu ---------- */
   :where(.hdr) .burger { display: none; background: none; border: 0; width: 2.5rem; height: 2.5rem; padding: 0; color: inherit; cursor: pointer; }
@@ -335,16 +358,24 @@ p { margin: 0 0 1em; max-width: 62ch; }
   :where(.hdr) .mnav__all { display: inline-block; margin: 0 0 1.25rem; font-weight: 700; color: var(--laterite); }
   :where(.hdr) .mnav__btn { margin-top: 2rem; width: 100%; justify-content: center; }
 
-  /* header pana kuliko .wrap ili menyu (pamoja na Day trips) itoshe */
+  /* header pana kuliko .wrap ili menu itoshe */
   :where(.hdr) .hdr__in { max-width: 1500px; }
-  @media (max-width: 1370px) {
-    :where(.hdr) .nav, :where(.hdr) .hdr__cta { display: none; }
-    :where(.hdr) .burger { display: block; }
+  /* Simu na tablet: safu moja (logo, lugha, search, burger) */
+  @media (max-width: 1200px) {
+    :where(.hdr) .hdr__in { grid-template-columns: 1fr auto auto auto; grid-template-areas: "brand top search burger"; column-gap: 0.4rem; height: 5rem; padding-block: 0; }
+    :where(.hdr) .brand { flex-direction: row; gap: 0.7rem; text-align: left; padding-right: 0; justify-self: start; }
+    :where(.hdr) .brand__mark { width: 2.4rem; }
+    :where(.hdr) .nav, :where(.hdr) .hdr__cta, :where(.hdr) .hdr__util { display: none; }
+    :where(.hdr) .srch .hdr__cta { display: inline-flex; }
+    :where(.hdr) .burger { display: block; grid-area: burger; }
   }
-  /* Kifaransa na Kiitaliano: maneno ni marefu zaidi: header pana kidogo, na burger mapema kidogo */
-  @media (max-width: 1480px) {
-    html:not([lang='en']) .nav, html:not([lang='en']) .hdr__cta { display: none; }
-    html:not([lang='en']) .burger { display: block; }
+  /* Kifaransa na Kiitaliano: maneno marefu, burger mapema kidogo */
+  @media (min-width: 1201px) and (max-width: 1360px) {
+    html:not([lang='en']) :where(.hdr) .hdr__in { grid-template-columns: 1fr auto auto auto; grid-template-areas: "brand top search burger"; column-gap: 0.4rem; height: 5rem; padding-block: 0; }
+    html:not([lang='en']) :where(.hdr) .brand { flex-direction: row; gap: 0.7rem; text-align: left; padding-right: 0; justify-self: start; }
+    html:not([lang='en']) :where(.hdr) .brand__mark { width: 2.4rem; }
+    html:not([lang='en']) :where(.hdr) .nav, html:not([lang='en']) :where(.hdr) .hdr__in > .hdr__cta, html:not([lang='en']) :where(.hdr) .hdr__util { display: none; }
+    html:not([lang='en']) :where(.hdr) .burger { display: block; grid-area: burger; }
   }
   :where(.hdr) [hidden] { display: none !important; }
 
@@ -476,3 +507,27 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .field__err { color: var(--laterite); font-size: 0.8rem; font-weight: 600; margin: 0; }
 .notice { padding: 1.25rem 1.5rem; margin-bottom: 2rem; background: var(--ink); color: var(--bone); max-width: none; }
 .notice--err { background: var(--laterite); }
+
+/* ===================== Ukurasa wa kutafuta (/search) ===================== */
+.sform { display: flex; gap: 0.75rem; max-width: 640px; margin-top: 2rem; }
+.sform input { flex: 1; min-width: 0; font: 500 1.05rem var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1rem; }
+.sform input:focus { outline: 2px solid var(--ochre); outline-offset: 0; }
+.sform__count { margin: 1rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.sres__h { font-size: clamp(1.4rem, 2.4vw, 2rem); margin-bottom: 2rem; }
+.sres__h small { font-size: 0.9rem; color: var(--muted); font-weight: 600; margin-left: 0.4rem; }
+.sres__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--line); }
+.sres__list a { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: 1.5rem; padding: 1.2rem 0; background: var(--bone-2); text-decoration: none; }
+.sres__list strong { font-weight: 700; }
+.sres__list span { color: var(--ink-2); }
+.sres__list a:hover strong { color: var(--laterite); }
+@media (max-width: 600px) { .sres__list a { grid-template-columns: 1fr; gap: 0.3rem; } .sform { flex-direction: column; } }
+.page-head .sform { margin-inline: auto; }
+/* Header ya simu ndogo: logo ndogo kidogo ili burger isikatike */
+@media (max-width: 480px) {
+  :where(.hdr) .hdr__in { column-gap: 0.15rem; }
+  :where(.hdr) .brand { min-width: 0; gap: 0.5rem; }
+  :where(.hdr) .brand__mark { width: 1.9rem; }
+  :where(.hdr) .brand__name { font-size: 0.88rem; }
+  :where(.hdr) .brand__name small { letter-spacing: 0.16em; }
+  :where(.hdr) .hdr__search { width: 2.3rem; height: 2.3rem; }
+}

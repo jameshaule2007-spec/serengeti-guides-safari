@@ -24,8 +24,12 @@
   const panelOf = (li) => li.querySelector('[data-panel]');
   const triggerOf = (li) => li.querySelector('[data-trigger]');
 
+  // scrim inaanzia chini ya header (urefu wa header unabadilika: safu mbili kwenye desktop)
+  const setH = () => header.style.setProperty('--hdr-h', header.querySelector('.hdr__in').offsetHeight + 'px');
+
   function open(li) {
     clearTimeout(closeTimer);
+    setH(); setSearch(false);
     items.forEach((x) => x !== li && close(x));
     panelOf(li).hidden = false;
     requestAnimationFrame(() => li.classList.add('is-open'));
@@ -66,8 +70,24 @@
     if (!items.some((li) => li.contains(e.target))) closeAll();
   });
 
+  // ---------- Search: kisanduku chini ya header ----------
+  const sBtn = document.querySelector('[data-search-btn]');
+  const sBox = document.querySelector('[data-search]');
+  function setSearch(on) {
+    if (!sBtn || !sBox) return;
+    sBtn.setAttribute('aria-expanded', String(on));
+    sBox.hidden = !on;
+    header.classList.toggle('is-search', on);
+    if (on) { setH(); scrim.hidden = false; sBox.querySelector('input').focus(); }
+    else if (!header.classList.contains('is-mega')) scrim.hidden = true;
+  }
+  if (sBtn) sBtn.addEventListener('click', () => { closeAll(); setSearch(sBox.hidden); });
+  scrim.addEventListener('click', () => setSearch(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setSearch(false); });
+
   // Menu ya simu
   burger.addEventListener('click', () => {
+    setSearch(false);
     const isOpen = burger.getAttribute('aria-expanded') === 'true';
     burger.setAttribute('aria-expanded', String(!isOpen));
     mnav.hidden = isOpen;
