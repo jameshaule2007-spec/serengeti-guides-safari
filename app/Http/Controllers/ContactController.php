@@ -23,6 +23,10 @@ class ContactController extends Controller
             // ?tour=slug kutoka ukurasa wa tour, ?guide=slug kutoka ukurasa wa mwongozaji
             'selectedTour' => old('tour', $request->query('tour')),
             'selectedGuide' => old('guide', $request->query('guide')),
+            // kutoka kadi ya hero ya ukurasa wa mwanzo: ?adults=&children=&group=
+            'adults' => (int) old('adults', max(1, min(50, (int) $request->query('adults', 2)))),
+            'children' => (int) old('children', max(0, min(50, (int) $request->query('children', 0)))),
+            'group' => old('group', in_array($request->query('group'), ['Couple', 'Solo', 'Family', 'Friends'], true) ? $request->query('group') : ''),
             'interests' => ['Great Migration', 'Big cats', 'Ngorongoro Crater', 'Photography', 'Honeymoon', 'Family', 'Zanzibar beach', 'Kilimanjaro', 'Cultural visit', 'Birding'],
         ]);
     }
@@ -39,6 +43,7 @@ class ContactController extends Controller
             'days' => ['nullable', 'string', 'max:20'],
             'adults' => ['nullable', 'integer', 'min:1', 'max:50'],
             'children' => ['nullable', 'integer', 'min:0', 'max:50'],
+            'group' => ['nullable', 'in:Couple,Solo,Family,Friends'],
             'interests' => ['nullable', 'array'],
             'interests.*' => ['string', 'max:50'],
             'budget' => ['nullable', 'string', 'max:40'],
@@ -64,7 +69,7 @@ class ContactController extends Controller
             '',
             'Arrival: '.$data['arrival'],
             'Days on safari: '.($data['days'] ?? '—'),
-            'Adults: '.($data['adults'] ?? '—').' · Children: '.($data['children'] ?? '0'),
+            'Adults: '.($data['adults'] ?? '—').' · Children: '.($data['children'] ?? '0').' · Travelling as: '.($data['group'] ?? '—'),
             'Interests: '.implode(', ', $data['interests'] ?? []),
             'Budget pp: '.($data['budget'] ?? '—'),
             'Safari they liked: '.$tour,

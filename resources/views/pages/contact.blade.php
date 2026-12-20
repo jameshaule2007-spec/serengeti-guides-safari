@@ -27,6 +27,7 @@
           @if (session('mail_error'))
             <p class="notice notice--err">{{ t('Sorry, your request could not be sent. Please try again or message us on WhatsApp.') }}</p>
           @endif
+          <input type="hidden" name="group" value="{{ $group }}" />
           <div class="progress" aria-hidden="true"><i data-bar></i></div>
 
           <fieldset data-step="0">
@@ -40,8 +41,8 @@
               </div>
             </div>
             <div class="row">
-              <div class="field"><label for="adults">{{ t('Adults') }}</label><input id="adults" name="adults" type="number" min="1" value="{{ old('adults', 2) }}" />@error('adults')<p class="field__err">{{ $message }}</p>@enderror</div>
-              <div class="field"><label for="kids">{{ t('Children') }}</label><input id="kids" name="children" type="number" min="0" value="{{ old('children', 0) }}" />@error('children')<p class="field__err">{{ $message }}</p>@enderror</div>
+              <div class="field"><label for="adults">{{ t('Adults') }}</label><input id="adults" name="adults" type="number" min="1" value="{{ $adults }}" />@error('adults')<p class="field__err">{{ $message }}</p>@enderror</div>
+              <div class="field"><label for="kids">{{ t('Children') }}</label><input id="kids" name="children" type="number" min="0" value="{{ $children }}" />@error('children')<p class="field__err">{{ $message }}</p>@enderror</div>
             </div>
           </fieldset>
 

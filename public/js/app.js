@@ -108,3 +108,18 @@
     apply(s.value);
   });
 })();
+
+// Hero ya ukurasa wa mwanzo: picha zinapishana kila sekunde 6 (zinasimama mgeni akipendelea mwendo mdogo)
+(function () {
+  const box = document.querySelector('[data-hero-slides]');
+  if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const slides = [...box.children];
+  if (slides.length < 2) return;
+  let i = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    slides[i].classList.remove('is-on');
+    i = (i + 1) % slides.length;
+    slides[i].classList.add('is-on');
+  }, 6000);
+})();

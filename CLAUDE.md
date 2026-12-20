@@ -10,10 +10,10 @@ This file is the memory of the whole project. Read it first in every new session
 - The client often sends a screenshot plus a short instruction ("toa hivi", "badilisha hii"). Change exactly what they pointed at, then report back in Swahili.
 
 ## Repo, hosting, workflow
-- GitHub: https://github.com/jameshaule2007-spec/serengeti-guides-safari. Branch `main` = the old **Astro** site (still live on Vercel).
-  Branch `laravel` = the **Laravel** version (stage 7). Do not merge `laravel` into main until the client has PHP hosting:
-  Vercel cannot run Laravel, so merging would break the live site.
-- Hosting: Vercel (Astro, main). Laravel needs PHP 8.3 hosting (cPanel, Forge + VPS, Laravel Cloud, Railway/Render), document root `public/`.
+- GitHub: https://github.com/jameshaule2007-spec/serengeti-guides-safari. **Since 20 Dec 2026 `main` = Laravel** (the client asked to delete the Astro/HTML version; Astro code is gone from main,
+  it only lives in git history). Branch `laravel` holds the same code. Vercel cannot run Laravel, so the Vercel site no longer updates
+  until the client gets PHP hosting.
+- Hosting: none working for Laravel yet (Vercel was for Astro). Laravel needs PHP 8.3 hosting (cPanel, Forge + VPS, Laravel Cloud, Railway/Render), document root `public/`.
 - Push with: `git -c push.negotiate=true push origin main`. A "push negotiation failed" warning is harmless.
 - Cloud environment: "serengeti-guides-safari" (personal). Allowed hosts include serengetismile.com, suricatasafaris.com, www.safaribookings.com and www.brunoafricansafari.com, so the reference sites can be fetched with curl.
 - Verify every change (Laravel): `php artisan test`, then `php artisan serve --port=8000` plus a Playwright script (screenshots, page errors, mobile 390px overflow), then stop the server.
@@ -32,9 +32,13 @@ This file is the memory of the whole project. Read it first in every new session
 ## Structure
 ```
 resources/data/site.php     site info (phone/WhatsApp/email/licence TODO), platforms, hours, currencies
-resources/data/tours.php    levels, styles, 14 sample tours
+resources/data/tours.php    levels, styles, 19 sample tours (safaris, Kilimanjaro + Meru, day trips)
 resources/data/content.php  guides, specialities, officeTeam, vehicle, guidePath, destinations, reviews, migration, faqs
-resources/data/journal.php  journal: categories, guideTopics (travel guide links), 12 posts (author = guide slug, tours, more, body, tip)
+resources/data/blog.php     blog: categories, guideTopics (travel guide links), 12 posts (author = guide slug, tours, more, body, tip)
+resources/data/gallery.php  gallery: categories, photos
+lang/fr.json, lang/it.json  translations (key = English text). t('...'), fill(t('{n} days'), ['n'=>5]), lang(), lang_url('/blog')
+app/Support/Lang.php + app/Http/Middleware/SetLang.php  /fr and /it prefixes; middleware adds the prefix to href="/..." and action="/..." automatically
+app/Support/TestPhotos.php  test photos (public/images/test) for <x-photo> without src, same picks as the Astro site
 app/Support/Content.php     reads the data files (Content::tours(), Content::guide($slug), ...)
 app/Support/Menu.php        mega menu items + isActive()
 app/helpers.php             usd(), price_range(), whatsapp_link(), pad2(), park_key()
@@ -43,20 +47,20 @@ routes/web.php              URLs without trailing slash (/safaris, /safaris/{slu
 resources/views/components/ layout (SEO, JSON-LD, `page` prop = page CSS file), photo, price, tour-card, post-card, page-head, currency-select
 resources/views/partials/   header (mega menu), footer (newsletter form), whatsapp-fab
 resources/views/pages/      home, safaris/{index,show}, migration, destinations/{index,show}, guides/{index,show},
-                            about, reviews, journal/{index,show}, contact, faq, legal; errors/404
-public/css/app.css + public/css/pages/*.css, public/js/{app,safaris,guides,contact,migration,journal}.js
-tests/Feature/ExampleTest.php  every page loads, every journal post loads, 404, contact form sends + validates
+                            day-trips, trekking, gallery, about, reviews, blog/{index,show}, contact, contact-us, faq, legal; errors/404
+public/css/app.css + public/css/pages/*.css, public/js/{app,safaris,guides,contact,migration,blog,gallery}.js
+tests/Feature/ExampleTest.php  every page in EN/FR/IT, every blog post, /journal redirects, 404, both forms
 ```
 
 ## Design decisions the client has approved (do not change without being asked)
-- **Font: Montserrat only** (like suricatasafaris.com). Headings are UPPERCASE, weight 400, and `em` inside h1/h2 is **bold laterite** (not italic). History: Fraunces, then Instrument Serif, then Yeseva One + Nunito, then Montserrat (the final choice).
+- **Font: Plus Jakarta Sans** (latest choice, on Astro and Laravel; earlier Montserrat). Headings are UPPERCASE, weight 400, and `em` inside h1/h2 is **bold laterite** (not italic). History: Fraunces, then Instrument Serif, then Yeseva One + Nunito, then Montserrat, then Plus Jakarta Sans (current).
 - Colours (Dec 2026, taken from brunoafricansafari.com at the client's request): bone `#fbf8f6` (cream), bone-2 `#f6ebe4`, ink `#282626`, ink-2 `#424242` (dark sections), laterite `#ae633f` (terracotta heading accents), ochre `#a59e82` (khaki: buttons, card CTAs), acacia `#695e49` (footer), sand `#e8d6c1` (accents on footer/dark). Buttons are khaki with dark text, hover olive-brown. Old palette: bone `#f3ede2`, ink `#1f1b16`, laterite `#b4502a`, ochre `#d9a441`, acacia `#4f5a32`.
 - **No → arrows** on buttons or lists (the client removed them).
 - **No decorative line** before kicker labels (removed).
 - **No faint lines on dark backgrounds** (footer and trust bar lines removed). A few remain in the migration months grid and the filter bar; remove them only if asked.
 - **TourCard (Dec 2026): Bruno African Safari style** at the client's request: photo on top (ratio 7/4), large regular-weight title (not uppercase), icon rows (clock: "N Nights / N Days", pin: route joined with " | ", tag: "From $X per person"), centred khaki "View more" button with white text. No days box, level pill, tags or stars any more. Earlier the client rejected rounded cards with a heart/overlay; do not bring those back.
 - Navigation: **mega menu** (Safaris and Destinations panels, pill items, burger below 1260px).
-  Menu order (Laravel): Home, Safaris, Great Migration, Destinations, Journal, About. **"Our Guides" was removed from the menu at the client's request**
+  Menu order: Home, Safaris, Trekking, Day trips, Destinations, Gallery, Blog, About, Contact (/contact-us); the mobile menu also has Great Migration. Language menu EN/FR/IT. **"Our Guides" was removed from the menu at the client's request**
   (the /guides pages still exist and are linked from the footer and journal authors). Do not put it back unless asked.
 - Safari listing: comfort level tiles (Camping / Mid-range / Luxury) plus a sticky filter bar (level, days, park, style, sort) synced to the URL (`?level=`, `?days=1-3`, `?style=`, `?park=`).
 
@@ -88,13 +92,19 @@ tests/Feature/ExampleTest.php  every page loads, every journal post loads, 404, 
 
 9. **Bruno African Safari look (17 Dec 2026):** palette (see Design decisions) and the Bruno-style TourCard, done on both `laravel` (3adfce9, e244595, 5b5e87c) and `main` (live). Open question to the client: keep the "From $X per person" row on the cards (Bruno has none)? "View more" is white on khaki like Bruno (weak contrast); dark text if the client agrees.
 
+10. **Everything into Laravel + Beach Safari hero (20 Dec 2026):** all later Astro work ported to Laravel (EN/FR/IT, blog (old /journal links redirect),
+   gallery, day trips, trekking, contact-us with a server form, richer destinations, Plus Jakarta Sans); screenshots match the Astro build.
+   Home hero rebuilt in the style of **beachsafari.com** at the client's request: background photos that cross-fade every 6 s, text on the left
+   (short line, big heading, lede), dark card on the right "Let's plan your safari together" (adults, children, Couple/Solo/Family/Friends)
+   that opens `/contact?adults=&children=&group=` with the form pre-filled. Old quick search and "herds are in" badge removed from the hero.
+   Then `main` was made Laravel and the Astro version deleted (client's request).
+
 ## Working on the client's own computer (19 Dec 2026)
 - The client wants to edit the project locally in **VS Code**, inside **XAMPP `htdocs`** (usually `C:\xampp\htdocs`, Windows).
 - No computer was attached to the cloud session (list_computer_folders was empty), so I could not copy files there. I gave the client the steps:
   `git clone https://github.com/jameshaule2007-spec/serengeti-guides-safari.git` inside htdocs, then
   Laravel: `git checkout laravel`, `composer install`, `cp .env.example .env`, `php artisan key:generate`, `php artisan serve` (http://localhost:8000);
-  Astro (main): `npm install`, `npm run dev` (http://localhost:4321); open with `code .`.
-- Warned the client: pushing to `main` from their computer goes live on Vercel automatically.
+- main is now Laravel, so the old `npm run dev` steps no longer apply.
 - To let Claude work on their computer directly: Claude desktop app, Settings, Claude Code, Remote Control, add the htdocs folder.
 - **Because the client may now push from their own computer, always `git fetch` and `git pull` before editing in a new session**, and never force-push.
 

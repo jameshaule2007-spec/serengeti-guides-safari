@@ -1,52 +1,42 @@
 <x-layout :overlay-header="true" page="home">
   {{-- ============ HERO ============ --}}
+  {{-- Hero kwa mtindo wa beachsafari.com: picha zinazopishana nyuma, maandishi kushoto, kadi ya "Plan your safari" kulia.
+       Kadi inapeleka /contact?adults=&children=&group= (fomu ya hatua 3 inajazwa tayari). --}}
   <section class="hero">
-    <div class="hero__media">
-      {{-- TODO: weka video halisi: <video autoplay muted loop playsinline poster="/images/hero.jpg"><source src="/video/hero.mp4" type="video/mp4"></video> --}}
-      <x-photo :alt="t('Hero video — guide\'s vehicle on the plains at dawn')" tone="night" ratio="auto" class="hero__ph" :eager="true" />
+    <div class="hero__slides" data-hero-slides>
+      {{-- TODO: weka picha halisi za kampuni (public/images/hero-*.jpg) --}}
+      @foreach ([
+        ['src' => '/images/test/zebra.jpg', 'alt' => 'Zebra herd on the Serengeti plains'],
+        ['src' => '/images/test/leopard.jpg', 'alt' => 'Leopard resting in the grass'],
+        ['src' => '/images/test/rhino.jpg', 'alt' => 'Black rhino in Ngorongoro Crater'],
+        ['src' => '/images/test/zebra-2.jpg', 'alt' => 'Zebras crossing during the migration'],
+      ] as $i => $sl)
+        <div class="hero__slide{{ $i === 0 ? ' is-on' : '' }}"><img src="{{ $sl['src'] }}" alt="{{ $i === 0 ? t($sl['alt']) : '' }}" loading="{{ $i === 0 ? 'eager' : 'lazy' }}" decoding="async" /></div>
+      @endforeach
     </div>
-    <div class="wrap hero__content">
-      <p class="kicker">{{ t('Private safaris · Northern Tanzania') }}</p>
-      <h1>{{ t('The Serengeti,') }}<br /><em>{{ t('read by someone') }}</em><br />{{ t('who grew up in it.') }}</h1>
-      <div class="hero__foot">
-        <p class="lede">{{ t('Tanzanian-owned. Guide-led. Every safari is private and built around you, not a brochure.') }}</p>
-        <div class="hero__ctas">
-          <a href="/contact" class="btn btn--light has-ar"><span class="bl">{{ t('Plan my safari') }}</span><x-arrow /></a>
-          <a href="/safaris" class="link-arrow">{{ t('See all safaris') }}</a>
-        </div>
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <span class="hero__bar" aria-hidden="true"></span>
+        <h1>{{ t('Private safaris') }} <em>{{ t('and beach escapes') }}</em> {{ t('in Tanzania & Zanzibar') }}</h1>
+        <p class="lede">{{ t('From the Serengeti and Ngorongoro to the white sand of Zanzibar. Tanzanian-owned, guide-led and built around you, not a brochure.') }}</p>
+        <a href="/safaris" class="link-arrow hero__all">{{ t('See all safaris') }}</a>
       </div>
 
-      {{-- Search ya haraka: inapeleka /safaris na filters --}}
-      <form class="search" action="/safaris" method="get" role="search" aria-label="{{ t('Find a safari') }}">
-        <div class="search__f">
-          <label for="s-park">{{ t('Where to') }}</label>
-          <select id="s-park" name="park">
-            <option value="">{{ t('Anywhere in Tanzania') }}</option>
-            @foreach ($destinations as $d)<option value="{{ park_key($d['name']) }}">{{ t($d['name']) }}</option>@endforeach
-          </select>
+      <form class="hero__card" action="/contact" method="get" aria-labelledby="hero-card-t">
+        <h2 id="hero-card-t">{{ t("Let's plan your safari together") }}</h2>
+        <div class="hero__row">
+          <div class="hero__f"><label for="h-adults">{{ t('Adults') }}</label><input id="h-adults" name="adults" type="number" min="1" max="50" value="2" /></div>
+          <div class="hero__f"><label for="h-kids">{{ t('Children') }}</label><input id="h-kids" name="children" type="number" min="0" max="50" value="0" /></div>
         </div>
-        <div class="search__f">
-          <label for="s-days">{{ t('How long') }}</label>
-          <select id="s-days" name="days">
-            <option value="">{{ t('Any length') }}</option>
-            <option value="1-3">{{ t('1 – 3 days') }}</option>
-            <option value="4-6">{{ t('4 – 6 days') }}</option>
-            <option value="7-99">{{ t('7+ days') }}</option>
-          </select>
-        </div>
-        <div class="search__f">
-          <label for="s-level">{{ t('Comfort') }}</label>
-          <select id="s-level" name="level">
-            <option value="">{{ t('All levels') }}</option>
-            @foreach ($levels as $l)<option value="{{ $l['key'] }}">{{ t($l['title']) }}</option>@endforeach
-          </select>
-        </div>
-        <button type="submit" class="btn has-ar search__go"><span class="bl">{{ t('Show') }} {{ $tours->count() }} {{ t('safaris') }}</span><x-arrow /></button>
+        <fieldset class="hero__who">
+          <legend>{{ t('Who are you travelling with?') }}</legend>
+          @foreach (['Couple', 'Solo', 'Family', 'Friends'] as $w)
+            <label><input type="radio" name="group" value="{{ $w }}" @checked($w === 'Couple') /><span>{{ t($w) }}</span></label>
+          @endforeach
+        </fieldset>
+        <button type="submit" class="btn hero__go"><span class="bl">{{ t('Start planning') }}</span></button>
+        <p class="hero__note">{{ t('Free and with no commitment. A guide replies within 24 hours.') }}</p>
       </form>
-    </div>
-    <div class="hero__now" aria-live="polite">
-      <span>{{ t('Right now, the herds are in') }}</span>
-      <strong>{{ t($now['area']) }}</strong>
     </div>
   </section>
 

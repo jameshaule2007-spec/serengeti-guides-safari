@@ -1,31 +1,45 @@
 /* home: styles za ukurasa huu tu (ndani ya <main>) */
-/* Hero */
-  :where(main) .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: var(--bone); overflow: hidden; }
-  :where(main) .hero__media { position: absolute; inset: 0; }
-  :where(main) .hero__media .hero__ph { position: absolute; inset: 0; height: 100%; }
-  :where(main) .hero__media .photo__label { display: none; }
-  :where(main) .hero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,38,38,.55) 0%, rgba(40,38,38,.45) 40%, rgba(40,38,38,.8) 100%); }
-  :where(main) .hero__content { position: relative; z-index: 1; width: 100%; padding-top: 8rem; padding-bottom: clamp(3rem, 6vw, 4.5rem); text-align: center; } /* katikati, kama kurasa nyingine (ombi la mteja) */
-  :where(main) .hero .kicker { color: var(--ochre); }
-  :where(main) .hero h1 { font-size: clamp(2rem, 5vw, 4.6rem); max-width: 17ch; font-weight: 400; margin: 0 auto 2rem; }
+/* Hero (mtindo wa beachsafari.com): picha zinapishana nyuma, maandishi kushoto, kadi ya kupanga safari kulia */
+  :where(main) .hero { position: relative; min-height: min(100svh, 860px); display: flex; align-items: center; color: var(--bone); overflow: hidden; background: var(--ink); }
+  :where(main) .hero__slides { position: absolute; inset: 0; }
+  :where(main) .hero__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
+  :where(main) .hero__slide.is-on { opacity: 1; }
+  :where(main) .hero__slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 7s linear; }
+  :where(main) .hero__slide.is-on img { transform: scale(1); }
+  :where(main) .hero__slides::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40,38,38,.82) 0%, rgba(40,38,38,.5) 45%, rgba(40,38,38,.15) 75%), linear-gradient(180deg, rgba(40,38,38,.55) 0%, rgba(40,38,38,0) 30%); }
+  :where(main) .hero__grid { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 380px); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-top: 8.5rem; padding-bottom: 4.5rem; }
+  :where(main) .hero__bar { display: block; width: 70px; height: 3px; background: var(--ochre); margin-bottom: 2rem; }
+  :where(main) .hero h1 { font-size: clamp(2.1rem, 4.6vw, 4.2rem); line-height: 1.08; font-weight: 400; max-width: 15ch; margin: 0 0 1.75rem; }
   :where(main) .hero h1 em { color: var(--sand); font-weight: 700; }
-  :where(main) .hero__foot { display: flex; flex-direction: column; align-items: center; gap: 1.75rem; }
-  :where(main) .hero .lede { color: rgba(251,248,246,.85); max-width: 40ch; margin: 0; }
-  :where(main) .hero__ctas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.75rem; }
+  :where(main) .hero .lede { color: rgba(251,248,246,.88); max-width: 46ch; margin: 0 0 1.75rem; }
+  :where(main) .hero__all { color: var(--bone); }
+  :where(main) .hero__card { background: rgba(40,38,38,.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 2rem 1.75rem 1.5rem; border-radius: 6px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); }
+  :where(main) .hero__card h2 { font-size: 1.45rem; line-height: 1.25; font-weight: 400; text-transform: none; color: var(--bone); margin: 0 0 1.5rem; }
+  :where(main) .hero__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem; }
+  :where(main) .hero__f { display: grid; gap: 0.45rem; }
+  :where(main) .hero__f label, :where(main) .hero__who legend { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sand); }
+  :where(main) .hero__f input { font: 500 1rem var(--sans); color: var(--ink); background: var(--bone); border: 0; border-radius: 3px; padding: 0.75rem 0.9rem; width: 100%; }
+  :where(main) .hero__who { border: 0; padding: 0; margin: 0 0 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  :where(main) .hero__who legend { padding: 0; margin-bottom: 0.6rem; }
+  :where(main) .hero__who label { position: relative; cursor: pointer; }
+  :where(main) .hero__who input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  :where(main) .hero__who span { display: block; text-align: center; padding: 0.7rem 0.5rem; border: 1px solid rgba(251,248,246,.28); border-radius: 3px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bone); transition: background .2s, border-color .2s, color .2s; }
+  :where(main) .hero__who label:hover span { border-color: var(--sand); }
+  :where(main) .hero__who input:checked + span { background: var(--sand); border-color: var(--sand); color: var(--ink); }
+  :where(main) .hero__who input:focus-visible + span { outline: 2px solid var(--sand); outline-offset: 2px; }
+  :where(main) .hero__go { width: 100%; justify-content: center; }
+  :where(main) .hero__note { font-size: 0.78rem; color: rgba(251,248,246,.7); text-align: center; margin: 0.9rem 0 0; }
+  @media (max-width: 900px) {
+    :where(main) .hero { min-height: 0; }
+    :where(main) .hero__grid { grid-template-columns: 1fr; padding-top: 7.5rem; padding-bottom: 3rem; }
+    :where(main) .hero__slides::after { background: linear-gradient(180deg, rgba(40,38,38,.7) 0%, rgba(40,38,38,.55) 50%, rgba(40,38,38,.85) 100%); }
+  }
+  @media (prefers-reduced-motion: reduce) { :where(main) .hero__slide, :where(main) .hero__slide img { transition: none; transform: none; } }
   /* Search bar */
-  :where(main) .search { text-align: left; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; margin-top: 2.5rem; background: var(--bone); color: var(--ink); box-shadow: 0 20px 50px -20px rgba(0,0,0,.6); }
-  :where(main) .search__f { padding: 0.9rem 1.2rem; border-right: 1px solid var(--line); display: grid; gap: 0.15rem; }
-  :where(main) .search label { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-  :where(main) .search select { font: 600 1rem var(--sans); color: var(--ink); background: transparent; border: 0; padding: 0.15rem 0; cursor: pointer; }
-  :where(main) .search__go { align-self: center; margin: 0.6rem 0.8rem; }
-  @media (max-width: 800px) { :where(main) .search { grid-template-columns: 1fr; } :where(main) .search__f { border-right: 0; border-bottom: 1px solid var(--line); } :where(main) .search__go { margin: 0.8rem; } }
   /* Trust bar */
   :where(main) .trust { background: var(--ink); color: rgba(251,248,246,.75); }
   :where(main) .trust__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.1rem; font-size: 0.88rem; }
   :where(main) .trust strong { color: var(--ochre); font-weight: 700; margin-right: 0.3rem; }
-  :where(main) .hero__now { position: absolute; z-index: 1; top: 7rem; right: var(--gutter); text-align: right; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(251,248,246,.75); border-right: 2px solid var(--ochre); padding-right: 0.9rem; }
-  :where(main) .hero__now strong { display: block; font: italic 400 1.4rem/1.2 var(--serif); letter-spacing: 0; text-transform: none; color: var(--bone); }
-  @media (max-width: 700px) { :where(main) .hero__now { display: none; } }
 
   /* Stats */
   :where(main) .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; margin-top: clamp(3rem, 7vw, 5rem); padding-top: 2rem; border-top: 1px solid var(--line); }
