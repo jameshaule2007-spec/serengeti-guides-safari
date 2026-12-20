@@ -179,11 +179,23 @@
         <h2>{{ t('Small company.') }} <em>{{ t('Big difference.') }}</em></h2>
         <p class="sechead__text">{{ t('Most safaris in Tanzania are sold by one company and run by another. Ours are planned, driven and answered by the same people.') }}</p>
       </div>
-      <ul class="why">
-        @foreach ($reasons as $i => $r)
-          <li class="reveal"><span>{{ pad2($i + 1) }}</span><h3>{{ t($r['t']) }}</h3><p>{{ t($r['d']) }}</p></li>
-        @endforeach
-      </ul>
+      {{-- Picha upande mmoja, sababu 4 kama kadi upande mwingine --}}
+      <div class="why2">
+        <div class="why2__media reveal">
+          <x-photo :alt="t('Guide watching a leopard from the Land Cruiser')" ratio="4/5" />
+          <p class="why2__badge"><strong>100%</strong>{{ t('private safaris, run by our own team') }}</p>
+        </div>
+        <ul class="why2__list">
+          @foreach ($reasons as $i => $r)
+            <li class="why2__card reveal">
+              <span class="why2__i">{{ pad2($i + 1) }}</span>
+              <h3>{{ t($r['t']) }}</h3>
+              <p>{{ t($r['d']) }}</p>
+            </li>
+          @endforeach
+        </ul>
+      </div>
+      <p class="exp__mix reveal"><a href="/about" class="about3__btn">{{ t('Who we are') }}</a></p>
     </div>
   </section>
 

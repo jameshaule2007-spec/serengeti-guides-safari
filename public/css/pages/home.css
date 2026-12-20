@@ -81,10 +81,6 @@
   @media (max-width: 520px) { :where(main) .exp { grid-template-columns: 1fr; } :where(main) .exp__i .photo { aspect-ratio: 4 / 3 !important; } }
 
   /* Why us */
-  :where(main) .why { list-style: none; padding: 0; margin: clamp(2.5rem, 5vw, 4rem) 0 0; display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  :where(main) .why span { display: block; font: 700 0.8rem var(--sans); letter-spacing: 0.14em; color: var(--ochre); margin-bottom: 1rem; }
-  :where(main) .why h3 { color: var(--bone); margin-bottom: 0.6rem; }
-  :where(main) .why p { font-size: 0.95rem; }
 
   /* Platform ratings */
   :where(main) .plat__n { grid-area: n; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
@@ -231,3 +227,23 @@
   :where(main) .gcard__lang { font-size: 0.8rem; color: var(--muted); padding-top: 0.8rem; border-top: 1px solid var(--line); }
   @media (max-width: 1100px) { :where(main) .gcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { :where(main) .gcards { grid-template-columns: 1fr; } }
+
+  /* Why travel with us: picha + kadi 4 (2x2); kadi inang'aa na mstari wa juu unajaa mtu akipeleka mshale */
+  :where(main) .why2 { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: stretch; }
+  :where(main) .why2__media { position: relative; margin: 0; }
+  :where(main) .why2__media { min-height: 380px; }
+  :where(main) .why2__media .photo { position: absolute; inset: 0; height: 100%; aspect-ratio: auto !important; margin: 0; }
+  :where(main) .why2__media .photo img { width: 100%; height: 100%; object-fit: cover; }
+  :where(main) .why2__badge { position: absolute; left: 1.25rem; bottom: 1.25rem; margin: 0; max-width: 15rem; padding: 1.1rem 1.25rem; background: var(--bone); color: var(--ink) !important; font-size: 0.88rem; line-height: 1.45; }
+  :where(main) .why2__badge strong { display: block; font: 700 2rem/1 var(--sans); color: var(--laterite); margin-bottom: 0.35rem; }
+  :where(main) .why2__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  :where(main) .why2__card { position: relative; display: flex; flex-direction: column; padding: clamp(1.5rem, 2.4vw, 2.1rem); background: rgba(251,248,246,.05); transition: background 0.4s var(--ease), transform 0.4s var(--ease); overflow: hidden; }
+  :where(main) .why2__card::before { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 0; background: var(--sand); transition: width 0.6s var(--ease); }
+  :where(main) .why2__card:hover { background: rgba(251,248,246,.1); transform: translateY(-4px); }
+  :where(main) .why2__card:hover::before { width: 100%; }
+  :where(main) .why2__i { font: 700 clamp(2rem, 3vw, 2.6rem)/1 var(--sans); color: var(--sand); margin-bottom: 1.25rem; }
+  :where(main) .why2__card h3 { color: var(--bone); margin: 0 0 0.6rem; }
+  :where(main) .why2__card p { font-size: 0.95rem; line-height: 1.6; margin: 0; }
+  :where(main) .section--dark .exp__mix { margin-top: clamp(2.5rem, 4vw, 3.5rem); }
+  @media (max-width: 960px) { :where(main) .why2 { grid-template-columns: 1fr; } :where(main) .why2__media { min-height: 0; aspect-ratio: 16 / 9; } }
+  @media (max-width: 560px) { :where(main) .why2__list { grid-template-columns: 1fr; } :where(main) .why2__media { aspect-ratio: 4 / 3; } :where(main) .why2__badge { left: 0.75rem; bottom: 0.75rem; padding: 0.8rem 1rem; max-width: 12rem; font-size: 0.8rem; } :where(main) .why2__badge strong { font-size: 1.5rem; } }
