@@ -87,9 +87,11 @@
   {{-- ============ EXPERIENCES ============ --}}
   <section class="section section--tight">
     <div class="wrap">
-      <div class="head-row reveal">
-        <div><p class="kicker">{{ t('Ways to travel') }}</p><h2>{{ t('One country,') }} <em>{{ t('four kinds of trip.') }}</em></h2></div>
-        <a href="/contact" class="link-arrow">{{ t('Mix them together') }}</a>
+      {{-- Kichwa katikati (mtindo wa fondnessvacations.com "Tanzania Experiences") --}}
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Made around you') }}</p>
+        <h2>{{ t('Tanzania') }} <em>{{ t('experiences') }}</em></h2>
+        <p class="sechead__text">{{ t('From the plains of the Serengeti to the beaches of Zanzibar and the snows of Kilimanjaro, Tanzania has a trip for every kind of traveller: couples, families, friends and those who come alone. Tell us what you love and we will build a private itinerary around it.') }}</p>
       </div>
       <div class="exp">
         @foreach ($experiences as $e)
@@ -103,6 +105,7 @@
           </a>
         @endforeach
       </div>
+      <p class="exp__mix reveal">{{ t('Want two or three of them in one trip?') }} <a href="/contact" class="link-arrow">{{ t('Mix them together') }}</a></p>
     </div>
   </section>
 
