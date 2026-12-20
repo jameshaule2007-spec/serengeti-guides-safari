@@ -117,7 +117,7 @@ tests/Feature/ExampleTest.php  every page in EN/FR/IT, every blog post, /journal
    and the order follows the visitor: hero, about, experiences, popular safaris, destinations, day trips, why us, guides, reviews,
    how it works (ends with "Plan my safari" button + WhatsApp link), blog.
    Reviews (client: "scroll ... motion nzuri"): platform scores as round badges, then all reviews as cards that scroll slowly
-   sideways in 2 rows going opposite ways (`.rvx`, 70s/80s, pause on hover, faded edges; 1 row on mobile; no motion if reduced-motion). Photos are test images (TODO real photos).
+   sideways in 2 rows going opposite ways (`.rvx`, 70s/80s, pause on hover, faded edges; 1 row on mobile; no motion if reduced-motion). No avatar/initials on review cards (client: no guest photos). Photos are test images (TODO real photos).
 
 ## Working on the client's own computer (19 Dec 2026)
 - The client wants to edit the project locally in **VS Code**, inside **XAMPP `htdocs`** (usually `C:\xampp\htdocs`, Windows).

@@ -245,7 +245,6 @@
                   <span class="rv__s" aria-hidden="true">★★★★★</span>
                   <blockquote>“{{ t($r['text']) }}”</blockquote>
                   <figcaption>
-                    <span class="rv__av" aria-hidden="true">{{ mb_substr(preg_replace('/^The /', '', $r['name']), 0, 1) }}</span>
                     <span><strong>{{ t($r['name']) }}</strong>, {{ t($r['from']) }}<small>{{ t($r['trip']) }} {{ t('· via') }} {{ t($r['source']) }}</small></span>
                   </figcaption>
                 </figure>
