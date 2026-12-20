@@ -107,7 +107,9 @@ tests/Feature/ExampleTest.php  every page in EN/FR/IT, every blog post, /journal
    Home "Who we are" block replaced by an **About us section in the fondnessvacations.com layout**: tall photo on the left, bone-2 box
    overlapping it (heading, terracotta subtitle, drop-cap paragraph, square khaki "Who we are" button), and on the right **photos that
    scroll slowly upwards without stopping** (`.reel`, CSS animation 48s, list doubled for a seamless loop; the client did NOT want a video there)
-   plus a checklist with round terracotta ticks. Stats row kept below. Photos are test images (TODO real photos).
+   plus a checklist with round terracotta ticks. Stats row removed (client).
+   "Ways to travel" heading changed to the Fondness style: centred subtitle "Made around you", title "TANZANIA EXPERIENCES", description (`.sechead`);
+   cards unchanged; "Mix them together" line moved below the cards (`.exp__mix`). Photos are test images (TODO real photos).
 
 ## Working on the client's own computer (19 Dec 2026)
 - The client wants to edit the project locally in **VS Code**, inside **XAMPP `htdocs`** (usually `C:\xampp\htdocs`, Windows).
