@@ -56,24 +56,30 @@ class Content
     public static function destination(string $slug): ?array { return self::destinations()->firstWhere('slug', $slug); }
     public static function reviews(): Collection { return collect(self::get('content', 'reviews')); }
     public static function migration(): array { return self::get('content', 'migration'); }
-    // Journal: makala mpya kwanza; 'minutes' = muda wa kusoma (maneno 200 kwa dakika)
+    // Blog: makala mpya kwanza; 'minutes' = muda wa kusoma (maneno 200 kwa dakika, angalau 2)
     public static function posts(): Collection
     {
-        return collect(self::get('journal', 'posts'))
+        return collect(self::get('blog', 'posts'))
             ->map(function (array $p) {
-                $words = str_word_count($p['excerpt']);
+                $text = [$p['title'], $p['excerpt'], $p['tip']];
                 foreach ($p['body'] as $s) {
-                    $words += str_word_count($s['h'].' '.implode(' ', $s['p'] ?? []).' '.implode(' ', $s['list'] ?? []));
+                    array_push($text, $s['h'], ...($s['p'] ?? []), ...($s['list'] ?? []));
                 }
+                $words = count(preg_split('/\s+/u', implode(' ', $text)));
 
-                return $p + ['minutes' => max(2, (int) ceil($words / 200))];
+                return $p + ['minutes' => max(2, (int) round($words / 200))];
             })
             ->sortByDesc('date')
             ->values();
     }
 
     public static function post(string $slug): ?array { return self::posts()->firstWhere('slug', $slug); }
-    public static function postCategories(): array { return self::get('journal', 'categories'); }
-    public static function guideTopics(): array { return self::get('journal', 'guideTopics'); }
+    public static function postCategories(): array { return self::get('blog', 'categories'); }
+    public static function guideTopics(): array { return self::get('blog', 'guideTopics'); }
+
+    // ---------- gallery.php ----------
+    public static function gallery(): array { return self::get('gallery', 'photos'); }
+    public static function galleryCategories(): array { return self::get('gallery', 'categories'); }
+
     public static function faqs(): array { return self::get('content', 'faqs'); }
 }

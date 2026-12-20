@@ -1,0 +1,31 @@
+/* contact-us: styles za ukurasa huu tu (ndani ya <main>) */
+:where(main) .ways { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: 1fr; max-width: 960px; margin-inline: auto; }
+  @media (min-width: 640px) { :where(main) .ways { grid-template-columns: repeat(2, 1fr); } }
+  :where(main) .ways li { display: flex; flex-direction: column; gap: 0.45rem; padding: 1.6rem 1.5rem; background: var(--bone-2); text-align: center; align-items: center; }
+  :where(main) .ways__k { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--laterite); }
+  :where(main) .ways__v { font-size: 1.1rem; font-weight: 700; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+  :where(main) .ways__v--sm { font-size: 1rem; }
+  :where(main) a.ways__v:hover { color: var(--laterite); }
+  :where(main) .ways__n { font-size: 0.85rem; color: var(--muted); }
+
+  :where(main) .cu { display: grid; gap: 3rem; }
+  @media (min-width: 900px) { :where(main) .cu { grid-template-columns: 1fr 1.4fr; align-items: start; } }
+  :where(main) .cu h2 { margin: 0 0 1rem; }
+  :where(main) .cu .lede a { color: var(--laterite); }
+  :where(main) .hours { margin: 2rem 0 0; display: grid; gap: 0.4rem; max-width: 22rem; }
+  :where(main) .hours dt { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+  :where(main) .hours dd { margin: 0; display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; }
+  :where(main) .hours dd span { font-weight: 400; color: var(--ink-2); }
+  :where(main) .social { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 2rem; }
+  :where(main) .social a { font-weight: 600; color: var(--ink); }
+  :where(main) .social a:hover { color: var(--laterite); }
+
+  :where(main) .form { display: grid; gap: 1.1rem; background: var(--bone); padding: clamp(1.5rem, 3vw, 2.5rem); }
+  :where(main) .row { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  :where(main) .field { display: grid; gap: 0.4rem; }
+  :where(main) .field label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+  :where(main) .field input, :where(main) .field select, :where(main) .field textarea { font: inherit; padding: 0.8rem 0.9rem; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 0; width: 100%; }
+  :where(main) .field input:focus, :where(main) .field select:focus, :where(main) .field textarea:focus { outline: 2px solid var(--laterite); outline-offset: -1px; }
+  :where(main) .form .btn { justify-self: start; }
+
+  :where(main) .map iframe { display: block; width: 100%; height: clamp(320px, 45vw, 460px); border: 0; filter: grayscale(0.4) sepia(0.15); }

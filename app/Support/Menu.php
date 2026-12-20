@@ -14,6 +14,7 @@ class Menu
         $destinations = Content::destinations();
 
         return [
+            // Home imerudishwa juu kwa ombi la mteja. Great Migration iko ndani ya Safaris na Destinations.
             ['label' => 'Home', 'href' => '/'],
             [
                 'label' => 'Safaris',
@@ -43,8 +44,8 @@ class Menu
                                 ['label' => 'Honeymoon', 'href' => '/safaris?style=Honeymoon'],
                                 ['label' => 'Family', 'href' => '/safaris?style=Family'],
                                 ['label' => 'Photography', 'href' => '/safaris?style=Photography'],
-                                ['label' => 'Kilimanjaro climbs', 'href' => '/safaris?style=Kilimanjaro'],
-                                ['label' => 'Day trips from Arusha', 'href' => '/safaris?style=Day+trip'],
+                                ['label' => 'Kilimanjaro & trekking', 'href' => '/trekking'],
+                                ['label' => 'Day trips from Arusha', 'href' => '/day-trips'],
                                 ['label' => 'Custom safari', 'href' => '/contact'],
                             ],
                         ],
@@ -55,7 +56,8 @@ class Menu
                     ],
                 ],
             ],
-            ['label' => 'Great Migration', 'href' => '/great-migration'],
+            ['label' => 'Trekking', 'href' => '/trekking'],
+            ['label' => 'Day trips', 'href' => '/day-trips'],
             [
                 'label' => 'Destinations',
                 'href' => '/destinations',
@@ -77,23 +79,33 @@ class Menu
                             'title' => 'Plan around nature',
                             'links' => [
                                 ['label' => 'Migration month by month', 'href' => '/great-migration'],
-                                ['label' => 'Best time to visit', 'href' => '/journal/best-time-to-visit-serengeti'],
-                                ['label' => 'What to pack', 'href' => '/journal/what-to-pack-for-safari'],
+                                ['label' => 'Best time to visit', 'href' => '/blog/best-time-to-visit-serengeti'],
+                                ['label' => 'What to pack', 'href' => '/blog/what-to-pack-for-safari'],
                             ],
                         ],
                     ],
                 ],
             ],
             // 'Our Guides' imetolewa kwenye menu kwa ombi la mteja; kurasa /guides bado zipo (footer, makala)
-            ['label' => 'Journal', 'href' => '/journal'],
+            ['label' => 'Gallery', 'href' => '/gallery'],
+            ['label' => 'Blog', 'href' => '/blog'],
             ['label' => 'About', 'href' => '/about'],
+            ['label' => 'Contact', 'href' => '/contact-us'],
         ];
+    }
+
+    /** Menu ya simu ina nafasi: Home na Great Migration zinabaki humo */
+    public static function mobileItems(): array
+    {
+        $items = self::items();
+
+        return [$items[0], $items[1], ['label' => 'Great Migration', 'href' => '/great-migration'], ...array_slice($items, 2)];
     }
 
     /** Je, ukurasa wa sasa uko chini ya link hii? */
     public static function isActive(string $href): bool
     {
-        $path = '/'.ltrim(request()->path(), '/');
+        $path = Lang::strip(request()->path()); // path bila /fr au /it
 
         if ($href === '/') {
             return $path === '/';

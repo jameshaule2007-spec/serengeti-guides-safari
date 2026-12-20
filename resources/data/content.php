@@ -1,6 +1,6 @@
 <?php
 
-// SAMPLE DATA — waongozaji, timu ya ofisi, gari, maeneo, maoni ya wageni, migration, makala na FAQ.
+// SAMPLE DATA — waongozaji, timu ya ofisi, gari, maeneo, maoni ya wageni, migration na FAQ.
 
 return [
     'destinations' => [
@@ -11,6 +11,67 @@ return [
             'best' => 'All year',
             'blurb' => 'Endless plains, the Great Migration and the highest density of big cats in Africa.',
             'image' => 'Serengeti plains with a lone acacia',
+            'drive' => '5–8 h by road or 1 h by air',
+            'known' => ['Great Migration', 'Big cats', 'Balloon safaris'],
+            'intro' => [
+                'The Serengeti is the reason most people come to Tanzania. Endless grass plains, granite kopjes and acacia woodland stretch north to the Kenyan border, and around two million wildebeest, zebra and gazelle move through them in a circle every year.',
+                'It is also the best place in Africa for big cats. Lions rest on the kopjes, cheetahs hunt on the open plains and leopards sleep in the sausage trees along the Seronera river.',
+            ],
+            'wildlife' => [
+                [
+                    't' => 'Lions',
+                    'd' => 'Large prides around Seronera and the southern kopjes.',
+                ],
+                [
+                    't' => 'Cheetah',
+                    'd' => 'Hunting in the open short-grass plains, especially near Ndutu.',
+                ],
+                [
+                    't' => 'Leopard',
+                    'd' => 'Best in the trees along the Seronera and Grumeti rivers.',
+                ],
+                [
+                    't' => 'Wildebeest',
+                    'd' => 'The Great Migration, here all year in different areas.',
+                ],
+            ],
+            'seasons' => [
+                [
+                    't' => 'December – March',
+                    'd' => 'Calving in the south around Ndutu. Green plains, baby animals and busy predators.',
+                ],
+                [
+                    't' => 'April – May',
+                    'd' => 'Long rains. Quiet parks, lower prices, lush landscapes.',
+                ],
+                [
+                    't' => 'June – October',
+                    'd' => 'Dry season. River crossings in the north from July.',
+                ],
+                [
+                    't' => 'November',
+                    'd' => 'Short rains. The herds move back south.',
+                ],
+            ],
+            'stays' => [
+                [
+                    't' => 'Camping',
+                    'd' => 'Public campsites inside the park, close to the action.',
+                ],
+                [
+                    't' => 'Mid-range',
+                    'd' => 'Tented camps in Seronera that follow the season.',
+                ],
+                [
+                    't' => 'Luxury',
+                    'd' => 'Small mobile camps that move with the herds.',
+                ],
+            ],
+            'getting' => 'Most guests drive in from Arusha through the Ngorongoro highlands, a long but beautiful day. You can also fly from Arusha to one of the bush airstrips in about an hour.',
+            'tip' => [
+                'guide' => 'joseph',
+                'text' => 'Give the Serengeti at least two nights. The first day you arrive, the second day the magic starts.',
+            ],
         ],
         [
             'slug' => 'ngorongoro',
@@ -19,6 +80,63 @@ return [
             'best' => 'All year',
             'blurb' => 'A collapsed volcano holding 25,000 animals — one of the best places on earth to see black rhino.',
             'image' => 'View down into the Ngorongoro Crater',
+            'drive' => '3–4 h from Arusha',
+            'known' => ['Black rhino', 'Crater floor', 'Maasai culture'],
+            'intro' => [
+                'Ngorongoro is a huge volcanic crater, about 20 km across with walls 600 metres high. Inside, grassland, a soda lake, swamps and a small forest hold around 25,000 animals that stay all year.',
+                'Because the animals live in such a small area, the crater is one of the easiest places in Africa to see a lot in one day, and one of the last places in Tanzania to see black rhino.',
+            ],
+            'wildlife' => [
+                [
+                    't' => 'Black rhino',
+                    'd' => 'Shy and rare, usually seen at a distance on the open floor.',
+                ],
+                [
+                    't' => 'Lions',
+                    'd' => 'Big males with dark manes, often close to the road.',
+                ],
+                [
+                    't' => 'Flamingos',
+                    'd' => 'On Lake Magadi in the middle of the crater.',
+                ],
+                [
+                    't' => 'Hippos',
+                    'd' => 'At the Ngoitokitok spring, a classic picnic stop.',
+                ],
+            ],
+            'seasons' => [
+                [
+                    't' => 'All year',
+                    'd' => 'Animals live in the crater all year, so any month works.',
+                ],
+                [
+                    't' => 'June – October',
+                    'd' => 'Dry, clear views, more vehicles. Go down early.',
+                ],
+                [
+                    't' => 'November – May',
+                    'd' => 'Green and quieter, with flowers on the rim.',
+                ],
+            ],
+            'stays' => [
+                [
+                    't' => 'Camping',
+                    'd' => 'Simba campsite on the crater rim. Cold, simple, unforgettable.',
+                ],
+                [
+                    't' => 'Mid-range',
+                    'd' => 'Lodges in Karatu, 45 minutes from the gate.',
+                ],
+                [
+                    't' => 'Luxury',
+                    'd' => 'Lodges on the rim with a view down into the crater.',
+                ],
+            ],
+            'getting' => 'A good road runs from Arusha past Lake Manyara and Karatu to the crater gate. Vehicles can spend a limited time on the crater floor, so we go down at sunrise.',
+            'tip' => [
+                'guide' => 'elisha',
+                'text' => 'Bring a warm jacket. At six in the morning on the rim it feels like Europe in autumn.',
+            ],
         ],
         [
             'slug' => 'tarangire',
@@ -27,6 +145,59 @@ return [
             'best' => 'June – October',
             'blurb' => 'Ancient baobabs and some of the biggest elephant herds in Tanzania.',
             'image' => 'Elephants under baobab trees',
+            'drive' => '2 h from Arusha',
+            'known' => ['Elephants', 'Baobab trees', 'Quiet game drives'],
+            'intro' => [
+                'Tarangire is the park most people pass on the way to the Serengeti, and the one many guests remember most. Giant baobab trees, a river that never dries and, in the dry season, some of the biggest elephant herds in Tanzania.',
+                'It is also much quieter than the Serengeti and Ngorongoro, which makes it a perfect first day on safari.',
+            ],
+            'wildlife' => [
+                [
+                    't' => 'Elephants',
+                    'd' => 'Herds of hundreds along the river in the dry season.',
+                ],
+                [
+                    't' => 'Tree-climbing pythons',
+                    'd' => 'Sometimes seen resting in the branches.',
+                ],
+                [
+                    't' => 'Birds',
+                    'd' => 'More than 500 species, from hornbills to ostriches.',
+                ],
+                [
+                    't' => 'Lions',
+                    'd' => 'Often found resting in the shade near the river.',
+                ],
+            ],
+            'seasons' => [
+                [
+                    't' => 'June – October',
+                    'd' => 'Dry season. Animals gather at the Tarangire river. Best time.',
+                ],
+                [
+                    't' => 'November – May',
+                    'd' => 'Green season. Fewer animals, many birds and newborn animals.',
+                ],
+            ],
+            'stays' => [
+                [
+                    't' => 'Camping',
+                    'd' => 'Public campsite inside the park.',
+                ],
+                [
+                    't' => 'Mid-range',
+                    'd' => 'Tented camps on the edge of the park.',
+                ],
+                [
+                    't' => 'Luxury',
+                    'd' => 'Lodges with views over the river valley.',
+                ],
+            ],
+            'getting' => 'Tarangire is about two hours from Arusha on a good tarmac road, so it is easy to add at the start or the end of any safari, or even as a day trip.',
+            'tip' => [
+                'guide' => 'baraka',
+                'text' => 'Stop the engine near a baobab and just listen. Elephants are much louder than you think.',
+            ],
         ],
         [
             'slug' => 'lake-manyara',
@@ -35,6 +206,59 @@ return [
             'best' => 'All year',
             'blurb' => 'Groundwater forest, flamingos and the famous tree-climbing lions.',
             'image' => 'Flamingos on Lake Manyara',
+            'drive' => '1.5 h from Arusha',
+            'known' => ['Flamingos', 'Tree-climbing lions', 'Forest walks'],
+            'intro' => [
+                'Lake Manyara is a small park at the foot of the Rift Valley wall. It starts with a green groundwater forest full of baboons and blue monkeys, then opens onto a shallow soda lake that can turn pink with flamingos.',
+                'It is a short drive from Arusha and fits easily into the first or last day of a safari.',
+            ],
+            'wildlife' => [
+                [
+                    't' => 'Flamingos',
+                    'd' => 'Thousands on the lake in wet years.',
+                ],
+                [
+                    't' => 'Tree-climbing lions',
+                    'd' => 'Famous here, though not easy to find.',
+                ],
+                [
+                    't' => 'Baboons',
+                    'd' => 'Large troops in the forest near the gate.',
+                ],
+                [
+                    't' => 'Hippos',
+                    'd' => 'At the hippo pool near the lake shore.',
+                ],
+            ],
+            'seasons' => [
+                [
+                    't' => 'All year',
+                    'd' => 'The forest stays green and the park is good in any month.',
+                ],
+                [
+                    't' => 'November – June',
+                    'd' => 'Best for flamingos and migrating birds.',
+                ],
+            ],
+            'stays' => [
+                [
+                    't' => 'Camping',
+                    'd' => 'Campsites in Mto wa Mbu village just outside the gate.',
+                ],
+                [
+                    't' => 'Mid-range',
+                    'd' => 'Lodges on the Rift Valley escarpment.',
+                ],
+                [
+                    't' => 'Luxury',
+                    'd' => 'Lodges with views over the lake.',
+                ],
+            ],
+            'getting' => 'Lake Manyara is about an hour and a half from Arusha, on the main road to Ngorongoro and the Serengeti.',
+            'tip' => [
+                'guide' => 'neema',
+                'text' => 'Walk in Mto wa Mbu village before you leave. More than 100 tribes live there side by side.',
+            ],
         ],
         [
             'slug' => 'zanzibar',
@@ -43,6 +267,63 @@ return [
             'best' => 'June – October, Dec – Feb',
             'blurb' => 'White sand, Stone Town and the perfect place to rest after the dust.',
             'image' => 'Dhow sailing off a Zanzibar beach',
+            'drive' => '1 h flight from Arusha',
+            'known' => ['Beaches', 'Stone Town', 'Spice farms'],
+            'intro' => [
+                'After days of dust and early mornings, Zanzibar is where our guests slow down. White sand, warm Indian Ocean water and the old streets of Stone Town, a UNESCO World Heritage site.',
+                'We arrange the flight from Arusha, the transfers and a beach hotel that fits your budget, so the island is part of the same trip.',
+            ],
+            'wildlife' => [
+                [
+                    't' => 'Red colobus monkeys',
+                    'd' => 'Found only on Zanzibar, in Jozani forest.',
+                ],
+                [
+                    't' => 'Dolphins',
+                    'd' => 'Often seen off the south coast.',
+                ],
+                [
+                    't' => 'Sea turtles',
+                    'd' => 'At the turtle sanctuary in Nungwi.',
+                ],
+                [
+                    't' => 'Coral reefs',
+                    'd' => 'Snorkelling at Mnemba atoll.',
+                ],
+            ],
+            'seasons' => [
+                [
+                    't' => 'June – October',
+                    'd' => 'Dry and sunny, with a fresh breeze.',
+                ],
+                [
+                    't' => 'December – February',
+                    'd' => 'Hot and calm, perfect beach weather.',
+                ],
+                [
+                    't' => 'March – May',
+                    'd' => 'Long rains, some hotels close.',
+                ],
+            ],
+            'stays' => [
+                [
+                    't' => 'Mid-range',
+                    'd' => 'Small beach hotels on the north and east coast.',
+                ],
+                [
+                    't' => 'Luxury',
+                    'd' => 'Beach villas and boutique hotels.',
+                ],
+                [
+                    't' => 'Stone Town',
+                    'd' => 'A night or two in a restored old house.',
+                ],
+            ],
+            'getting' => 'Daily flights from Arusha or Kilimanjaro take about an hour. Our driver meets you at the airport and takes you to your hotel.',
+            'tip' => [
+                'guide' => 'elisha',
+                'text' => 'Walk through Stone Town at sunset and eat at the Forodhani night market.',
+            ],
         ],
     ],
     'faqs' => [
@@ -149,7 +430,12 @@ return [
                 'Tanzania Bird Atlas contributor',
             ],
             'parks' => ['Lake Manyara', 'Tarangire', 'Arusha National Park'],
-            'tours' => ['family-safari', 'ngorongoro-tarangire-2-days', 'arusha-national-park-day-trip', 'safari-and-zanzibar'],
+            'tours' => [
+                'family-safari',
+                'ngorongoro-tarangire-2-days',
+                'arusha-national-park-day-trip',
+                'safari-and-zanzibar',
+            ],
             'image' => 'Guide with binoculars on the crater rim',
             'tone' => 'sand',
         ],
@@ -257,7 +543,11 @@ return [
                 'title' => 'A million flamingos',
                 'text' => 'Lake Manyara in a wet year turns pink. We counted the flamingos for fun and gave up after an hour.',
             ],
-            'certs' => ['Diploma in Tour Guiding, Pasiansi Institute', 'TANAPA Professional Guide Licence', 'First Aid at Work'],
+            'certs' => [
+                'Diploma in Tour Guiding, Pasiansi Institute',
+                'TANAPA Professional Guide Licence',
+                'First Aid at Work',
+            ],
             'parks' => ['Lake Manyara', 'Lake Eyasi', 'Ngorongoro'],
             'tours' => ['ngorongoro-tarangire-2-days', 'materuni-waterfalls-coffee-tour', 'arusha-national-park-day-trip'],
             'image' => 'Guide with Hadzabe hunters at Lake Eyasi',
@@ -307,10 +597,34 @@ return [
             'x' => 24,
             'y' => 48,
         ],
-        ['m' => 'Jul', 'area' => 'Northern Serengeti', 'note' => 'Herds reach the Mara River.', 'x' => 52, 'y' => 22],
-        ['m' => 'Aug', 'area' => 'Mara River', 'note' => 'Peak river crossings.', 'x' => 55, 'y' => 15],
-        ['m' => 'Sep', 'area' => 'Mara River', 'note' => 'Crossings back and forth.', 'x' => 58, 'y' => 14],
-        ['m' => 'Oct', 'area' => 'Northern Serengeti', 'note' => 'Herds begin to drift south.', 'x' => 62, 'y' => 25],
+        [
+            'm' => 'Jul',
+            'area' => 'Northern Serengeti',
+            'note' => 'Herds reach the Mara River.',
+            'x' => 52,
+            'y' => 22,
+        ],
+        [
+            'm' => 'Aug',
+            'area' => 'Mara River',
+            'note' => 'Peak river crossings.',
+            'x' => 55,
+            'y' => 15,
+        ],
+        [
+            'm' => 'Sep',
+            'area' => 'Mara River',
+            'note' => 'Crossings back and forth.',
+            'x' => 58,
+            'y' => 14,
+        ],
+        [
+            'm' => 'Oct',
+            'area' => 'Northern Serengeti',
+            'note' => 'Herds begin to drift south.',
+            'x' => 62,
+            'y' => 25,
+        ],
         [
             'm' => 'Nov',
             'area' => 'Eastern Serengeti',
@@ -408,13 +722,37 @@ return [
     ],
     'specialities' => ['Big cats', 'Migration', 'Birding', 'Photography', 'Families', 'Kilimanjaro', 'Culture'],
     'vehicle' => [
-        ['t' => 'Pop-up roof', 'd' => 'Stand up, 360° view, shade overhead.'],
-        ['t' => 'Window seat guaranteed', 'd' => 'Maximum 6 guests, often just you.'],
-        ['t' => 'Fridge on board', 'd' => 'Cold water, sodas and a sundowner beer.'],
-        ['t' => 'Charging at every seat', 'd' => 'USB and 220V for cameras and phones.'],
-        ['t' => 'Binoculars & field guides', 'd' => 'One pair per guest, plus bird and mammal books.'],
-        ['t' => 'Wi-Fi & radio', 'd' => 'Stay in touch with home and with other guides.'],
-        ['t' => 'First-aid kit', 'd' => 'Every guide is first-aid certified.'],
-        ['t' => 'Bean bags', 'd' => 'Steady rests for long lenses.'],
+        [
+            't' => 'Pop-up roof',
+            'd' => 'Stand up, 360° view, shade overhead.',
+        ],
+        [
+            't' => 'Window seat guaranteed',
+            'd' => 'Maximum 6 guests, often just you.',
+        ],
+        [
+            't' => 'Fridge on board',
+            'd' => 'Cold water, sodas and a sundowner beer.',
+        ],
+        [
+            't' => 'Charging at every seat',
+            'd' => 'USB and 220V for cameras and phones.',
+        ],
+        [
+            't' => 'Binoculars & field guides',
+            'd' => 'One pair per guest, plus bird and mammal books.',
+        ],
+        [
+            't' => 'Wi-Fi & radio',
+            'd' => 'Stay in touch with home and with other guides.',
+        ],
+        [
+            't' => 'First-aid kit',
+            'd' => 'Every guide is first-aid certified.',
+        ],
+        [
+            't' => 'Bean bags',
+            'd' => 'Steady rests for long lenses.',
+        ],
     ],
 ];

@@ -1,8 +1,8 @@
 /* faq: styles za ukurasa huu tu (ndani ya <main>) */
 :where(main) .faq { max-width: 860px; border-top: 1px solid var(--ink); }
-:where(main) details { border-bottom: 1px solid var(--line); }
-:where(main) summary { font: 400 clamp(1.3rem, 2.2vw, 1.7rem)/1.3 var(--serif); padding: 1.5rem 2.5rem 1.5rem 0; cursor: pointer; list-style: none; position: relative; }
-:where(main) summary::-webkit-details-marker { display: none; }
-:where(main) summary::after { content: '+'; position: absolute; right: 0; top: 1.4rem; color: var(--laterite); }
-:where(main) details[open] summary::after { content: '–'; }
-:where(main) details p { color: var(--ink-2); padding-bottom: 1.5rem; }
+  :where(main) details { border-bottom: 1px solid var(--line); }
+  :where(main) summary { font: 400 clamp(1.3rem, 2.2vw, 1.7rem)/1.3 var(--serif); padding: 1.5rem 2.5rem 1.5rem 0; cursor: pointer; list-style: none; position: relative; }
+  :where(main) summary::-webkit-details-marker { display: none; }
+  :where(main) summary::after { content: '+'; position: absolute; right: 0; top: 1.4rem; color: var(--laterite); }
+  :where(main) details[open] summary::after { content: '–'; }
+  :where(main) details p { color: var(--ink-2); padding-bottom: 1.5rem; }

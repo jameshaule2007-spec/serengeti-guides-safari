@@ -1,5 +1,14 @@
-// Script za kila ukurasa: header (mega menu + menu ya simu), reveal on scroll, na sarafu.
+// Script za kila ukurasa: menu ya lugha, header (mega menu + menu ya simu), reveal on scroll, na sarafu.
 (function () {
+  // ---------- Menu ya lugha: fungua kwa click, funga kwa click nje au Esc ----------
+  const langWrap = document.querySelector('[data-lang]');
+  const langBtn = langWrap && langWrap.querySelector('[data-lang-btn]');
+  const langMenu = langWrap && langWrap.querySelector('[data-lang-menu]');
+  const setLang = (open) => { if (!langBtn || !langMenu) return; langBtn.setAttribute('aria-expanded', String(open)); langMenu.hidden = !open; };
+  if (langBtn) langBtn.addEventListener('click', (e) => { e.stopPropagation(); setLang(langMenu.hidden); });
+  document.addEventListener('click', (e) => { if (langWrap && !langWrap.contains(e.target)) setLang(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setLang(false); });
+
   // ---------- Header ----------
   const header = document.querySelector('[data-header]');
   const burger = document.querySelector('[data-burger]');
@@ -37,7 +46,10 @@
 
   const canHover = window.matchMedia('(hover: hover)').matches;
   items.forEach((li) => {
-    triggerOf(li).addEventListener('click', () => (li.classList.contains('is-open') ? closeAll() : open(li)));
+    // Kubofya "Safaris"/"Destinations" kunapeleka kwenye ukurasa wake. Paneli inafunguka kwa hover,
+    // kwa kishale cha chini kwenye keyboard, na (kwenye skrini za kugusa) kwa mguso wa kwanza.
+    triggerOf(li).addEventListener('click', (e) => { if (!canHover && !li.classList.contains('is-open')) { e.preventDefault(); open(li); } });
+    triggerOf(li).addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); open(li); const a = panelOf(li).querySelector('a'); if (a) a.focus(); } });
     if (canHover) {
       li.addEventListener('mouseenter', () => open(li));
       li.addEventListener('mouseleave', () => { closeTimer = window.setTimeout(closeAll, 180); });

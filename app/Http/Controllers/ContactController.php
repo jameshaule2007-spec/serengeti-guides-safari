@@ -31,7 +31,7 @@ class ContactController extends Controller
     {
         // _gotcha ni mtego wa spam bots: binadamu haioni, kwa hiyo ikijazwa tunapuuza ombi.
         if (filled($request->input('_gotcha'))) {
-            return redirect()->route('contact')->with('sent', true);
+            return redirect(lang_url('/contact'))->with('sent', true);
         }
 
         $data = $request->validate([
@@ -86,7 +86,65 @@ class ContactController extends Controller
             return back()->withInput()->with('mail_error', true);
         }
 
-        return redirect()->route('contact')->with('sent', true);
+        return redirect(lang_url('/contact'))->with('sent', true);
+    }
+
+    /** Ukurasa wa "Contact us" (simu, WhatsApp, email, ramani na fomu fupi) */
+    public function contactUs(): View
+    {
+        $site = Content::site();
+
+        return view('pages.contact-us', [
+            'hours' => Content::hours(),
+            'subjects' => ['Safari', 'Kilimanjaro or trekking', 'Day trip', 'Booking I already have', 'Something else'],
+            'schema' => [
+                '@context' => 'https://schema.org',
+                '@type' => 'TravelAgency',
+                'name' => $site['name'],
+                'email' => $site['email'],
+                'telephone' => $site['phone'],
+                'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Arusha', 'addressCountry' => 'TZ'],
+            ],
+        ]);
+    }
+
+    /** Fomu fupi ya /contact-us */
+    public function message(Request $request): RedirectResponse
+    {
+        if (filled($request->input('_gotcha'))) {
+            return redirect(lang_url('/contact-us'))->with('sent', true);
+        }
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:160'],
+            'phone' => ['nullable', 'string', 'max:40'],
+            'subject' => ['nullable', 'string', 'max:60'],
+            'message' => ['required', 'string', 'max:5000'],
+        ]);
+
+        $body = implode("\n", [
+            'New message from the website (Contact us)',
+            '',
+            'Name: '.$data['name'],
+            'Email: '.$data['email'],
+            'WhatsApp / phone: '.($data['phone'] ?? '—'),
+            'Subject: '.($data['subject'] ?? '—'),
+            '',
+            $data['message'],
+        ]);
+
+        try {
+            Mail::raw($body, fn ($m) => $m->to(Content::site('email'))
+                ->replyTo($data['email'], $data['name'])
+                ->subject('Website message: '.($data['subject'] ?? 'General').' ('.$data['name'].')'));
+        } catch (\Throwable $e) {
+            Log::error('Contact-us email failed', ['error' => $e->getMessage()]);
+
+            return back()->withInput()->with('mail_error', true);
+        }
+
+        return redirect(lang_url('/contact-us'))->with('sent', true);
     }
 
     public function newsletter(Request $request): RedirectResponse

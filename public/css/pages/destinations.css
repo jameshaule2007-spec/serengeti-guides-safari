@@ -1,5 +1,43 @@
 /* destinations: styles za ukurasa huu tu (ndani ya <main>) */
-:where(main) .d { text-decoration: none; }
-:where(main) .d h2 { font-size: 2rem; margin-top: 1.25rem; }
-:where(main) .d:hover h2 { color: var(--laterite); }
-:where(main) .d p { color: var(--ink-2); font-size: 0.98rem; }
+:where(main) .dpanel { padding-block: clamp(2.5rem, 5vw, 4rem); border-bottom: 1px solid var(--line); }
+  :where(main) .dpanel__in { display: grid; gap: 2.5rem; }
+  :where(main) .dpanel__media { position: relative; display: none; }
+  :where(main) .dpanel__media .photo__label { display: none; }
+  :where(main) .dpanel__cap { position: absolute; inset: auto 0 0 0; margin: 0; padding: 1.25rem; font: 400 1.1rem/1.3 var(--serif); color: var(--bone); background: linear-gradient(0deg, rgba(40, 38, 38, 0.85), transparent); }
+  :where(main) .dpanel__cols { display: grid; gap: 2rem; align-content: start; }
+  :where(main) .dpanel__h { font: 700 0.72rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; padding-bottom: 1rem; margin: 0 0 1rem; border-bottom: 1px solid var(--line); }
+  :where(main) .dpanel ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+  :where(main) .dpanel li a { text-decoration: none; font-size: 1rem; }
+  :where(main) .dpanel li a:hover { text-decoration: underline; }
+  :where(main) .dpanel small { display: block; margin-top: 0.3rem; font-size: 0.78rem; color: var(--muted); }
+  @media (min-width: 700px) { :where(main) .dpanel__cols { grid-template-columns: repeat(3, 1fr); } :where(main) .dpanel__h { display: flex; align-items: flex-end; min-height: calc(2.6em + 1rem); line-height: 1.3; } }
+  @media (min-width: 1000px) { :where(main) .dpanel__media { display: block; } :where(main) .dpanel__in { grid-template-columns: 280px 1fr; gap: 3rem; } }
+
+  :where(main) .dgrid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  /* Kadi ya picha nzima, maandishi katikati juu ya kivuli (mfano wa mteja) */
+  :where(main) .dc { position: relative; overflow: hidden; scroll-margin-top: 6rem; background: var(--ink); }
+  :where(main) .dc__link { position: relative; display: flex; align-items: flex-end; min-height: 30rem; height: 100%; text-decoration: none; color: var(--bone); }
+  :where(main) .dc .dc__bg { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto !important; transition: transform 1.2s var(--ease); }
+  :where(main) .dc .dc__bg .photo__label { display: none; }
+  :where(main) .dc__link:hover .dc__bg { transform: scale(1.05); }
+  :where(main) .dc__link::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(20, 17, 13, 0.25) 0%, rgba(20, 17, 13, 0.45) 40%, rgba(20, 17, 13, 0.8) 100%); }
+  :where(main) .dc__body { position: relative; z-index: 2; width: 100%; padding: 2rem 1.5rem 2rem; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  :where(main) .dc__tag { position: absolute; z-index: 2; top: 1rem; left: 1rem; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.85rem; border-radius: 999px; background: rgba(20, 17, 13, 0.6); color: var(--bone); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  :where(main) .dc__tag svg { width: 0.95rem; height: 0.95rem; fill: currentColor; }
+  :where(main) .dc__kicker { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 700; color: #e6dc9b; }
+  :where(main) .dc h2 { margin: 0 0 0.9rem; font-size: clamp(1.7rem, 2.4vw, 2.1rem); font-weight: 500; line-height: 1.2; text-transform: none; letter-spacing: 0; color: #fff; }
+  :where(main) .dc__meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.2rem; margin: 0 0 1.1rem; font-size: 0.9rem; color: rgba(255, 255, 255, 0.9); }
+  :where(main) .dc__meta span { display: inline-flex; align-items: center; gap: 0.4rem; }
+  :where(main) .dc__meta svg { width: 1rem; height: 1rem; flex: none; fill: none; stroke: #e6dc9b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  :where(main) .dc__price { margin: 0 0 0.35rem; font-size: 0.95rem; color: #fff; }
+  :where(main) .dc__price strong { font-size: 1.45rem; margin: 0 0.15rem; }
+  :where(main) .dc__sub { margin: 0 0 1.4rem; font-size: 0.82rem; color: rgba(255, 255, 255, 0.75); }
+  :where(main) .dc__cta { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.6rem; border-radius: 6px; background: #2f5a2a; color: #fff; font-size: 0.95rem; font-weight: 700; transition: background 0.3s; }
+  :where(main) .dc__cta svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease); }
+  :where(main) .dc__link:hover .dc__cta { background: #3d7336; }
+  :where(main) .dc__link:hover .dc__cta svg { transform: translateX(3px); }
+
+  :where(main) .dcta { display: grid; gap: 2rem; align-items: end; }
+  :where(main) .dcta h2 { margin-top: 0; }
+  :where(main) .dcta__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+  @media (min-width: 900px) { :where(main) .dcta { grid-template-columns: 2fr 1fr; } :where(main) .dcta__btns { justify-content: flex-end; } }
