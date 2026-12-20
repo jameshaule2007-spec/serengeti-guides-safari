@@ -102,6 +102,12 @@ tests/Feature/ExampleTest.php  every page in EN/FR/IT, every blog post, /journal
    that opens `/contact?adults=&children=&group=` with the form pre-filled. Old quick search and "herds are in" badge removed from the hero.
    Then `main` was made Laravel and the Astro version deleted (client's request).
 
+11. **Navigation + About us (20 Dec 2026):** header rebuilt in beachsafari.com style (see Design decisions), `/search` page.
+   Home "Who we are" block replaced by an **About us section in the fondnessvacations.com layout**: tall photo on the left, bone-2 box
+   overlapping it (heading, terracotta subtitle, drop-cap paragraph, square khaki "Who we are" button), and on the right **photos that
+   scroll slowly upwards without stopping** (`.reel`, CSS animation 48s, list doubled for a seamless loop; the client did NOT want a video there)
+   plus a checklist with round terracotta ticks. Stats row kept below. Photos are test images (TODO real photos).
+
 ## Working on the client's own computer (19 Dec 2026)
 - The client wants to edit the project locally in **VS Code**, inside **XAMPP `htdocs`** (usually `C:\xampp\htdocs`, Windows).
 - No computer was attached to the cloud session (list_computer_folders was empty), so I could not copy files there. I gave the client the steps:

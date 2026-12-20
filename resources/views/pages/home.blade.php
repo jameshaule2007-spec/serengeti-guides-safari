@@ -51,16 +51,35 @@
 
   {{-- ============ INTRO / TRUST ============ --}}
   <section class="section">
-    <div class="wrap split">
-      <div class="reveal">
-        <p class="kicker">{{ t('Who we are') }}</p>
-        <h2>{{ t('We are guides first. A company second.') }}</h2>
+    {{-- About us kwa mpangilio wa fondnessvacations.com: picha kushoto, kisanduku juu yake,
+         kulia picha zinazopanda polepole bila kusimama (badala ya video) + orodha ya sababu --}}
+    <div class="wrap about3">
+      <x-photo :alt="t('Our guide at the Serengeti National Park gate')" tone="sand" ratio="2/3" class="about3__ph" />
+
+      <div class="about3__box reveal">
+        <h2>{{ t('About us') }}</h2>
+        <p class="about3__sub">{{ t('Tanzania, shown to you by the people who live here') }}</p>
+        <p class="about3__lead">{!! str_replace('{name}', '<strong>'.e($site['name']).'</strong>', e(t('At {name}, we plan private safaris across northern Tanzania, built around the way you like to travel. Our guides grew up near the parks, and the person who plans your trip is often the one who drives it. Whether it is the Serengeti, the Ngorongoro Crater, a climb on Kilimanjaro or a few days on Zanzibar, we make every day count.'))) !!}</p>
+        <p>{{ t('We work with you until the itinerary feels right: the parks, the pace, the lodges or camps and the budget. A private vehicle, honest advice and one phone number that answers day and night.') }}</p>
+        <a href="/about" class="about3__btn">{{ t('Who we are') }}</a>
       </div>
-      <div class="reveal">
-        <p class="lede">
-          {{ t('Serengeti Guides Safari was started by guides who spent years driving for other companies. We wanted to run safaris the way we would want them: unhurried, honest about what you will see, and with the person who plans your trip also the person who drives it.') }}
-        </p>
-        <a href="/about" class="link-arrow">{{ t('Our story') }}</a>
+
+      <div class="about3__side">
+        {{-- Picha zinapanda kutoka chini kwenda juu bila kusimama. Orodha inarudiwa mara mbili ili mzunguko usionekane.
+             TODO: weka picha halisi za kampuni --}}
+        @php($reel = ['zebra', 'giraffe', 'leopard', 'impala', 'rhino', 'meerkat', 'zebra-2', 'giraffe-2'])
+        <div class="reel" aria-hidden="true">
+          <div class="reel__track">
+            @foreach ([...$reel, ...$reel] as $img)
+              <img src="/images/test/{{ $img }}.jpg" alt="" loading="lazy" decoding="async" />
+            @endforeach
+          </div>
+        </div>
+        <ul class="about3__list">
+          @foreach (['100% based in Tanzania', 'Fast replies from a real guide', 'Fair prices and a free quote', 'Top-rated on TripAdvisor'] as $li)
+            <li><span class="about3__tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.5 7 11.5 12.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{{ t($li) }}</li>
+          @endforeach
+        </ul>
       </div>
     </div>
     <div class="wrap stats reveal">
