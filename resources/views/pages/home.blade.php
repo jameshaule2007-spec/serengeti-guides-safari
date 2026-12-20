@@ -112,16 +112,15 @@
   {{-- ============ FEATURED SAFARIS ============ --}}
   <section class="section section--sand">
     <div class="wrap">
-      <div class="head-row reveal">
-        <div>
-          <p class="kicker">{{ t('Safaris') }}</p>
-          <h2>{{ t('Starting points,') }} <em>{{ t('not packages.') }}</em></h2>
-        </div>
-        <a href="/safaris" class="link-arrow">{{ t('All safaris') }}</a>
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Starting points, not packages') }}</p>
+        <h2>{{ t('Our most') }} <em>{{ t('popular safaris') }}</em></h2>
+        <p class="sechead__text">{{ t('A few of the trips our guests book most, from short lodge safaris to the long loop through the northern parks. Every one is private and can be changed: more days, other parks, a different level of comfort.') }}</p>
       </div>
       <div class="grid-3">
         @foreach ($featured as $i => $t)<x-tour-card :tour="$t" :index="$i" />@endforeach
       </div>
+      <p class="exp__mix reveal"><a href="/safaris" class="link-arrow">{{ t('All safaris') }}</a></p>
     </div>
   </section>
 
