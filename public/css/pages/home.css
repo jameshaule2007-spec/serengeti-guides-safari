@@ -160,24 +160,22 @@
   :where(main) .section--dark .sechead__sub { color: var(--sand); }
   :where(main) .section--dark .sechead__text { color: rgba(251, 248, 246, 0.78); }
 
-  /* Destinations: kadi zenye picha (mosaic) */
-  :where(main) .dgrid { display: grid; grid-template-columns: 1.35fr 1fr 1fr; grid-auto-rows: clamp(240px, 21vw, 330px); gap: 1rem; }
-  :where(main) .dcard { position: relative; display: block; overflow: hidden; color: #fff; text-decoration: none; background: var(--ink); }
-  :where(main) .dcard--big { grid-row: span 2; }
+  /* Destinations: kadi 5 za ukubwa sawa, zimepangwa mstari mmoja (mteja hakupenda mosaic) */
+  :where(main) .dgrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  :where(main) .dcard { position: relative; display: block; flex: 0 0 calc((100% - 4rem) / 5); aspect-ratio: 3 / 4; overflow: hidden; color: #fff; text-decoration: none; background: var(--ink); }
   :where(main) .dcard .photo { position: absolute; inset: 0; aspect-ratio: auto !important; height: 100%; margin: 0; transition: transform 0.9s var(--ease); }
   :where(main) .dcard .photo img { width: 100%; height: 100%; object-fit: cover; }
-  :where(main) .dcard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,18,16,0) 35%, rgba(20,18,16,.78) 100%); }
+  :where(main) .dcard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,18,16,0) 45%, rgba(20,18,16,.8) 100%); }
   :where(main) .dcard:hover .photo { transform: scale(1.05); }
-  :where(main) .dcard__body { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: clamp(1.1rem, 2vw, 1.6rem); display: flex; flex-direction: column; gap: 0.35rem; }
-  :where(main) .dcard__best { align-self: flex-start; background: var(--bone); color: var(--ink); font: 700 0.66rem/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; padding: 0.45rem 0.6rem; margin-bottom: 0.4rem; }
-  :where(main) .dcard__n { font: 600 clamp(1.3rem, 2vw, 1.7rem)/1.1 var(--sans); text-transform: uppercase; }
-  :where(main) .dcard--big .dcard__n { font-size: clamp(1.7rem, 3vw, 2.5rem); }
-  :where(main) .dcard__b { font-size: 0.92rem; line-height: 1.5; color: rgba(255,255,255,.85); max-width: 46ch; }
-  :where(main) .dcard:not(.dcard--big) .dcard__b { display: none; }
+  :where(main) .dcard__body { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem; }
+  :where(main) .dcard__best { align-self: flex-start; background: var(--bone); color: var(--ink); font: 700 0.62rem/1.2 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; padding: 0.4rem 0.55rem; margin-bottom: 0.35rem; }
+  :where(main) .dcard__n { font: 600 clamp(1.15rem, 1.5vw, 1.45rem)/1.15 var(--sans); text-transform: uppercase; }
+  :where(main) .dcard__b { display: none; }
   :where(main) .dcard__meta { font-size: 0.85rem; color: var(--sand); }
   :where(main) .dcard__meta .money { color: inherit; }
-  @media (max-width: 960px) { :where(main) .dgrid { grid-template-columns: 1fr 1fr; } :where(main) .dcard--big { grid-column: span 2; grid-row: span 1; } }
-  @media (max-width: 560px) { :where(main) .dgrid { grid-template-columns: 1fr; grid-auto-rows: 260px; } :where(main) .dcard--big { grid-column: auto; } }
+  @media (max-width: 1100px) { :where(main) .dcard { flex-basis: calc((100% - 2rem) / 3); } }
+  @media (max-width: 700px) { :where(main) .dcard { flex-basis: calc((100% - 1rem) / 2); } }
+  @media (max-width: 460px) { :where(main) .dcard { flex-basis: 100%; aspect-ratio: 4 / 3; } }
 
   /* How it works: mwito wa kuchukua hatua */
   :where(main) .howcta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.75rem; margin-top: clamp(2.5rem, 4vw, 3.5rem); }

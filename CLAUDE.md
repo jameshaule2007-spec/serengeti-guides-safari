@@ -113,7 +113,7 @@ tests/Feature/ExampleTest.php  every page in EN/FR/IT, every blog post, /journal
    "All safaris" link below the cards). Then (client: "sehemu zote") every home section got the same centred `.sechead`
    (subtitle, title, description) with its "All ..." link or button centred below (`.exp__mix`).
    Great Migration teaser (months row) removed from home at the client's request (/great-migration page still exists).
-   Then (client: "badili muonekano ... userflow"): Destinations became photo cards (mosaic, Serengeti large; best season, N safaris + from price),
+   Then (client: "badili muonekano ... userflow"): Destinations became photo cards (best season, N safaris + from price; client rejected the mosaic, so now 5 equal 3/4 cards in one row),
    and the order follows the visitor: hero, about, experiences, popular safaris, destinations, day trips, why us, guides, reviews,
    how it works (ends with "Plan my safari" button + WhatsApp link), blog. Photos are test images (TODO real photos).
 

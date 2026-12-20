@@ -134,7 +134,7 @@
       </div>
       <div class="dgrid">
         @foreach ($destinations as $i => $d)
-          <a href="/destinations/{{ $d['slug'] }}" @class(['dcard reveal', 'dcard--big' => $i === 0])>
+          <a href="/destinations/{{ $d['slug'] }}" class="dcard reveal">
             <x-photo :alt="t($d['image'])" ratio="4/3" />
             <span class="dcard__body">
               <span class="dcard__best">{{ t('Best:') }} {{ t($d['best']) }}</span>
