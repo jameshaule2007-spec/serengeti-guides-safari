@@ -157,7 +157,9 @@ tests/Feature/ExampleTest.php  every page in EN/FR/IT, every blog post, /journal
    green-season-moru-kopjes, southbound-herds-lobo), "Travelling with the herds" (8 animals), dark "Good to know" tips + button.
    Data in `content.php` → `migrationGuide`; CSS `.mg-*` in pages/migration.css; FR/IT added. Accordion "+" markers are now a small
    golf-club SVG (`public/images/icons/golf-club.svg`, rotates when open) on FAQ, day trips, trekking, safari days, mobile menu.
-   Facts are approximate, commonly cited figures; prices are samples.
+   Facts are approximate, commonly cited figures; prices are samples. Also copied into the preview artifact (version 1797869702-3678):
+   migration pages, safaris listing and the 12 new safari pages (EN/FR/IT) were rebuilt from Laravel's <main> inside the artifact's own
+   header/footer (scratchpad build.py approach), plus the golf-club CSS.
 
 ## Working on the client's own computer (19 Dec 2026)
 - The client wants to edit the project locally in **VS Code**, inside **XAMPP `htdocs`** (usually `C:\xampp\htdocs`, Windows).
