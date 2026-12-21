@@ -17,8 +17,8 @@
     <div class="wrap hero__grid">
       <div class="hero__text">
         <span class="hero__bar" aria-hidden="true"></span>
-        <h1>{{ t('Private safaris') }} <em>{{ t('and beach escapes') }}</em> {{ t('in Tanzania & Zanzibar') }}</h1>
-        <p class="lede">{{ t('From the Serengeti and Ngorongoro to the white sand of Zanzibar. Tanzanian-owned, guide-led and built around you, not a brochure.') }}</p>
+        <h1>{{ t('Wild Tanzania,') }} <em>{{ t('guided by people') }}</em> {{ t('who grew up here') }}</h1>
+        <p class="lede">{{ t('Serengeti, Ngorongoro, Kilimanjaro and Zanzibar. Private trips planned in Arusha by our own guides, around your dates and your budget.') }}</p>
         <a href="/safaris" class="link-arrow hero__all">{{ t('See all safaris') }}</a>
       </div>
 
