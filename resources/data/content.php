@@ -640,6 +640,64 @@ return [
             'y' => 70,
         ],
     ],
+
+    // Ukurasa wa Great Migration: takwimu, maeneo kwa miezi, wanyama na ushauri (taarifa za kweli, takriban)
+    'migrationGuide' => [
+        'numbers' => [
+            ['n' => '1.3 million', 'label' => 'Wildebeest on the move'],
+            ['n' => '200,000', 'label' => 'Zebra travelling with them'],
+            ['n' => '8,000', 'label' => 'Calves born a day in February'],
+            ['n' => '2 rivers', 'label' => 'Grumeti and Mara, the big crossings'],
+        ],
+        'places' => [
+            [
+                'months' => 'Dec – Mar',
+                'name' => 'Ndutu & the southern plains',
+                'text' => 'Short, mineral-rich grass after the short rains. Calving peaks in February, with cheetah, lion and hyena close behind.',
+                'tour' => 'calving-season-ndutu',
+            ],
+            [
+                'months' => 'Apr – May',
+                'name' => 'Seronera & Moru Kopjes',
+                'text' => 'The long rains push the herds north-west through the centre of the park. Green season: fewer vehicles, lower prices.',
+                'tour' => 'green-season-moru-kopjes',
+            ],
+            [
+                'months' => 'May – Jul',
+                'name' => 'Western Corridor & Grumeti River',
+                'text' => 'The rut, long columns of wildebeest and the first river crossings, past some of the largest Nile crocodiles in Africa.',
+                'tour' => 'western-corridor-grumeti',
+            ],
+            [
+                'months' => 'Jul – Oct',
+                'name' => 'Kogatende, Lamai & the Mara River',
+                'text' => 'The famous crossings. The herds cross back and forth between the Serengeti and Kenya\'s Maasai Mara for weeks.',
+                'tour' => 'great-migration-river-crossings',
+            ],
+            [
+                'months' => 'Nov – Dec',
+                'name' => 'Lobo & the eastern Serengeti',
+                'text' => 'The short rains bring them home. Long lines of wildebeest walk south through the Lobo hills towards the calving plains.',
+                'tour' => 'southbound-herds-lobo',
+            ],
+        ],
+        'wildlife' => [
+            ['name' => 'Wildebeest', 'text' => 'The heart of the migration. They follow the rain and the fresh grass it brings.'],
+            ['name' => 'Plains zebra', 'text' => 'Often lead the way, eating the tall, tough grass and opening it up for the wildebeest.'],
+            ['name' => 'Thomson\'s gazelle', 'text' => 'Come behind, eating the short new shoots the others leave.'],
+            ['name' => 'Lion', 'text' => 'Prides keep their territories and hunt the herds as they pass through.'],
+            ['name' => 'Spotted hyena', 'text' => 'Walk long distances from their dens to hunt in the herds, especially at calving time.'],
+            ['name' => 'Cheetah', 'text' => 'Hunt gazelle and young calves on the open southern plains.'],
+            ['name' => 'Nile crocodile', 'text' => 'Wait in the Grumeti and Mara rivers for the crossings.'],
+            ['name' => 'Vultures', 'text' => 'Several species circle above the herds and clean up after the predators.'],
+        ],
+        'tips' => [
+            ['title' => 'Book early', 'text' => 'Camps near the Mara River fill up 9 to 12 months ahead for July to September. Calving season in February is just as popular.'],
+            ['title' => 'Crossings are never guaranteed', 'text' => 'The herds decide when to cross. It can happen several times in one day, or not for days. Plan at least two or three full days in the north.'],
+            ['title' => 'The rain sets the calendar', 'text' => 'The months on this page are a guide, not a timetable. The herds follow the rain, so timing shifts a little every year. Our guides in the field tell us where they are before you travel.'],
+            ['title' => 'Fly between north and south', 'text' => 'The Serengeti is almost 15,000 km². Driving from Ndutu to the Mara River takes most of a day; a light aircraft flight saves that time for game drives.'],
+        ],
+    ],
     'officeTeam' => [
         [
             'name' => 'Rehema Mushi',

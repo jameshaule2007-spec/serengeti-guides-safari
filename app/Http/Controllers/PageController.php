@@ -126,6 +126,7 @@ class PageController extends Controller
             'migration' => Content::migration(),
             'nowIdx' => (int) now()->format('n') - 1,
             'tours' => Content::tours()->where('style', 'Migration')->values(),
+            'guide' => Content::get('content', 'migrationGuide'),
         ]);
     }
 

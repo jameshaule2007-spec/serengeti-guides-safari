@@ -14,3 +14,35 @@
   :where(main) .tabs button[aria-selected='true'] { background: var(--ink); color: var(--bone); }
   :where(main) .panel h2 { font-size: clamp(2rem, 4vw, 3rem); }
   :where(main) .panel { min-height: 12rem; }
+
+/* Takwimu za migration: mstari mweusi chini ya ramani */
+:where(main) .mg-num { background: var(--ink-2); color: var(--bone); padding: clamp(2.5rem, 5vw, 3.5rem) 0; }
+  :where(main) .mg-num__row { display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(2, 1fr); text-align: center; }
+  @media (min-width: 900px) { :where(main) .mg-num__row { grid-template-columns: repeat(4, 1fr); } }
+  :where(main) .mg-num__item strong { display: block; font: 700 clamp(2rem, 4vw, 3rem)/1.05 var(--serif); color: var(--sand); text-transform: uppercase; }
+  :where(main) .mg-num__item span { display: block; margin-top: 0.55rem; font-size: 0.95rem; color: rgba(251, 248, 246, 0.78); }
+
+/* Maeneo kwa miezi */
+:where(main) .mg-places { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  :where(main) .mg-place { position: relative; background: #fff; padding: 1.75rem 1.5rem 1.6rem; display: flex; flex-direction: column; box-shadow: 0 1px 0 var(--line); }
+  :where(main) .mg-place::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--laterite); }
+  :where(main) .mg-place__n { font: 700 0.85rem/1 var(--sans); color: var(--muted); letter-spacing: 0.08em; }
+  :where(main) .mg-place__m { margin: 1.1rem 0 0.4rem; font: 700 0.8rem/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--laterite); }
+  :where(main) .mg-place h3 { margin: 0 0 0.75rem; font: 400 1.3rem/1.25 var(--serif); }
+  :where(main) .mg-place__t { margin: 0 0 1.25rem; color: var(--ink-2); font-size: 0.95rem; line-height: 1.6; flex: 1; }
+  :where(main) .mg-place__link { font-weight: 600; font-size: 0.92rem; color: var(--ink); text-decoration: underline; text-decoration-color: var(--ochre); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  :where(main) .mg-place__link:hover { color: var(--laterite); }
+
+/* Wanyama */
+:where(main) .mg-wild { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); border-top: 1px solid var(--ink); }
+  :where(main) .mg-wild li { padding: 1.5rem 1.5rem 1.5rem 0; border-bottom: 1px solid var(--line); }
+  :where(main) .mg-wild h3 { margin: 0 0 0.45rem; font: 400 1.25rem/1.2 var(--serif); text-transform: uppercase; }
+  :where(main) .mg-wild p { margin: 0; color: var(--ink-2); font-size: 0.95rem; line-height: 1.6; }
+
+/* Ushauri wa guide (sehemu nyeusi) */
+:where(main) .mg-tips { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  :where(main) .mg-tip { background: rgba(255, 255, 255, 0.05); padding: 1.75rem 1.5rem; }
+  :where(main) .mg-tip span { font: 700 1.6rem/1 var(--serif); color: var(--sand); }
+  :where(main) .mg-tip h3 { margin: 0.9rem 0 0.6rem; font: 400 1.2rem/1.3 var(--serif); color: var(--bone); text-transform: uppercase; }
+  :where(main) .mg-tip p { margin: 0; font-size: 0.95rem; line-height: 1.65; }
+  @media (min-width: 1100px) { :where(main) .mg-places { grid-template-columns: repeat(5, 1fr); } }

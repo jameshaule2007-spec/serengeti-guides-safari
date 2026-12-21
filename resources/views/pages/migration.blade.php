@@ -37,13 +37,78 @@
     </div>
   </section>
 
+  {{-- Takwimu za migration (resources/data/content.php → migrationGuide) --}}
+  <section class="mg-num">
+    <div class="wrap mg-num__row">
+      @foreach ($guide['numbers'] as $n)
+        <div class="mg-num__item reveal"><strong>{{ t($n['n']) }}</strong><span>{{ t($n['label']) }}</span></div>
+      @endforeach
+    </div>
+  </section>
+
+  {{-- Maeneo kwa miezi: kila eneo lina safari inayolingana --}}
+  <section class="section">
+    <div class="wrap">
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Month by month') }}</p>
+        <h2>{{ t('Where to find') }} <em>{{ t('the herds.') }}</em></h2>
+        <p class="sechead__text">{{ t('The migration is a loop, not a line. The herds circle the Serengeti all year, following the rain from the southern plains to the Mara River and back again.') }}</p>
+      </div>
+      <ol class="mg-places">
+        @foreach ($guide['places'] as $i => $p)
+          @php $pt = \App\Support\Content::tour($p['tour']); @endphp
+          <li class="mg-place reveal">
+            <span class="mg-place__n">{{ pad2($i + 1) }}</span>
+            <p class="mg-place__m">{{ t($p['months']) }}</p>
+            <h3>{{ t($p['name']) }}</h3>
+            <p class="mg-place__t">{{ t($p['text']) }}</p>
+            @if ($pt)<a href="/safaris/{{ $pt['slug'] }}" class="mg-place__link">{{ t($pt['title']) }}</a>@endif
+          </li>
+        @endforeach
+      </ol>
+    </div>
+  </section>
+
   <section class="section section--sand">
     <div class="wrap">
       <div class="sechead reveal">
         <p class="sechead__sub">{{ t('Migration safaris') }}</p>
         <h2>{{ t('Follow') }} <em>{{ t('the herds.') }}</em></h2>
+        <p class="sechead__text">{{ t('Six private safaris, each one built around a different stage of the migration. Pick your month and we will match the route.') }}</p>
       </div>
       <div class="grid-3">@foreach ($tours as $i => $t)<x-tour-card :tour="$t" :index="$i" />@endforeach</div>
+    </div>
+  </section>
+
+
+  {{-- Wanyama wanaoambatana na makundi --}}
+  <section class="section">
+    <div class="wrap">
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('Who you will see') }}</p>
+        <h2>{{ t('Travelling') }} <em>{{ t('with the herds.') }}</em></h2>
+      </div>
+      <ul class="mg-wild">
+        @foreach ($guide['wildlife'] as $w)
+          <li class="reveal"><h3>{{ t($w['name']) }}</h3><p>{{ t($w['text']) }}</p></li>
+        @endforeach
+      </ul>
+    </div>
+  </section>
+
+  {{-- Ushauri wa guide --}}
+  <section class="section section--dark">
+    <div class="wrap">
+      <div class="sechead reveal">
+        <p class="sechead__sub">{{ t('From our guides') }}</p>
+        <h2>{{ t('Good to know') }} <em>{{ t('before you go.') }}</em></h2>
+      </div>
+      <div class="mg-tips">
+        @foreach ($guide['tips'] as $i => $tip)
+          <div class="mg-tip reveal"><span>{{ pad2($i + 1) }}</span><h3>{{ t($tip['title']) }}</h3><p>{{ t($tip['text']) }}</p></div>
+        @endforeach
+      </div>
+      <div class="exp__mix reveal"><a href="/contact" class="btn"><span class="bl">{{ t('Plan around the migration') }}</span></a></div>
     </div>
   </section>
 

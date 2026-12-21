@@ -32,8 +32,8 @@ This file is the memory of the whole project. Read it first in every new session
 ## Structure
 ```
 resources/data/site.php     site info (phone/WhatsApp/email/licence TODO), platforms, hours, currencies
-resources/data/tours.php    levels, styles, 19 sample tours (safaris, Kilimanjaro + Meru, day trips)
-resources/data/content.php  guides, specialities, officeTeam, vehicle, guidePath, destinations, reviews, migration, faqs
+resources/data/tours.php    levels, styles, 23 sample tours (6 Migration) (safaris, Kilimanjaro + Meru, day trips)
+resources/data/content.php  guides, specialities, officeTeam, vehicle, guidePath, destinations, reviews, migration, migrationGuide, faqs
 resources/data/blog.php     blog: categories, guideTopics (travel guide links), 12 posts (author = guide slug, tours, more, body, tip)
 resources/data/gallery.php  gallery: categories, photos
 lang/fr.json, lang/it.json  translations (key = English text). t('...'), fill(t('{n} days'), ['n'=>5]), lang(), lang_url('/blog')
@@ -150,6 +150,14 @@ tests/Feature/ExampleTest.php  every page in EN/FR/IT, every blog post, /journal
      Facts (tipping amounts, travel times, Momella canoeing) need checking with the client.
    - To port to Laravel later: add these posts to `resources/data/blog.php` + `lang/*.json`, the flags header, the Home nav item
      and the safari hero changes.
+
+14. **Great Migration page richer (21 Dec 2026, client: "weka vitu vya uhakika vya migration"):** after the map: dark numbers strip
+   (1.3 million wildebeest, 200,000 zebra, 8,000 calves a day in Feb, 2 rivers), "Where to find the herds" (5 white cards by months,
+   each linking to its safari), "Follow the herds" now 6 safaris (new: western-corridor-grumeti, kogatende-fly-in,
+   green-season-moru-kopjes, southbound-herds-lobo), "Travelling with the herds" (8 animals), dark "Good to know" tips + button.
+   Data in `content.php` → `migrationGuide`; CSS `.mg-*` in pages/migration.css; FR/IT added. Accordion "+" markers are now a small
+   golf-club SVG (`public/images/icons/golf-club.svg`, rotates when open) on FAQ, day trips, trekking, safari days, mobile menu.
+   Facts are approximate, commonly cited figures; prices are samples.
 
 ## Working on the client's own computer (19 Dec 2026)
 - The client wants to edit the project locally in **VS Code**, inside **XAMPP `htdocs`** (usually `C:\xampp\htdocs`, Windows).
