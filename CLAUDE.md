@@ -130,6 +130,27 @@ tests/Feature/ExampleTest.php  every page in EN/FR/IT, every blog post, /journal
    (`.plat` badges + `.rv` cards in a 3-column grid; `.plat`/`.rv` CSS now in app.css). Blog cards `.jc` are white, lift on hover,
    category tag on cream. Destinations page "View more" buttons khaki (were green) and no arrow.
 
+13. **Static preview artifact (21 Dec 2026):** a static HTML copy of the site (EN root, `fr/`, `it/`; 251 pages) lives as the private
+   claude.ai artifact **"Serengeti Guides Safari – preview"** (slug `2fde3994-5476-4f29-adc9-6b999666ecd9`,
+   https://claude.ai/artifact/6uqSqYuFBzj2sZcgfTetB2). It is edited directly (not built from Laravel); republish with
+   `publish_files` (patch mode) from files inside the current session scratchpad, after `get_artifact` for the live version.
+   Never say "published" to the client, say "updated the artifact". These changes are **only in the artifact, not yet in Laravel**:
+   - Main nav has a **Home** item first (Accueil/Home, current on home pages).
+   - Language switcher: the EN dropdown was removed; **three flags (UK, France, Italy) are always visible** in the header
+     (rectangular, small shadow, underline under the current language; `.lang--flags` in app.css; smaller on phones,
+     brand mark hidden below 360px). Client wants only these 3 countries.
+   - Safari detail pages: the hero's empty space is filled (`.th__more`: highlights list, price, rating, "Day by day" link to `#days`);
+     "All safaris" back link moved to the bottom of the hero text with a **hand-drawn brush arrow SVG** (client's image, no "←");
+     mobile hero: photo first, boxed price/rating row.
+   - Blog: "Kilimanjaro" category renamed **Mountains** (data-cat key stays "Kilimanjaro") and each category now has ~6-7 posts:
+     Mountains (Meru, Ol Doinyo Lengai, Hanang, Usambara, Uluguru), Culture & Swahili (Maasai village, food, Hadzabe/Datoga,
+     etiquette & tipping, Stone Town), Day trips (Materuni, Chemka, Arusha NP, Ngorongoro, Tarangire), Great Migration
+     (month by month, Grumeti, predators, green season, photography), Wildlife & parks (Serengeti, Manyara, Ruaha, Nyerere,
+     chimps Mahale/Gombe). All in EN/FR/IT. Photos are test images: the client has no real photos yet ("bado").
+     Facts (tipping amounts, travel times, Momella canoeing) need checking with the client.
+   - To port to Laravel later: add these posts to `resources/data/blog.php` + `lang/*.json`, the flags header, the Home nav item
+     and the safari hero changes.
+
 ## Working on the client's own computer (19 Dec 2026)
 - The client wants to edit the project locally in **VS Code**, inside **XAMPP `htdocs`** (usually `C:\xampp\htdocs`, Windows).
 - No computer was attached to the cloud session (list_computer_folders was empty), so I could not copy files there. I gave the client the steps:
