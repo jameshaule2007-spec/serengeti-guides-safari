@@ -168,6 +168,8 @@ tests/Feature/ExampleTest.php  every page in EN/FR/IT, every blog post, /journal
    Beach & islands, Plan around nature. /destinations is grouped in 3 sections with headings; cards without safaris say
    "Custom trip" / "Tailor-made trip on request". Safari park filter lists only destinations that have safaris.
    Mega menu photo no longer widens when columns are tall. Hero heading changed (client): "Wild Tanzania, guided by people who grew up here".
+   Copied into the preview artifact (version 1797871698-6e31): new Destinations mega + mobile menu on every page, 36 new
+   destination pages, /destinations and /safaris mains (scratchpad build2.py). Also fixed broken safari links in 5 blog posts.
 
 ## Working on the client's own computer (19 Dec 2026)
 - The client wants to edit the project locally in **VS Code**, inside **XAMPP `htdocs`** (usually `C:\xampp\htdocs`, Windows).
