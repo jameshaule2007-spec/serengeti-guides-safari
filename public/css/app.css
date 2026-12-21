@@ -349,8 +349,8 @@ p { margin: 0 0 1em; max-width: 62ch; }
   :where(.hdr) .mnav__top, :where(.hdr) .mnav summary { display: block; font: 700 1.3rem/1.2 var(--serif); text-transform: none; text-decoration: none; padding: 0.9rem 0; cursor: pointer; list-style: none; }
   :where(.hdr) .mnav summary::-webkit-details-marker { display: none; }
   :where(.hdr) .mnav summary { display: flex; justify-content: space-between; align-items: center; }
-  :where(.hdr) .mnav summary::after { content: '+'; font-family: var(--sans); font-size: 1.5rem; color: var(--laterite); }
-  :where(.hdr) .mnav details[open] summary::after { content: '–'; }
+  :where(.hdr) .mnav summary::after { content: ''; width: 0.9rem; height: 1.5rem; background: url(../images/icons/golf-club.svg) center / contain no-repeat; transition: transform 0.25s ease; flex-shrink: 0; }
+  :where(.hdr) .mnav details[open] summary::after { transform: rotate(-40deg); }
   :where(.hdr) .mnav__group { margin-bottom: 1.25rem; }
   :where(.hdr) .mnav__group .mega__h { margin-bottom: 0.4rem; padding-bottom: 0.5rem; }
   :where(.hdr) .mnav__group ul { list-style: none; margin: 0; padding: 0; }

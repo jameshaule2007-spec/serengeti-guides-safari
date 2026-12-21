@@ -27,8 +27,8 @@
   :where(main) .days li { border-bottom: 1px solid var(--line); }
   :where(main) .days summary { display: flex; gap: 1.5rem; align-items: baseline; padding: 1.2rem 0; cursor: pointer; list-style: none; }
   :where(main) .days summary::-webkit-details-marker { display: none; }
-  :where(main) .days summary::after { content: '+'; margin-left: auto; font-size: 1.4rem; color: var(--muted); }
-  :where(main) .days details[open] summary::after { content: '–'; }
+  :where(main) .days summary::after { content: ''; width: 0.9rem; height: 1.5rem; background: url(../../images/icons/golf-club.svg) center / contain no-repeat; transition: transform 0.25s ease; margin-left: auto; align-self: center; flex-shrink: 0; }
+  :where(main) .days details[open] summary::after { transform: rotate(-40deg); }
   :where(main) .days__n { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--laterite); min-width: 4rem; }
   :where(main) .days__t { font: 400 1.35rem/1.2 var(--serif); }
   :where(main) .days__body { padding: 0 0 1.4rem 5.5rem; color: var(--ink-2); }

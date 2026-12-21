@@ -24,8 +24,8 @@
   :where(main) details { border-bottom: 1px solid var(--line); }
   :where(main) summary { font: 400 clamp(1.1rem, 1.8vw, 1.35rem)/1.35 var(--serif); padding: 1.3rem 2.5rem 1.3rem 0; cursor: pointer; list-style: none; position: relative; }
   :where(main) summary::-webkit-details-marker { display: none; }
-  :where(main) summary::after { content: '+'; position: absolute; right: 0; top: 1.2rem; color: var(--laterite); }
-  :where(main) details[open] summary::after { content: '–'; }
+  :where(main) summary::after { content: ''; width: 0.9rem; height: 1.5rem; background: url(../../images/icons/golf-club.svg) center / contain no-repeat; transition: transform 0.25s ease; position: absolute; right: 0; top: 1.2rem; }
+  :where(main) details[open] summary::after { transform: rotate(-40deg); }
   :where(main) details p { color: var(--ink-2); padding-bottom: 1.3rem; margin: 0; }
 
   :where(main) .cta { text-align: center; }
