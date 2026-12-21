@@ -39,9 +39,14 @@ if (! function_exists('pad2')) {
 
 if (! function_exists('park_key')) {
     /** "Ngorongoro Crater" -> "Ngorongoro" (inatumika kwenye filters) */
-    function park_key(string $name): string
+    function park_key(string|array $d): string
     {
-        return explode(' ', $name)[0];
+        // kivutio kinaweza kuwa na 'key' (mf. 'Lake Manyara') ili 'Lake' isilingane na maziwa mengine
+        if (is_array($d)) {
+            return $d['key'] ?? explode(' ', $d['name'])[0];
+        }
+
+        return explode(' ', $d)[0];
     }
 }
 

@@ -64,16 +64,20 @@ class Menu
                 'mega' => [
                     'image' => 'Lone acacia on the Serengeti plains at golden hour',
                     'tone' => 'sand',
-                    'caption' => 'Northern Tanzania’s great parks, and the Indian Ocean coast.',
+                    'caption' => 'Every corner of Tanzania: the northern circuit, the wild south and west, and the islands.',
                     'cta' => ['label' => 'All destinations', 'href' => '/destinations'],
                     'columns' => [
                         [
-                            'title' => 'National parks',
-                            'links' => $destinations->where('slug', '!=', 'zanzibar')->map(fn ($d) => ['label' => $d['name'], 'href' => "/destinations/{$d['slug']}", 'note' => "Best: {$d['best']}"])->values()->all(),
+                            'title' => 'Northern circuit',
+                            'links' => $destinations->where('region', 'north')->map(fn ($d) => ['label' => $d['name'], 'href' => "/destinations/{$d['slug']}", 'note' => "Best: {$d['best']}"])->values()->all(),
+                        ],
+                        [
+                            'title' => 'South & west',
+                            'links' => $destinations->whereIn('region', ['south', 'west'])->map(fn ($d) => ['label' => $d['name'], 'href' => "/destinations/{$d['slug']}", 'note' => "Best: {$d['best']}"])->values()->all(),
                         ],
                         [
                             'title' => 'Beach & islands',
-                            'links' => $destinations->where('slug', 'zanzibar')->map(fn ($d) => ['label' => $d['name'], 'href' => "/destinations/{$d['slug']}", 'note' => 'Safari & beach combos'])->values()->all(),
+                            'links' => $destinations->where('region', 'coast')->map(fn ($d) => ['label' => $d['name'], 'href' => "/destinations/{$d['slug']}", 'note' => "Best: {$d['best']}"])->values()->all(),
                         ],
                         [
                             'title' => 'Plan around nature',

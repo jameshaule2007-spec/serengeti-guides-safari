@@ -43,7 +43,7 @@ class PageController extends Controller
             'platforms' => Content::platforms(),
             'guides' => Content::guides()->take(4),
             'reviews' => Content::reviews(),
-            'destinations' => Content::destinations(),
+            'destinations' => Content::destinations()->where('featured', true)->values(),
             'stats' => $this->destStats(),
             'posts' => Content::posts()->take(3),
         ]);
@@ -62,7 +62,8 @@ class PageController extends Controller
                 'count' => $safarisAt($l['key'])->count(),
             ]),
             'styles' => Content::styles(),
-            'destinations' => Content::destinations(),
+            // kichujio cha hifadhi: vivutio vyenye safari tu
+            'destinations' => Content::destinations()->filter(fn ($d) => $tours->contains(fn ($x) => collect($x['parks'])->contains(fn ($p) => str_contains($p, park_key($d)))))->values(),
             'popular' => $tours->where('featured', true)->take(3)->values(),
             'byStyle' => [
                 ['label' => 'Great Migration', 'href' => '/safaris?style=Migration'],
@@ -141,7 +142,7 @@ class PageController extends Controller
         $tours = Content::tours();
 
         return Content::destinations()->mapWithKeys(function ($d) use ($tours) {
-            $key = park_key($d['name']);
+            $key = park_key($d);
             $m = $tours->filter(fn ($x) => collect($x['parks'])->contains(fn ($p) => str_contains($p, $key)));
 
             return [$d['slug'] => ['count' => $m->count(), 'from' => $m->min('priceFrom')]];
@@ -151,13 +152,14 @@ class PageController extends Controller
     public function destination(string $slug): View
     {
         $d = Content::destination($slug) ?? abort(404);
-        $key = park_key($d['name']);
+        $key = park_key($d);
 
         return view('pages.destinations.show', [
             'd' => $d,
             'matching' => Content::tours()->filter(fn ($x) => collect($x['parks'])->contains(fn ($p) => str_contains($p, $key)))->values(),
             'guide' => Content::guide($d['tip']['guide'] ?? ''),
-            'others' => Content::destinations()->where('slug', '!=', $slug)->values(),
+            // vivutio vingine: vya eneo lilelile kwanza, hadi 4
+            'others' => Content::destinations()->where('slug', '!=', $slug)->sortBy(fn ($o) => $o['region'] === $d['region'] ? 0 : 1)->take(4)->values(),
             'schema' => [
                 '@context' => 'https://schema.org',
                 '@type' => 'TouristDestination',

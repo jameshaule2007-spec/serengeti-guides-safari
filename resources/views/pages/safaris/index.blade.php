@@ -72,7 +72,7 @@
           <label for="f-park">{{ t('Destination') }}</label>
           <select id="f-park" name="park">
             <option value="">{{ t('Anywhere') }}</option>
-            @foreach ($destinations as $d)<option value="{{ park_key(t($d['name'])) }}">{{ t($d['name']) }}</option>@endforeach
+            @foreach ($destinations as $d)<option value="{{ t(park_key($d)) }}">{{ t($d['name']) }}</option>@endforeach
           </select>
         </div>
         <div class="fbar__f">

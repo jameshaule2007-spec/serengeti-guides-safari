@@ -33,7 +33,7 @@ This file is the memory of the whole project. Read it first in every new session
 ```
 resources/data/site.php     site info (phone/WhatsApp/email/licence TODO), platforms, hours, currencies
 resources/data/tours.php    levels, styles, 23 sample tours (6 Migration) (safaris, Kilimanjaro + Meru, day trips)
-resources/data/content.php  guides, specialities, officeTeam, vehicle, guidePath, destinations, reviews, migration, migrationGuide, faqs
+resources/data/content.php  17 destinations (region/featured/key), guides, specialities, officeTeam, vehicle, guidePath, destinations, reviews, migration, migrationGuide, faqs
 resources/data/blog.php     blog: categories, guideTopics (travel guide links), 12 posts (author = guide slug, tours, more, body, tip)
 resources/data/gallery.php  gallery: categories, photos
 lang/fr.json, lang/it.json  translations (key = English text). t('...'), fill(t('{n} days'), ['n'=>5]), lang(), lang_url('/blog')
@@ -160,6 +160,14 @@ tests/Feature/ExampleTest.php  every page in EN/FR/IT, every blog post, /journal
    Facts are approximate, commonly cited figures; prices are samples. Also copied into the preview artifact (version 1797869702-3678):
    migration pages, safaris listing and the 12 new safari pages (EN/FR/IT) were rebuilt from Laravel's <main> inside the artifact's own
    header/footer (scratchpad build.py approach), plus the golf-club CSS.
+
+15. **All Tanzania destinations (21 Dec 2026, client: "destinations weka kila kitu"):** 17 destinations now (12 new: Arusha NP,
+   Kilimanjaro NP, Lake Natron, Lake Eyasi, Ruaha, Nyerere, Mikumi, Katavi, Mahale, Gombe, Pemba, Mafia), each with a full page in EN/FR/IT.
+   Data fields `region` (north / south / west / coast), `featured` (the original 5: home cards + footer) and optional `key`
+   (park filter word; `park_key($d)` uses it, so "Lake" no longer matches every lake). Mega menu: Northern circuit, South & west,
+   Beach & islands, Plan around nature. /destinations is grouped in 3 sections with headings; cards without safaris say
+   "Custom trip" / "Tailor-made trip on request". Safari park filter lists only destinations that have safaris.
+   Mega menu photo no longer widens when columns are tall. Hero heading changed (client): "Wild Tanzania, guided by people who grew up here".
 
 ## Working on the client's own computer (19 Dec 2026)
 - The client wants to edit the project locally in **VS Code**, inside **XAMPP `htdocs`** (usually `C:\xampp\htdocs`, Windows).

@@ -312,7 +312,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
   :where(.hdr) .nav__item.is-open .mega { opacity: 1; transform: none; }
   :where(.hdr) .mega__in { display: grid; grid-template-columns: 280px 1fr; gap: 3rem; padding-block: 2.5rem 3rem; }
   :where(.hdr) .mega__media { position: relative; }
-  :where(.hdr) .mega__media .photo { height: 100%; }
+  :where(.hdr) .mega__media .photo { height: 100%; width: 100%; aspect-ratio: auto !important; } /* picha isipanuke safu zikiwa ndefu */
   :where(.hdr) .mega__media .photo__label { display: none; }
   :where(.hdr) .mega__cap { position: absolute; inset: auto 0 0 0; padding: 1.25rem; color: var(--bone); background: linear-gradient(0deg, rgba(40, 38, 38, 0.85), transparent); }
   :where(.hdr) .mega__cap p { font: 400 1.1rem/1.3 var(--serif); margin-bottom: 0.75rem; }

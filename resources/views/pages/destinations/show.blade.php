@@ -1,6 +1,6 @@
 @php
     // thamani ya filter ya /safaris?park= (neno la kwanza la jina)
-    $key = park_key($d['name']);
+    $key = t(park_key($d));
     $levels = ['Camping', 'Mid-range', 'Luxury'];
     $tones = ['sand', 'grass', 'dusk', 'night'];
 @endphp
@@ -9,8 +9,8 @@
     <dl class="dfacts">
       <div><dt>{{ t('Size') }}</dt><dd>{{ t($d['size']) }}</dd></div>
       <div><dt>{{ t('Best time') }}</dt><dd>{{ t($d['best']) }}</dd></div>
-      <div><dt>{{ t('From Arusha') }}</dt><dd>{{ t($d['drive']) }}</dd></div>
-      <div><dt>{{ t('Safaris') }}</dt><dd>{{ $matching->count() }}</dd></div>
+      <div><dt>{{ t('Getting there') }}</dt><dd>{{ t($d['drive']) }}</dd></div>
+      @if ($matching->isNotEmpty())<div><dt>{{ t('Safaris') }}</dt><dd>{{ $matching->count() }}</dd></div>@endif
     </dl>
     <ul class="dknown">@foreach ($d['known'] as $k)<li>{{ t($k) }}</li>@endforeach</ul>
   </x-page-head>

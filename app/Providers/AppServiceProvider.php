@@ -22,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
         View::composer('partials.header', fn ($view) => $view->with('items', Menu::items()));
         View::composer('partials.footer', fn ($view) => $view->with([
             'hours' => Content::hours(),
-            'destinations' => Content::destinations(),
+            'destinations' => Content::destinations()->where('featured', true),
         ]));
     }
 }
