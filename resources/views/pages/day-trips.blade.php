@@ -7,15 +7,15 @@
         ['t' => 'Home for dinner', 'p' => 'Back at your hotel in the evening. No packing, no moving between lodges.'],
     ];
     $qa = [
-        ['q' => 'Which day trip should I choose?', 'a' => 'For the most animals in one day, Ngorongoro Crater. For elephants, Tarangire. For a short, easy day close to Arusha, Arusha National Park. For culture and coffee, Materuni.'],
+        ['q' => 'Which day trip should I choose?', 'a' => 'For the most animals in one day, Ngorongoro Crater. For elephants, Tarangire. For a short, easy day close to Arusha, Arusha National Park. For culture and coffee, Materuni. For something gentle, the Chemka hot springs, Lake Duluti or a village walk at Mto wa Mbu.'],
         ['q' => 'Is a day trip long?', 'a' => 'Ngorongoro and Tarangire are long days with early starts and two to three hours of driving each way. Arusha National Park and Materuni are shorter and more relaxed.'],
         ['q' => 'Can children come?', 'a' => 'Yes. All day trips are private, so we go at your family’s pace. Children under 16 pay lower park fees.'],
         ['q' => 'Can I add a day trip to a longer safari?', 'a' => 'Yes. Many guests add one at the start or end of their safari, or the day before a Kilimanjaro climb.'],
         ['q' => 'What should I bring?', 'a' => 'Sunscreen, a hat, a warm layer for early mornings, a camera and your passport for the park gate.'],
     ];
 @endphp
-<x-layout title="Day trips from Arusha" description="One-day safaris and tours from Arusha and Moshi: Ngorongoro Crater, Tarangire, Lake Manyara, Arusha National Park and Materuni waterfalls. Private vehicle and guide." :schema="$schema" page="day-trips">
-  <x-page-head kicker="Day trips" title="Day trips <em>from Arusha.</em>" lede="Short on time? See the crater, the elephants or a waterfall in one day, and be back at your hotel for dinner.">
+<x-layout title="Day trips from Arusha" description="One-day safaris and tours from Arusha and Moshi: Ngorongoro Crater, Tarangire, Lake Manyara, Arusha National Park, Materuni waterfalls, Chemka hot springs, Mto wa Mbu, Lake Duluti and Arusha town. Private vehicle and guide." :schema="$schema" page="day-trips">
+  <x-page-head kicker="Day trips" title="Day trips <em>from Arusha.</em>" lede="Short on time? See the crater, the elephants, a waterfall or a hot spring in one day, and be back at your hotel for dinner.">
     <dl class="dfacts">
       <div><dt>{{ t('Duration') }}</dt><dd>{{ t('1 day') }}</dd></div>
       <div><dt>{{ t('Tour type') }}</dt><dd>{{ t('Private') }}</dd></div>
@@ -34,7 +34,7 @@
     </div>
   </section>
 
-  <section class="section section--sand">
+  <section class="section section--sand" id="how">
     <div class="wrap">
       <div class="sechead reveal">
         <p class="sechead__sub">{{ t('How a day trip works') }}</p>
@@ -46,7 +46,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="faq">
     <div class="wrap qa">
       <div>
         <p class="kicker">{{ t('Good to know') }}</p>

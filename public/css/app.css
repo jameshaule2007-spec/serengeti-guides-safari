@@ -331,6 +331,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
   }
   :where(.hdr) .mega__link span { display: block; font-size: 1rem; color: var(--ink-2); }
   :where(.hdr) .mega__link small { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+  :where(.hdr) .mega__link small .money { display: inline; font-size: inherit; color: inherit; }
   :where(.hdr) .mega__link:hover, :where(.hdr) .mega__link:focus-visible { background: var(--bone-2); }
   :where(.hdr) .mega__link:hover span { color: var(--laterite); }
   :where(.hdr) .mega__link small + * { margin: 0; }

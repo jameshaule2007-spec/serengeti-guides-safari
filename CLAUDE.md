@@ -32,7 +32,7 @@ This file is the memory of the whole project. Read it first in every new session
 ## Structure
 ```
 resources/data/site.php     site info (phone/WhatsApp/email/licence TODO), platforms, hours, currencies
-resources/data/tours.php    levels, styles, 23 sample tours (6 Migration) (safaris, Kilimanjaro + Meru, day trips)
+resources/data/tours.php    levels, styles, 27 sample tours (6 Migration, 9 day trips) (safaris, Kilimanjaro + Meru, day trips)
 resources/data/content.php  17 destinations (region/featured/key), guides, specialities, officeTeam, vehicle, guidePath, destinations, reviews, migration, migrationGuide, faqs
 resources/data/blog.php     blog: categories, guideTopics (travel guide links), 12 posts (author = guide slug, tours, more, body, tip)
 resources/data/gallery.php  gallery: categories, photos
@@ -170,6 +170,12 @@ tests/Feature/ExampleTest.php  every page in EN/FR/IT, every blog post, /journal
    Mega menu photo no longer widens when columns are tall. Hero heading changed (client): "Wild Tanzania, guided by people who grew up here".
    Copied into the preview artifact (version 1797871698-6e31): new Destinations mega + mobile menu on every page, 36 new
    destination pages, /destinations and /safaris mains (scratchpad build2.py). Also fixed broken safari links in 5 blog posts.
+
+16. **Day trips mega menu (21 Dec 2026, client: "Day trips weka kila kitu"):** Day trips now opens a mega menu like Destinations:
+   Wildlife in a day (kicker "1 day · Day trip": Arusha NP, Ngorongoro, Tarangire, Manyara), Culture & nature (Materuni + 4 new:
+   chemka-hot-springs-day-trip, mto-wa-mbu-cultural-tour, lake-duluti-canoe-walk, arusha-city-coffee-tour; parks [] for 3 of them),
+   Plan your day (/day-trips#how, #faq, blog, contact). Links show "From $X pp" via `'price'` key (x-price, currency switch works).
+   Mega ids are index based: Safaris mega-1, Day trips mega-3, Destinations mega-4. Prices of new trips are samples.
 
 ## Working on the client's own computer (19 Dec 2026)
 - The client wants to edit the project locally in **VS Code**, inside **XAMPP `htdocs`** (usually `C:\xampp\htdocs`, Windows).

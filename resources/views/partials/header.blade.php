@@ -77,7 +77,8 @@
                             <li>
                               <a href="{{ $l['href'] }}" class="mega__link">
                                 <span>{{ t($l['label']) }}</span>
-                                @if (! empty($l['note']))<small>{{ t($l['note']) }}</small>@endif
+                                @if (! empty($l['price']))<small>{{ t('From') }} <x-price :usd="$l['price']" /> {{ t('pp') }}</small>
+                                @elseif (! empty($l['note']))<small>{{ t($l['note']) }}</small>@endif
                               </a>
                             </li>
                           @endforeach

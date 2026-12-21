@@ -12,6 +12,9 @@ class Menu
     {
         $popular = Content::tours()->where('featured', true)->take(3);
         $destinations = Content::destinations();
+        // safari za siku moja: wanyamapori (hifadhi) na utamaduni/mazingira
+        $dayTrips = Content::tours()->where('style', 'Day trip');
+        $dayLink = fn ($t) => ['label' => $t['title'], 'href' => "/safaris/{$t['slug']}", 'price' => $t['priceFrom']];
 
         return [
             // Home imerudishwa juu kwa ombi la mteja. Great Migration iko ndani ya Safaris na Destinations.
@@ -57,7 +60,35 @@ class Menu
                 ],
             ],
             ['label' => 'Trekking', 'href' => '/trekking'],
-            ['label' => 'Day trips', 'href' => '/day-trips'],
+            [
+                'label' => 'Day trips',
+                'href' => '/day-trips',
+                'mega' => [
+                    'image' => 'Chagga family roasting coffee over a fire',
+                    'tone' => 'grass',
+                    'caption' => 'One day out from Arusha or Moshi, back at your hotel for dinner.',
+                    'cta' => ['label' => 'All day trips', 'href' => '/day-trips'],
+                    'columns' => [
+                        [
+                            'title' => 'Wildlife in a day',
+                            'links' => $dayTrips->filter(fn ($t) => str_ends_with($t['kicker'], 'Day trip'))->map($dayLink)->values()->all(),
+                        ],
+                        [
+                            'title' => 'Culture & nature',
+                            'links' => $dayTrips->reject(fn ($t) => str_ends_with($t['kicker'], 'Day trip'))->map($dayLink)->values()->all(),
+                        ],
+                        [
+                            'title' => 'Plan your day',
+                            'links' => [
+                                ['label' => 'How a day trip works', 'href' => '/day-trips#how'],
+                                ['label' => 'Day trip questions', 'href' => '/day-trips#faq'],
+                                ['label' => 'The best day trips from Arusha', 'href' => '/blog/day-trips-from-arusha'],
+                                ['label' => 'Add a day to your safari', 'href' => '/contact'],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
             [
                 'label' => 'Destinations',
                 'href' => '/destinations',
