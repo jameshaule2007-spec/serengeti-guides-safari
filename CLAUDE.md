@@ -186,6 +186,14 @@ tests/Feature/ExampleTest.php  every page in EN/FR/IT, every blog post, /journal
 - To let Claude work on their computer directly: Claude desktop app, Settings, Claude Code, Remote Control, add the htdocs folder.
 - **Because the client may now push from their own computer, always `git fetch` and `git pull` before editing in a new session**, and never force-push.
 
+### Update (21–22 Dec 2026): Laravel Herd instead of XAMPP
+- The client installed **Laravel Herd** (Windows) and the site **is running** on their PC at `C:\Users\<name>\Herd\serengeti-guides-safari`, opened at http://serengeti-guides-safari.test.
+- Setup done: ZIP of `main` from GitHub, extracted into the Herd folder, then `composer install`, `copy .env.example .env`, `php artisan key:generate`.
+- XAMPP and the old computer are no longer used; the client was told to delete the old folder.
+- **Git for Windows** was installed. Given steps (run in cmd in the project folder): `git init`, `git remote add origin …`, `git fetch origin main`, `git checkout -f -B main origin/main`. Not yet confirmed that this worked; ask for a screenshot.
+- From then on the client updates with `git pull` (branch main). **After each change, push to both `laravel` and `main`, and tell the client to run `git pull`.**
+- Still no computer attached to the cloud session (list_computer_folders is empty).
+
 ## Next steps suggested to the client
 - Stage 3: working forms (Formspree), domain on Vercel, SEO (Search Console, Google Business, share images), image compression.
 - Then: CMS, online payments (deposit via card/Pesapal), German/French versions.
